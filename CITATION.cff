@@ -10,6 +10,14 @@ date-released: "2026-12-03"
 license: CC-BY-4.0
 url: "https://chrisbergstrombeamish.github.io/general-relativity/"
 repository-code: "https://github.com/ChrisBergstromBeamish/physics-proofs"
+doi: "10.5281/zenodo.24789760"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24789760"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.24789761"
+    description: "Version 1.0.0"
 abstract: "A physics proof for each Lean proof of the repository lean-proofs: the same derivation, written the way a physicist would write it. A physics proof is not load bearing: the Lean proof carries the result. The folders are the folders of lean-proofs."
 keywords:
   - general relativity

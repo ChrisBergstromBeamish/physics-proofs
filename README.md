@@ -1,5 +1,7 @@
 # Physics proofs
 
+**DOI (all versions):** [10.5281/zenodo.24789760](https://doi.org/10.5281/zenodo.24789760) · **v1.0.0:** [10.5281/zenodo.24789761](https://doi.org/10.5281/zenodo.24789761)
+
 One physics proof for each Lean proof, one folder for each project.
 
 A physics proof is the derivation behind a Lean proof, written the way a physicist would write it: what is given, the steps, the result. It is bare bones on purpose.
