@@ -4,6 +4,9 @@ The Lean files: [lean-proofs/general-relativity/Proofs/](https://github.com/Chri
 
 | Physics proofs | State | General proofs on the page |
 |---|---|---|
+| [AnyClock.md](AnyClock.md) | GENERAL | 4 |
+| [ConservationGeneral.md](ConservationGeneral.md) | GENERAL | 8 |
+| [BianchiGeneral.md](BianchiGeneral.md) | GENERAL | 4 |
 | [ConservationDoesNotImplyEinstein.md](ConservationDoesNotImplyEinstein.md) | MOVED: [the general proofs](ConservationDoesNotImplyEinstein.md) | — |
 | [EinsteinCorrected.md](EinsteinCorrected.md) | MOVED: [the general proofs](EinsteinCorrected.md) | — |
 | [GRConservation.md](GRConservation.md) | MOVED: [the general proofs](GRConservation.md) | — |

@@ -4,10 +4,13 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 
 **These physics proofs are NOT load bearing.** The Lean proofs carry every result. Where a physics proof and its Lean proof differ, the Lean proof leads.
 
-15 general physics proofs stand, in 5 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
+31 general physics proofs stand, in 8 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
 
 | Physics proofs | State | The Lean file |
 |---|---|---|
+| [Proofs/AnyClock.md](Proofs/AnyClock.md) | GENERAL | [Proofs/AnyClock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean) |
+| [Proofs/ConservationGeneral.md](Proofs/ConservationGeneral.md) | GENERAL | [Proofs/ConservationGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean) |
+| [Proofs/BianchiGeneral.md](Proofs/BianchiGeneral.md) | GENERAL | [Proofs/BianchiGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean) |
 | [Proofs/FieldEquations/SameClock.md](Proofs/FieldEquations/SameClock.md) | GENERAL | [Proofs/FieldEquations/SameClock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean) |
 | [Proofs/HiddenStaticConstant/Basic.md](Proofs/HiddenStaticConstant/Basic.md) | GENERAL; its sections on results for a specific case link the general proofs | [Proofs/HiddenStaticConstant/Basic.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/Basic.lean) |
 | [Proofs/HiddenStaticConstant/CountFromConservation.md](Proofs/HiddenStaticConstant/CountFromConservation.md) | GENERAL; its sections on results for a specific case link the general proofs | [Proofs/HiddenStaticConstant/CountFromConservation.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean) |
