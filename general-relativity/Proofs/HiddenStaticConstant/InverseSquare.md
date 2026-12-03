@@ -15,7 +15,7 @@ Lean proof: [line 68](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 **What it proves.** Add up, at a place at the distance r from the centre of a thin round shell, the terms of the shell's pieces, each piece adding D of its own distance. The sum over the rings of the shell is one integral over the distance: (1/(2ar)) · ∫[s₋ → s₊] D(s) · s ds.
 
 **Symbols.**
-- D(s): the term that one point adds at the distance s from it, per unit of its amount of energy. Its dependence on s is left open.
+- D(s): the term that a point adds at the distance s from it, per unit of its amount of energy. Its dependence on s is left open.
 - a: the radius of the shell. r: the distance from the shell's centre to the place where the terms are added up.
 - The shell's amount of energy is its whole amount: every energy of its pieces, the energy that binds them included, each once. It is spread evenly over the sphere.
 - θ: the angle, at the centre, between the line to that place and the line to a ring of the shell. The ring at θ holds the share ½ · sin θ dθ of the shell.
@@ -106,7 +106,7 @@ Lean proof: [line 230](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 **What it proves.** Suppose a thin round shell adds, at every place outside it, what a point at its centre adds, whatever the shell's radius, and suppose s · D(s) → 1 in the limit s → ∞, which is Newton's law in that limit. Then D(s) = 1/s at every distance s > 0.
 
 **Symbols.**
-- D(s): the term that one point adds at the distance s from it, per unit of its amount of energy. Its dependence on s is left open.
+- D(s): the term that a point adds at the distance s from it, per unit of its amount of energy. Its dependence on s is left open.
 - a: the radius of a thin round shell. r: the distance from the shell's centre to a place outside it, r > a.
 - θ: the angle, at the centre, between the line to that place and the line to a ring of the shell. The ring at θ holds the share ½ · sin θ dθ of the shell.
 - s(θ) = √(r² + a² − 2ar · cos θ): the distance from the place to the ring at θ, by the law of cosines on the grid of the calculation.
@@ -145,8 +145,8 @@ Lean proof: [line 282](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 **What it proves.** With the two premises of the section above, and with k(s) the rate at which D falls with the distance, D′(s) = −k(s), each point's term falls as the inverse square: k(s) = 1/s² at every s > 0.
 
 **Symbols.**
-- D(s): the term that one point adds at the distance s from it, per unit of its amount of energy.
-- k(s): the dependence on distance of one point's gravitational acceleration, left open. D(s) = ∫[s → ∞] k, so that D′ = −k.
+- D(s): the term that a point adds at the distance s from it, per unit of its amount of energy.
+- k(s): the dependence on distance of a point's gravitational acceleration, left open. D(s) = ∫[s → ∞] k, so that D′ = −k.
 - a, r, θ, s(θ): the round shell and the place outside it, as in the section above.
 
 **Given.**
@@ -173,176 +173,28 @@ Lean proof: [line 282](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `shell_kernel`
 
-Lean proof: [line 306](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean#L306)
-
-**What it proves.** With D(s) = 1/s, a thin round shell of radius a adds 1/max(a, r) at the distance r from its centre: 1/r at a place outside it, and 1/a at every place inside it.
-
-**Symbols.**
-- a: the radius of the shell. r: the distance from the shell's centre to the place.
-- θ: the angle, at the centre, between the line to that place and the line to a ring of the shell. The ring at θ holds the share ½ · sin θ dθ of the shell.
-- s(θ) = √(r² + a² − 2ar · cos θ): the distance from the place to the ring at θ, by the law of cosines on the grid of the calculation.
-- s₋ = |r − a| and s₊ = r + a: the distances to the nearest and to the farthest piece of the shell.
-- max(a, r): the larger of a and r.
-- ∫[p → q] … ds: the integral over s from p to q.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | a > 0 | hypothesis `ha` |
-| G2 | r > 0 | hypothesis `hr` |
-| G3 | a ≠ r: the place is not on the shell | hypothesis `hne` |
-| G4 | s(θ) = √(r² + a² − 2ar · cos θ) | `ringDist` |
-
-**Derivation.**
-
-1. By G3, s₋ = |r − a| > 0, so 1/s is continuous on s₋ ≤ s ≤ s₊. By `shell_ring_sum` with D(s) = 1/s: &nbsp; ½ · ∫[0 → π] (1/s(θ)) · sin θ dθ = (1/(2ar)) · ∫[s₋ → s₊] (1/s) · s ds.
-2. (1/s) · s = 1 at every s > 0, so the integral is the length of the interval: &nbsp; ∫[s₋ → s₊] 1 ds = (r + a) − |r − a|.
-3. Outside the shell, a < r: |r − a| = r − a, the length is 2a, and: &nbsp; (1/(2ar)) · 2a = 1/r = 1/max(a, r).
-4. Inside the shell, r < a: |r − a| = a − r, the length is 2r, and: &nbsp; (1/(2ar)) · 2r = 1/a = 1/max(a, r).
-
-**Result.** ½ · ∫[0 → π] (1/s(θ)) · sin θ dθ = 1/max(a, r), for a > 0, r > 0 and a ≠ r. ∎
-
-**What it means.** With the inverse square, the terms of a round shell's pieces add up, outside the shell, to the term of a point at its centre. Inside the shell the sum is the same at every place, so it gives no gravitational acceleration there.
+This result covered a specific case: a round shell around a centre. The clock rate and the acceleration at every place, inside the bodies included, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
 
 ---
 
 ## `bodyDeficit_split`
 
-Lean proof: [line 339](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean#L339)
-
-**What it proves.** For a round body made of thin shells, the sum of the shells' terms at a place inside it, at the distance r from the centre, has two parts: the shells below r, as one point at the centre, and the shells above r, each with the term of its own radius. B(r) = m(r)/r + ∫[r → R] μ(a)/a da.
-
-**Symbols.**
-- μ(a): the amount of energy per unit of radius: the shell from a to a + da holds μ(a) da.
-- R: the radius of the body. r: the distance from the centre.
-- B(r): the sum of the shells' terms at r.
-- m(r) = ∫[0 → r] μ(a) da: the amount of energy inside r.
-- max(a, r): the larger of a and r.
-- ∫[p → q] … da: the integral over a from p to q.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | The sum of the shells' terms on one grid, each shell adding 1/max(a, r) (`shell_kernel`): B(r) = ∫[0 → R] μ(a)/max(a, r) da. The Lean file takes this sum per unit of (n+1)G/C², with n the power of the clock rate in the law of gravity, and to first order in Newton's constant G | `bodyDeficit` |
-| G2 | μ is continuous | hypothesis `hμ` |
-| G3 | r > 0 | hypothesis `hr` |
-| G4 | r ≤ R | hypothesis `hrR` |
-
-**Derivation.**
-
-1. max(a, r) ≥ r > 0 (G3), so μ(a)/max(a, r) is continuous (G2), and the integral splits at r: &nbsp; B(r) = ∫[0 → r] μ(a)/max(a, r) da + ∫[r → R] μ(a)/max(a, r) da.
-2. For 0 ≤ a ≤ r, max(a, r) = r: &nbsp; ∫[0 → r] μ(a)/r da = (1/r) · ∫[0 → r] μ(a) da.
-3. For r ≤ a ≤ R (G4), max(a, r) = a: &nbsp; ∫[r → R] μ(a)/a da.
-
-**Result.** B(r) = (1/r) · ∫[0 → r] μ(a) da + ∫[r → R] μ(a)/a da, for 0 < r ≤ R. ∎
-
-**What it means.** In the sum of the shells' terms at a place inside a round body, the shells below the place act as one point at the centre with the amount of energy inside r, and each shell above it adds the same term as at its own centre.
+This result covered a specific case: a round body built of shells around a centre, with a sum that the Lean file takes as a series in Newton's constant cut short, which is not exact. The clock rate at every place, inside the bodies included, for N bodies of arbitrary shape, exactly: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
 
 ---
 
 ## `bodyDeficit_bounded`
 
-Lean proof: [line 370](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean#L370)
-
-**What it proves.** For a round body whose density is bounded, the sum of the shells' terms stays between 0 and K · R²/2 at every place inside the body.
-
-**Symbols.**
-- μ(a): the amount of energy per unit of radius: the shell from a to a + da holds μ(a) da.
-- K: a bound on the density. A shell of radius a has the area 4πa², so a bounded density is μ(a) ≤ K · a².
-- R: the radius of the body. r: the distance from the centre.
-- B(r): the sum of the shells' terms at r.
-- ∫[p → q] … da: the integral over a from p to q.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | The sum of the shells' terms on one grid, each shell adding 1/max(a, r) (`shell_kernel`): B(r) = ∫[0 → R] μ(a)/max(a, r) da. The Lean file takes this sum per unit of (n+1)G/C², with n the power of the clock rate in the law of gravity, and to first order in Newton's constant G | `bodyDeficit` |
-| G2 | μ is continuous | hypothesis `hμ` |
-| G3 | μ(a) ≥ 0 at every a ≥ 0 | hypothesis `hμ0` |
-| G4 | A bounded density: μ(a) ≤ K · a² at every a ≥ 0 | hypothesis `hμK` |
-| G5 | r > 0 | hypothesis `hr` |
-| G6 | r ≤ R | hypothesis `hrR` |
-
-**Derivation.**
-
-1. By `bodyDeficit_split`: &nbsp; B(r) = (1/r) · ∫[0 → r] μ(a) da + ∫[r → R] μ(a)/a da.
-2. μ ≥ 0 (G3), so both integrals are zero or more, and 1/r > 0 (G5): &nbsp; B(r) ≥ 0.
-3. By G4: ∫[0 → r] μ(a) da ≤ ∫[0 → r] K · a² da = K · r³/3. So: &nbsp; (1/r) · ∫[0 → r] μ(a) da ≤ K · r²/3.
-4. For a ≥ r > 0, G4 gives μ(a)/a ≤ K · a. So: &nbsp; ∫[r → R] μ(a)/a da ≤ ∫[r → R] K · a da = K · (R² − r²)/2.
-5. K ≥ 0, because 0 ≤ μ(r) ≤ K · r² (G3, G4) and r² > 0. Add steps 3 and 4: &nbsp; B(r) ≤ K · r²/3 + K · (R² − r²)/2 = K · R²/2 − K · r²/6 ≤ K · R²/2.
-
-**Result.** 0 ≤ B(r) ≤ K · R²/2, for 0 < r ≤ R. ∎
-
-**What it means.** For a round body with a bounded density, the sum of the shells' terms stays bounded at every distance from the centre, however small. A point with the same amount of energy adds that amount over r, which grows without bound as r → 0.
+This result covered a specific case: a round body built of shells around a centre, with a sum that the Lean file takes as a series in Newton's constant cut short, which is not exact. With a bounded density, the clock rate at every place, inside the bodies included, for N bodies of arbitrary shape, exactly: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
 
 ---
 
 ## `bodyDeficit_hasDerivAt`
 
-Lean proof: [line 419](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean#L419)
-
-**What it proves.** Inside a round body, the slope of the sum of the shells' terms at r is −m(r)/r², with m(r) the amount of energy inside r.
-
-**Symbols.**
-- μ(a): the amount of energy per unit of radius: the shell from a to a + da holds μ(a) da.
-- R: the radius of the body. r: the distance from the centre.
-- B(r): the sum of the shells' terms at r. Minus its slope is the gravitational acceleration of the sum at r.
-- m(r) = ∫[0 → r] μ(a) da: the amount of energy inside r.
-- ∫[p → q] … da: the integral over a from p to q.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | The sum of the shells' terms on one grid, each shell adding 1/max(a, r) (`shell_kernel`): B(r) = ∫[0 → R] μ(a)/max(a, r) da. The Lean file takes this sum per unit of (n+1)G/C², with n the power of the clock rate in the law of gravity, and to first order in Newton's constant G | `bodyDeficit` |
-| G2 | μ is continuous | hypothesis `hμ` |
-| G3 | r > 0 | hypothesis `hr` |
-| G4 | r < R | hypothesis `hrR` |
-
-**Derivation.**
-
-1. Every x with 0 < x < R is covered by `bodyDeficit_split`, and such x surround r (G3, G4): &nbsp; B(x) = (1/x) · m(x) + ∫[x → R] μ(a)/a da.
-2. μ is continuous (G2), so m′(r) = μ(r); and 1/x has the slope −1/r² at r. The slope of the product: &nbsp; ((1/x) · m(x))′ = −m(r)/r² + μ(r)/r.
-3. The second integral has x as its lower end, so its slope at r is: &nbsp; −μ(r)/r.
-4. Add steps 2 and 3; μ(r)/r cancels: &nbsp; B′(r) = −m(r)/r².
-
-**Result.** B′(r) = −(∫[0 → r] μ(a) da)/r², for 0 < r < R. ∎
-
-**What it means.** Inside a round body the gravitational acceleration of the sum at r comes from the amount of energy inside r alone, as m(r)/r². The shells above r add nothing to it.
+This result covered a specific case: a round body built of shells around a centre. The clock rate and the acceleration at every place, inside the bodies included, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
 
 ---
 
 ## `bodyForce_bound`
 
-Lean proof: [line 452](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean#L452)
-
-**What it proves.** With a bounded density, μ(a) ≤ K · a², the term m(r)/r² lies between 0 and K · r/3 at every r > 0.
-
-**Symbols.**
-- μ(a): the amount of energy per unit of radius: the shell from a to a + da holds μ(a) da.
-- K: a bound on the density. A shell of radius a has the area 4πa², so a bounded density is μ(a) ≤ K · a².
-- r: the distance from the centre.
-- m(r) = ∫[0 → r] μ(a) da: the amount of energy inside r. m(r)/r² is the gravitational acceleration of the sum of the shells' terms at r (`bodyDeficit_hasDerivAt`).
-- ∫[p → q] … da: the integral over a from p to q.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | μ is continuous | hypothesis `hμ` |
-| G2 | μ(a) ≥ 0 at every a ≥ 0 | hypothesis `hμ0` |
-| G3 | A bounded density: μ(a) ≤ K · a² at every a ≥ 0 | hypothesis `hμK` |
-| G4 | r > 0 | hypothesis `hr` |
-
-**Derivation.**
-
-1. μ(a) ≥ 0 from 0 to r (G2), so m(r) ≥ 0; and r² > 0 (G4): &nbsp; m(r)/r² ≥ 0.
-2. By G3 (μ is continuous, G1, so both integrals exist): &nbsp; m(r) ≤ ∫[0 → r] K · a² da = K · r³/3.
-3. Divide by r² > 0: &nbsp; m(r)/r² ≤ K · r/3.
-
-**Result.** 0 ≤ (∫[0 → r] μ(a) da)/r² ≤ K · r/3, for every r > 0. ∎
-
-**What it means.** For a round body with a bounded density, the gravitational acceleration of the sum of the shells' terms is at most K · r/3. It goes to zero at the centre: the acceleration has no singularity there.
+This result covered a specific case: a round body around a centre, for which m(r)/r² is the acceleration. With a bounded density, the acceleration at every place, inside the bodies included, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).

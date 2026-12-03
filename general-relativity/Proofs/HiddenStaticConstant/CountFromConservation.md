@@ -10,39 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `static_count_closes_only_without_gravity`
 
-Lean proof: [line 201](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L201)
-
-**What it proves.** Write the amount of energy as one fixed number, 𝓜, in every observer's law of gravity. If energy is conserved, then every clock runs at the same rate and no force acts, at every place.
-
-**Symbols.**
-- r: the distance from the centre. The proof covers every r > r₀.
-- f(r): the clock rate at r, compared with the far observer A's clock.
-- g(r): the acceleration that an observer on a platform at r feels. It is what it takes to stay in place.
-- m(r): the amount of energy in the law of gravity that the observer at r writes.
-- 𝓜: the amount of energy in A's units. C: the speed of light.
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | 𝓜 > 0 and C > 0 | `Setting` |
-| G2 | The one fixed number: m(r) = 𝓜 at every r | `staticConstant` |
-| G3 | An energy E read at r comes to f(r) · E in A's units | `toA` |
-| G4 | Conserved: f(r) · m(r) = 𝓜 at every r > r₀ | `CountCloses`, hypothesis `hcount` |
-| G5 | The clock changes with height as the force sets it: f′(r) = g(r)/C² at every r > r₀ | `ClockStep`, hypothesis `hstep` |
-
-**Derivation.**
-
-1. Put G2 into G4: &nbsp; f(r) · 𝓜 = 𝓜.
-2. Move everything to one side: &nbsp; (f(r) − 1) · 𝓜 = 0.
-3. 𝓜 is not zero (G1), so &nbsp; f(r) = 1, at every r > r₀.
-4. f is the same number at every r > r₀, so its slope is zero there: &nbsp; f′(r) = 0.
-5. Put that into G5: &nbsp; g(r)/C² = 0.
-6. C is not zero (G1), so &nbsp; g(r) = 0, at every r > r₀.
-
-**Result.** f(r) = 1 and g(r) = 0 at every r > r₀. ∎
-
-**What it means.** One fixed number for every observer keeps the amount of energy constant only where no observer needs a force to stay in place. Wherever gravity acts, the fixed number and conservation cannot both hold.
+This result covered a specific case: the places r > r₀ along a radius from a centre (or along a path out to infinite distance), a set that reaches out to infinite distance and cannot be bounded. Its general form, for every clock rate, every acceleration and any open set of moments and places, in any arrangement: [`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185). With the fixed number 𝓜 in every observer's law, the clock step and conservation, every clock on the set runs at A's rate and no force acts there.
 
 ---
 
@@ -54,9 +22,9 @@ Lean proof: [line 85](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 **Symbols.**
 - 𝓜: the amount of energy in A's units.
-- f₁, f₂: the clock rates at two places, compared with the far observer A's clock.
+- f₁, f₂: the clock rates at any places P₁ and P₂, compared with the far observer A's clock.
 - 𝓜/f₁, 𝓜/f₂: the amount of energy as the observer at each place reads it. An energy E read where the clock runs at f comes to f · E in A's units.
-- I = ln(f₁/f₂). The Lean file names it the integral of f · dr between the two places.
+- I = ln(f₁/f₂). The Lean file names it the integral of f · dr between P₁ and P₂.
 
 **Given.**
 
@@ -74,7 +42,7 @@ Lean proof: [line 85](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 2. Take 𝓜 out (f₁ is not zero): &nbsp; 𝓜 − f₂ · (𝓜/f₁) = 𝓜(1 − f₂/f₁).
 3. Put step 1 into step 2: &nbsp; 𝓜 − f₂ · (𝓜/f₁) = 𝓜(1 − e^(−I)).
 
-*Part 2: zero only where the two clock rates are equal.*
+*Part 2: zero only where the clock rates f₁ and f₂ are equal.*
 
 4. If 𝓜(1 − f₂/f₁) = 0, then, 𝓜 not being zero (G1), f₂/f₁ = 1, so &nbsp; f₁ = f₂.
 5. If f₁ = f₂, then f₂/f₁ = 1 and &nbsp; 𝓜(1 − 1) = 0.
@@ -97,40 +65,10 @@ Lean proof: [line 85](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 - if f₂ ≤ f₁, then 𝓜 I − 𝓜 I²/2 ≤ 𝓜 − f₂ · (𝓜/f₁) ≤ 𝓜 I;
 - f₂ · (𝓜/f₂) = 𝓜. ∎
 
-**What it means.** A reading of the amount of energy that is carried from one observer to another without an update does not keep the amount of energy, wherever the two clocks run at different rates. The reading that is updated to each observer keeps it exactly.
+**What it means.** A reading of the amount of energy that is carried from an observer to another without an update does not keep the amount of energy, wherever the clocks at P₁ and P₂ run at different rates. The reading that is updated to each observer keeps it exactly.
 
 ---
 
 ## `function_keeps_count`
 
-Lean proof: [line 254](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L254)
-
-**What it proves.** Write the amount of energy in each observer's law of gravity as that observer reads it, 𝓜/f(r). Then energy is conserved at every place outside L, and the force that holds a test body in place, in A's units, is Newton's law with the whole amount 𝓜.
-
-**Symbols.**
-- r: the distance from the centre. The proof covers every r > L.
-- f(r): the clock rate at r, compared with the far observer A's clock.
-- g(r): the acceleration that an observer on a platform at r feels. It is what it takes to stay in place.
-- f(r) · g(r): the force that holds a test body in place at r, per unit of the body's rest energy over C², in A's units.
-- 𝓜: the amount of energy in A's units. G: Newton's constant. C: the speed of light. L = 2G𝓜/C².
-
-**Given.**
-
-| | Statement | In the Lean |
-|---|---|---|
-| G1 | 𝓜 > 0, G > 0 and C > 0; L = 2G𝓜/C² | `Setting`, `Setting.L` |
-| G2 | An energy E read at r comes to f(r) · E in A's units | `toA` |
-| G3 | The amount of energy as the observer at r reads it: 𝓜/f(r) | `countRead` |
-| G4 | f(r) > 0 at every r > L | hypothesis `hpos` |
-| G5 | The observer's law of gravity holds that reading: g(r) = G · (𝓜/f(r))/r² at every r > L | `LawOfGravity`, hypothesis `hlaw` |
-
-**Derivation.**
-
-1. Take any r > L. By G4, f(r) is not zero.
-2. Convert the reading G3 to A's units with G2 (`toA_countRead`): &nbsp; f(r) · (𝓜/f(r)) = 𝓜.
-3. Multiply G5 by f(r) (`function_counted_force_is_newton`): &nbsp; f(r) · g(r) = f(r) · G · (𝓜/f(r))/r².
-4. Cancel f(r) (step 1): &nbsp; f(r) · g(r) = G𝓜/r².
-
-**Result.** At every r > L: f(r) · (𝓜/f(r)) = 𝓜, which is conservation as the Lean defines it (`CountCloses`); and f(r) · g(r) = G𝓜/r². ∎
-
-**What it means.** With the amount of energy as each observer reads it in that observer's law of gravity, the amount of energy is the same at every place outside L, and the holding force in A's units is Newton's law with the whole amount 𝓜. The function of the observer keeps what the one fixed number of the first section cannot.
+This result covered a specific case: the law of gravity around a centre, on the region r > L named by L (there is no difference between inside and outside L). Its first part, for every clock rate, any set of moments and places and any arrangement: every observer's law holding 𝓜/f conserves the amount of energy ([`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151)). Its second part, the holding force in A's units with the law of gravity each observer writes, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean).
