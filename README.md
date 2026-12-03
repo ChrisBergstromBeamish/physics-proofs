@@ -12,6 +12,11 @@ A physics proof is the derivation behind a Lean proof, written the way a physici
 |---|---|---|
 | General relativity | [general-relativity](general-relativity) | [lean-proofs/general-relativity](https://github.com/ChrisBergstromBeamish/lean-proofs/tree/main/general-relativity) |
 
+
+## The requirements of the proofs
+
+Every result here is carried by mathematics in the general sense, and so is every step that leads to it: it holds for every clock, every metric, every arrangement of bodies, every two places, not for one chosen case. A particular case is never proved on its own; it is an instance of a general result. Worked examples carry nothing, are reported to the author first, and are expected only once the theory is complete. There is no difference between inside and outside L. The full text, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](REQUIREMENTS.md).
+
 ## How the folders match
 
 The folders here are the folders of the repository [lean-proofs](https://github.com/ChrisBergstromBeamish/lean-proofs). A Lean file and its physics proofs have the same path. Only the repository and the ending differ:

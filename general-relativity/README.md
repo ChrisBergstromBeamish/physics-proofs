@@ -23,3 +23,7 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 | [Proofs/HiddenStaticConstant/WorkedFall.md](Proofs/HiddenStaticConstant/WorkedFall.md) | [Proofs/HiddenStaticConstant/WorkedFall.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/WorkedFall.lean) | 5 |
 
 The other files are added as their physics proofs are written.
+
+## Requirements, in this folder
+
+A physics proof is written only for a Lean proof in the smallest set of proofs that carries the documents, and it is as general as its Lean proof. It carries no worked examples. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../REQUIREMENTS.md).

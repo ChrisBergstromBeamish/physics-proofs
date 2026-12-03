@@ -11,3 +11,7 @@ The Lean files: [lean-proofs/general-relativity/Proofs/](https://github.com/Chri
 Folders: [FieldEquations](FieldEquations), [HiddenStaticConstant](HiddenStaticConstant).
 
 These physics proofs are NOT load bearing. The Lean proofs carry every result.
+
+## Requirements, in this folder
+
+A physics proof is written only for a Lean proof in the smallest set of proofs that carries the documents, and it is as general as its Lean proof. It carries no worked examples. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../REQUIREMENTS.md).

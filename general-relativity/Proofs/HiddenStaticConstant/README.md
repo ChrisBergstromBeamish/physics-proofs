@@ -15,3 +15,7 @@ The Lean files: [lean-proofs/general-relativity/Proofs/HiddenStaticConstant](htt
 | [WorkedFall.md](WorkedFall.md) | [WorkedFall.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/WorkedFall.lean) | `frozen_reading_breaks_count`, `compounded_reading_keeps_count`, `not_frozenReadingKeepsCount`, `fall_integral`, `worked_fall_instance` |
 
 These physics proofs are NOT load bearing. The Lean proofs carry every result.
+
+## Requirements, in this folder
+
+A physics proof is written only for a Lean proof in the smallest set of proofs that carries the documents, and it is as general as its Lean proof. It carries no worked examples. The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../../REQUIREMENTS.md).
