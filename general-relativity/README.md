@@ -4,10 +4,19 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 
 **These physics proofs are NOT load bearing.** The Lean proofs carry every result. Where a physics proof and its Lean proof differ, the Lean proof leads.
 
-31 general physics proofs stand, in 8 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
+76 general physics proofs stand, in 17 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
 
 | Physics proofs | State | The Lean file |
 |---|---|---|
+| [Proofs/General/DoesNotImply.md](Proofs/General/DoesNotImply.md) | GENERAL | [Proofs/General/DoesNotImply.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean) |
+| [Proofs/General/Members.md](Proofs/General/Members.md) | GENERAL | [Proofs/General/Members.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean) |
+| [Proofs/General/Clock.md](Proofs/General/Clock.md) | GENERAL | [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean) |
+| [Proofs/General/Source.md](Proofs/General/Source.md) | GENERAL | [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean) |
+| [Proofs/General/Scale.md](Proofs/General/Scale.md) | GENERAL | [Proofs/General/Scale.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean) |
+| [Proofs/General/Motion.md](Proofs/General/Motion.md) | GENERAL | [Proofs/General/Motion.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean) |
+| [Proofs/General/Curvature.md](Proofs/General/Curvature.md) | GENERAL | [Proofs/General/Curvature.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean) |
+| [Proofs/General/CurvatureAlongPaths.md](Proofs/General/CurvatureAlongPaths.md) | GENERAL | [Proofs/General/CurvatureAlongPaths.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean) |
+| [Proofs/General/CausalBoundary.md](Proofs/General/CausalBoundary.md) | GENERAL | [Proofs/General/CausalBoundary.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean) |
 | [Proofs/AnyClock.md](Proofs/AnyClock.md) | GENERAL | [Proofs/AnyClock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean) |
 | [Proofs/ConservationGeneral.md](Proofs/ConservationGeneral.md) | GENERAL | [Proofs/ConservationGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean) |
 | [Proofs/BianchiGeneral.md](Proofs/BianchiGeneral.md) | GENERAL | [Proofs/BianchiGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean) |

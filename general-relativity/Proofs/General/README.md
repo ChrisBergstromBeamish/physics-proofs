@@ -1,0 +1,27 @@
+# General: the physics proofs
+
+The Lean files: [lean-proofs/general-relativity/Proofs/General](https://github.com/ChrisBergstromBeamish/lean-proofs/tree/main/general-relativity/Proofs/General)
+
+The general proofs: each holds for an arbitrary distribution of energy, at every place and moment its statement names, with no number that picks a case.
+
+| Physics proofs | State | The Lean file | General proofs on the page |
+|---|---|---|---|
+| [DoesNotImply.md](DoesNotImply.md) | GENERAL | [DoesNotImply.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean) | `conservation_and_bianchi_do_not_give_einstein`, `every_divergence_free_source`, `fails_every_kappa_lambda`, `every_smooth_metric_refutes`, `kappa_zero_refutes_class`, `kappa_zero_refutes`, `not_implyOnEveryOpenSet`, `not_conservationAndBianchiImplyEinsteinLambda`, `not_conservationAndBianchiImplyEinsteinLorentzian`, `conservedOn_fixed_iff`, `not_conserved_where_clock_ne_one`, `not_conserved_where_force`, `gr_test_passes_and_amount_not_conserved`, `moving_gr_test_passes_and_amount`, `t2_members_with_force`, `t2_member_linear` |
+| [Members.md](Members.md) | GENERAL | [Members.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean) | `member_einstein`, `member_einstein_not_multiple`, `members_fail_every_kappa_lambda`, `members_refute_kappa_zero` |
+| [Clock.md](Clock.md) | GENERAL | [Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean) | `clockStep_from_conservation`, `clock_paths_from_conservation`, `clock_response_symmetric` |
+| [Source.md](Source.md) | GENERAL | [Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean) | `complete_amount`, `complete_amount_measure` |
+| [Scale.md](Scale.md) | GENERAL | [Scale.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean) | `faller_split`, `free_amount_constant`, `bridge_between_two_places`, `bridge_between_two_places_at_rest`, `joined_rods_from_bridge`, `joined_rods_scale_free` |
+| [Motion.md](Motion.md) | GENERAL | [Motion.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean) | `free_amount_constant_from_conservation`, `bridge_between_two_places_derived`, `free_amount_rate`, `moving_observer_reads`, `carrier_at_place`, `torques_sum_zero`, `angular_momentum_conserved` |
+| [Curvature.md](Curvature.md) | GENERAL | [Curvature.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean) | `still_metric_curvature`, `clock_curv`, `clock_curv_sum`, `space_curv_across` |
+| [CurvatureAlongPaths.md](CurvatureAlongPaths.md) | GENERAL | [CurvatureAlongPaths.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean) | `clock_along_straightest_path`, `clock_curv_from_factor` |
+| [CausalBoundary.md](CausalBoundary.md) | GENERAL | [CausalBoundary.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean) | `length_between_observers` |
+
+These physics proofs are NOT load bearing. The Lean proofs carry every result.
+
+## Requirements, in this folder
+
+A physics proof is written only for a Lean proof in the smallest set of proofs that carries the documents, and it is as general as its Lean proof. It carries no worked examples.
+
+THE NUMBER TEST (the author, 3 December 2026): "We CANNOT use a number. If we are using a number, then the work is not in the general sense." A statement or a step that uses a number is not general: one body, two bodies, one clock, one place, a power n = 1, a value such as r = 12L/7, the measured values of a chosen object. Write N bodies, N places, N clocks, every n, every r. One is allowed where it represents N point masses as one point mass (the author, 3 December 2026); a conversion to one observer's units stays as written. What passes the number test, and what never does (the author, 3 December 2026). It passes: a conversion to one observer's units; one point mass that represents N point masses; a number the mathematics produces (the 2 in L = 2G𝓜/C², an exponent, a factor ½); the number of continuous derivatives a statement needs; one time coordinate and three distance coordinates, a specific case the author allows ("we can have only one time coordinate and three distance coordinates"; Dimensions_Sketch.html shows the results for any number of distance coordinates); a number inside a transitive argument, "if and only iff it is required for the transitive argument", with the transitive argument made explicit and obvious; a specific case "if, and only if it shows that a specific use case that is commonly referenced in textbooks is invalid and names the general case that must be solved instead AND points to the general case"; labels (section numbers, dates, line numbers, names such as O1 and G3). It never passes: an approximation. "First order" and "second order" imply approximations; they are replaced by the general calculation, and flagged as probably an unnecessary argument about a specific case.
+
+The full requirements, with the ten questions every proof and every step has to pass: [REQUIREMENTS.md](../../../REQUIREMENTS.md).

@@ -70,7 +70,7 @@ Lean proof: [line 112](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `clockStep_of_logStep`
 
-This result covered a specific case: the places r > r₀ along a radius from a centre (or along a path out to infinite distance), a set that reaches out to infinite distance and cannot be bounded. The clock step at every moment and place of any set of moments and places, in any arrangement: [`ClockStepOn`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L124). Its form per unit of the observer's own ruler, d ln f = g · dℓ/C², as the same statement at every place, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
+This result covered a specific case: the places r > r₀ along a radius from a centre (or along a path out to infinite distance), a set that reaches out to infinite distance and cannot be bounded. The clock step at every moment and place of any set of moments and places, in any arrangement: [`ClockStepOn`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L131). Its form per unit of the observer's own ruler, d ln f = g · dℓ/C², as the same statement at every place, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Clock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean).
 
 ---
 
@@ -168,31 +168,31 @@ Lean proof: [line 170](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `hasDerivAt_staticClock`
 
-This result covered a specific case: the chosen clock 1 − L/(2r) that the fixed number 𝓜 gives around a centre. What it served holds for every clock rate, any open set of moments and places and any arrangement: with the fixed number 𝓜 in every observer's law, the clock step and conservation, every clock on the set runs at A's rate and no force acts there ([`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185)), and the law with the fixed number then gives no acceleration ([`static_conserved_law_gives_no_acceleration`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L257)).
+This result covered a specific case: the chosen clock 1 − L/(2r) that the fixed number 𝓜 gives around a centre. What it served holds for every clock rate, any open set of moments and places and any arrangement: with the fixed number 𝓜 in every observer's law, the clock step and conservation, every clock on the set runs at A's rate and no force acts there ([`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L192)), and the law with the fixed number then gives no acceleration ([`static_conserved_law_gives_no_acceleration`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L264)).
 
 ---
 
 ## `tendsto_staticClock`
 
-This result covered a specific case: the chosen clock 1 − L/(2r) that the fixed number 𝓜 gives around a centre. What it served holds for every clock rate, any open set of moments and places and any arrangement: [`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185) and [`static_conserved_law_gives_no_acceleration`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L257).
+This result covered a specific case: the chosen clock 1 − L/(2r) that the fixed number 𝓜 gives around a centre. What it served holds for every clock rate, any open set of moments and places and any arrangement: [`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L192) and [`static_conserved_law_gives_no_acceleration`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L264).
 
 ---
 
 ## `countCloses_iff_law_holds_countRead`
 
-This result covered a specific case: the places r > r₀ along a radius from a centre (or along a path out to infinite distance), a set that reaches out to infinite distance and cannot be bounded. Its general form, for every clock rate, every amount and any set of moments and places, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151). Wherever f ≠ 0 on the set, f · m = 𝓜 at every moment and place of the set exactly when every observer's law there holds 𝓜/f.
+This result covered a specific case: the places r > r₀ along a radius from a centre (or along a path out to infinite distance), a set that reaches out to infinite distance and cannot be bounded. Its general form, for every clock rate, every amount and any set of moments and places, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L158). Wherever f ≠ 0 on the set, f · m = 𝓜 at every moment and place of the set exactly when every observer's law there holds 𝓜/f.
 
 ---
 
 ## `countCloses_iff_weighing`
 
-This result covered a specific case: the law of gravity G · m/r² around a centre, on the places r > r₀. Conservation with every observer's law holding 𝓜/f, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151). The law of gravity each observer writes, and the amount each observer gets from the acceleration at that observer's own place, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean).
+This result covered a specific case: the law of gravity G · m/r² around a centre, on the places r > r₀. Conservation with every observer's law holding 𝓜/f, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L158). The law of gravity each observer writes, and the amount each observer gets from the acceleration at that observer's own place, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean).
 
 ---
 
 ## `countCloses_iff_counted_force_newton`
 
-This result covered a specific case: the law of gravity G · m/r² around a centre, on the places r > r₀. Conservation with every observer's law holding 𝓜/f, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L151). The holding force in A's units with the law of gravity each observer writes, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean).
+This result covered a specific case: the law of gravity G · m/r² around a centre, on the places r > r₀. Conservation with every observer's law holding 𝓜/f, in any arrangement: [`conservedOn_iff_law_holds_amountRead`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L158). The holding force in A's units with the law of gravity each observer writes, for N bodies of arbitrary shape: Lean proof to come: [Proofs/General/Source.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean).
 
 ---
 
@@ -204,4 +204,4 @@ This result covered a specific case: the law of gravity G · m/r² around a cent
 
 ## `countCloses_not_forced`
 
-This result covered a specific case: its "does not imply" was carried by a chosen case, the fixed number 𝓜 with the clock 1 − L/(2r) around a centre, on the region r > L named by L (there is no difference between inside and outside L). For every clock rate, any open set of moments and places and any arrangement, the fixed number with the clock step conserves only where no force acts: [`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L185). The general counterexample, a whole class on which these premises hold and conservation fails: Lean proof to come: [Proofs/General/DoesNotImply.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean).
+This result covered a specific case: its "does not imply" was carried by a chosen case, the fixed number 𝓜 with the clock 1 − L/(2r) around a centre, on the region r > L named by L (there is no difference between inside and outside L). For every clock rate, any open set of moments and places and any arrangement, the fixed number with the clock step conserves only where no force acts: [`static_conserved_only_without_gravity`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L192). The general counterexample, a whole class on which these premises hold and conservation fails: Lean proof to come: [Proofs/General/DoesNotImply.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean).

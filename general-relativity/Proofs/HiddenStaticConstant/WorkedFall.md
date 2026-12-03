@@ -16,7 +16,7 @@ Lean proof: [line 35](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 **Symbols.**
 - f₁, f₂: the clock rates where the body is let go and where it is read, compared with the far observer A's clock.
-- I = ln(f₁/f₂): the integral of f · dr of the fall, per unit of the body's energy, along any path between the places of the fall ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L41)).
+- I = ln(f₁/f₂): the integral of f · dr of the fall, per unit of the body's energy, along any path between the places of the fall ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47)).
 - A reading γ of the body's energy, per unit of its rest energy, taken where the clock runs at f, comes to γ · f in A's units. The body is let go at rest: its reading is 1 and its energy in A's units is f₁.
 - 1 + I: the body's reading at the lower place when the reading is frozen at the value of the start. The reading that is updated at every step is e^I (`compounded_reading_keeps_count`).
 
@@ -49,7 +49,7 @@ Lean proof: [line 54](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 **Symbols.**
 - f₁, f₂: the clock rates where the body is let go and where it is read, compared with the far observer A's clock.
-- I = ln(f₁/f₂): the integral of f · dr of the fall, per unit of the body's energy, along any path between the places of the fall ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L41)).
+- I = ln(f₁/f₂): the integral of f · dr of the fall, per unit of the body's energy, along any path between the places of the fall ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47)).
 - e^I: the body's reading at the lower place, per unit of its rest energy, when the reading is updated at every step. It comes to e^I · f₂ in A's units.
 
 **Given.**
@@ -100,7 +100,7 @@ Lean proof: [line 60](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 ## `fall_integral`
 
-This result covered a specific case: the chosen clock √(1 − L/r) around a centre, on the region r > L named by L (there is no difference between inside and outside L). Its general form, for every clock that changes as the force sets it, along any path between any places: [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L41), ln(f(b)/f(a)) = ∫ g/(C² f) along the path; its physics proof is in [SameClock.md](../FieldEquations/SameClock.md#clock_ratio_eq_fdr_integral).
+This result covered a specific case: the chosen clock √(1 − L/r) around a centre, on the region r > L named by L (there is no difference between inside and outside L). Its general form, for every clock that changes as the force sets it, along any path between any places: [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47), ln(f(b)/f(a)) = ∫ g/(C² f) along the path; its physics proof is in [SameClock.md](../FieldEquations/SameClock.md#clock_ratio_eq_fdr_integral).
 
 ---
 
@@ -116,7 +116,7 @@ This result covered a specific case: the chosen clock √(1 − L/r) around a ce
 >
 > **Symbols.**
 > - f(r) = √(1 − 1000/r): the clock rate at r, compared with the far observer A's clock, with L = 1000.
-> - I = ln(f(2000)/f(1100)): the integral of f · dr of the fall, per unit of the body's energy ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L41)).
+> - I = ln(f(2000)/f(1100)): the integral of f · dr of the fall, per unit of the body's energy ([`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47)).
 > - (1 + I) · f(1100): the body's energy in A's units at r = 1100, per unit of its rest energy, with the reading frozen at the value of the start.
 > - e^I · f(1100): the same, with the reading updated at every step.
 >

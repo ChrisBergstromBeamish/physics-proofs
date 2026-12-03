@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `clock_eq_exp_neg_fdr_integral`
 
-Lean proof: [line 65](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L65)
+Lean proof: [line 69](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L69)
 
 **What it proves.** The integral of f · dr from a place a out to infinite distance has a limit I, and the clock rate at a is exactly f(a) = e^(−I).
 
@@ -35,9 +35,9 @@ Lean proof: [line 65](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 *Part 1: the limit exists, and it is −ln f(a).*
 
-1. For every b ≥ a the path from a to b lies in [a, ∞), so G1 to G3 hold on it, and [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L41) gives &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds = ln(f(b)/f(a)).
+1. For every b ≥ a the path from a to b lies in [a, ∞), so G1 to G3 hold on it, and [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47) gives &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds = ln(f(b)/f(a)).
 2. f(a) > 0 (G2) and f(b) → 1 as b → ∞ (G4), so f(b)/f(a) → 1/f(a) > 0; ln is continuous there: &nbsp; ln(f(b)/f(a)) → ln(1/f(a)) = −ln f(a).
-3. Steps 1 and 2 ([`tendsto_fdr_integral_atTop`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L89)): &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds → −ln f(a) as b → ∞.
+3. Steps 1 and 2 ([`tendsto_fdr_integral_atTop`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L95)): &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds → −ln f(a) as b → ∞.
 
 *Part 2: a number is that limit exactly when f(a) = e^(−I).*
 
@@ -52,7 +52,7 @@ Lean proof: [line 65](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 ## `clock_compare_one_iff_fdr_integral`
 
-Lean proof: [line 85](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L85)
+Lean proof: [line 89](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L89)
 
 **What it proves.** The clock at a runs slower than A's exactly when the integral of f · dr from a out to infinite distance is positive, at A's rate exactly when it is zero, and faster exactly when it is negative.
 
@@ -85,7 +85,7 @@ Lean proof: [line 85](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 ## `clock_lt_one_of_g_pos`
 
-Lean proof: [line 99](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L99)
+Lean proof: [line 103](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L103)
 
 **What it proves.** If the acceleration that holds an observer on a platform is positive at every place of the path from a out to infinite distance, the clock runs slower than A's at every place of that path.
 
@@ -119,7 +119,7 @@ Neither f > 0 nor the continuity of g/(C² f) is asked.
 
 ## `clock_eq_exp_neg_fdr_integral_path`
 
-Lean proof: [line 133](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L133)
+Lean proof: [line 138](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean#L138)
 
 **What it proves.** In any arrangement of energy, along any path from a place out to infinite distance, the integral of f · dr along the path has a limit I, and the clock rate at the place is exactly e^(−I).
 
