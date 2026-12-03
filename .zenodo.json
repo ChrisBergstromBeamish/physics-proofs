@@ -1,0 +1,35 @@
+{
+  "title": "Physics proofs: general relativity and the conservation laws",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Bergstrom, Chris",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "A physics proof for each Lean proof of the repository lean-proofs: the same derivation, written the way a physicist would write it (what is given, the steps, the result). A physics proof is not load bearing: the Lean proof, checked by Lean's kernel, carries the result. The folders are the folders of lean-proofs, so a Lean file and its physics proofs have the same path. Not peer-reviewed.",
+  "keywords": [
+    "general relativity",
+    "conservation of energy",
+    "Schwarzschild solution",
+    "Einstein field equations",
+    "derivations"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ChrisBergstromBeamish/lean-proofs",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://chrisbergstrombeamish.github.io/general-relativity/",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
