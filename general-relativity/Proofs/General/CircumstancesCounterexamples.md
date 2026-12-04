@@ -61,7 +61,7 @@ and for every μ, ε, E_b and every light z, Eℓ, Mℓ, I, t₀, t₁:
 | G10 | t₀ and t₁ are in I, z(t₀) = x(a) and z(t₁) = x(b): the light leaves x(a) and arrives at x(b) along its path z | `t₀ ∈ I`, `t₁ ∈ I`, `z t₀ = x a`, `z t₁ = x b` | mathematics (the light's path) |
 | G11 | Eℓ(t₀) = ε and Eℓ(t₁) = E_b | `Eℓ t₀ = ε`, `Eℓ t₁ = Eb` | DEFINITION of ε and E_b |
 | G12 | Mℓ(t, q) = Mℓ(t₀, q) for every t in I and every q: the complete amount is the same at every point of the light's path | `∀ t ∈ I, ∀ q : ℝ, Mℓ t q = Mℓ t₀ q` | A3.1 (DEFINITION) |
-| G13 | For every t in I, q ↦ Mℓ(t, q) has at q = 0 the derivative Eℓ(t)·f(z(t)): the light's own energy times the clock rate at its place | `HasDerivAt (Mℓ t) (Eℓ t * f (z t)) 0` | A3.2 with the class (DEFINITION): every part of the arrangement is still; its words *at every moment* rest on the document *Conservation Requires That Changes Are Instantaneous* (Lean proof to come: [Proofs/General/AtOnce.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean)) |
+| G13 | For every t in I, q ↦ Mℓ(t, q) has at q = 0 the derivative Eℓ(t)·f(z(t)): the light's own energy times the clock rate at its place | `HasDerivAt (Mℓ t) (Eℓ t * f (z t)) 0` | A3.2 with the class (DEFINITION): every part of the arrangement is still; its words *at every moment* rest on the document *Conservation Requires That Changes Are Instantaneous* (its proof is still to come; the file AtOnce.lean does not state it) |
 | G14 | For the sign: σ > 0 and ε > 0 | `0 < σ`, `0 < ε` | the class: a positive scale, light of positive own energy |
 | G15 | For the zero: σ ≠ 0 and ε ≠ 0 | `σ ≠ 0`, `ε ≠ 0` | mathematics |
 
@@ -239,6 +239,109 @@ box   := (f_b - f_a)(K - (m_up - m_down) C^2)   # for all held amounts
 > | Cycle | 0 | ε(ln 2 − 1/2) |
 >
 > ε(ln 2 − 1/2) = 0.193147180559945309417232121458·ε (30 significant digits shown; the value is exactly ε(ln 2 − 1/2)). Each cycle the fixed number's account gains that energy from nothing; the variable's gains nothing.
+
+---
+
+## `cycle_sign_every`
+
+Lean proof: [line 2034](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2034)
+
+**What it proves.** For every real inner-product space E of places, every setting, every clock rate f of the place, every path with the clock step, every probe and every light as in (0) and (ii) of [`constant_runs_a_machine_that_creates_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476), and every scale σ: if σε > 0, the return of the probe-and-light cycle, every reading converted at the one scale σ, is positive exactly when y, the integral of f · dr from x(a) to x(b), is not zero; if σε < 0, it is negative exactly when y ≠ 0.
+
+**Which theorem it extends, and how.** The sign clause of conjunct (ii) of `constant_runs_a_machine_that_creates_energy` asks σ > 0 and ε > 0 (G14 there). This theorem gives the sign for every σ and every ε whose product is not zero. It is proved from that conjunct's value of the return, σε(y − 1 + e^(−y)), and [`cycle_return_sign`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L282). Nothing of (ii) is weakened.
+
+**What is under test.** As in the section above: Einstein's one fixed number, here held at one scale σ. Not his test, which passes for every metric, and not a solution of his equations. The scale σ is on the comparison side: quantified in the statement, never assumed.
+
+**Symbols.** As in the section above: f, g, the path x(s) with its ends x(a), x(b) and f_a, f_b; y = ∫ₐᵇ g(x(s))(x′(s))/(C² f(x(s))) ds (definition [`fdrIntegral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L364)); the probe μC²; the light z, Eℓ, Mℓ, I, t₀, t₁, with ε and E_b; the cycle converted at the scale σ (definition [`probeLightCycle`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L306) with c = σ).
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | G > 0, C > 0, 𝓜 > 0 | `S : Setting` | DEFINITION |
+| G2 | x has the velocity x′(s) at every s between a and b | `hx` | mathematics |
+| G3 | The clock step at the places of the path: f has at x(s) the derivative g(x(s))/C², that is ∇f = g/C² | `hstep` | DERIVED from A3.1 and A3.2 (as G7 of the section above) |
+| G4 | f(x(s)) > 0 at every s between a and b | `hpos` | mathematics |
+| G5 | s ↦ g(x(s))(x′(s))/(C² f(x(s))) is continuous between a and b | `hk` | mathematics |
+| G6 | t₀ and t₁ are in I, z(t₀) = x(a) and z(t₁) = x(b): the light leaves x(a) and is taken in at x(b), along its path z | `ht₀`, `ht₁`, `hz₀`, `hz₁` | mathematics (the light's path) |
+| G7 | Eℓ(t₀) = ε and Eℓ(t₁) = E_b | `hε`, `hEb` | DEFINITION of ε and E_b |
+| G8 | Mℓ(t, q) = Mℓ(t₀, q) for every t in I and every q: the complete amount is the same at every point of the light's path | `hcons` | A3.1 (DEFINITION) |
+| G9 | For every t in I, q ↦ Mℓ(t, q) has at q = 0 the derivative Eℓ(t)·f(z(t)) | `hentry` | A3.2 with the class (DEFINITION): every part of the arrangement is still (as G13 of the section above) |
+
+The space of places, the clock rate, the path, the probe, the light and the scale σ are any, and so is the sign of σε in each clause. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L. No statement of general relativity is a hypothesis, and none is used.
+
+**Derivation.**
+
+1. Conjunct (ii) of [`constant_runs_a_machine_that_creates_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476), with G1 to G9 (steps 11 to 13 of the section above; the index type of stores of that theorem enters only its (i) and (iii)): the cycle converted at the scale σ returns &nbsp; σε(y − 1 + e^(−y)).
+2. [`cycle_return_sign`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L282): y − 1 + e^(−y) > 0 for y ≠ 0, and it is zero at y = 0.
+3. If σε > 0: where y = 0 the return is σε · 0 = 0, which is not positive; where y ≠ 0 it is the product of two positive numbers. So &nbsp; return > 0 ⟺ y ≠ 0.
+4. If σε < 0: where y = 0 the return is 0, which is not negative; where y ≠ 0 it is a negative number times a positive one. So &nbsp; return < 0 ⟺ y ≠ 0. ∎
+
+**Result.** For every σ: if σε > 0, then (σε(y − 1 + e^(−y)) > 0 ⟺ y ≠ 0); if σε < 0, then (σε(y − 1 + e^(−y)) < 0 ⟺ y ≠ 0); the return being the cycle converted at the scale σ. ∎
+
+**What it means.** Held at any scale, for light of either sign of own energy, the account of one scale does not close wherever the integral of f · dr between the places is not zero: there the return has the sign of σε. With σ > 0 and ε < 0, the light's own energy taken negative, the return is negative exactly when y ≠ 0. The Lean file's text reads the cycle run backwards (every leg reversed, the light sent from x(b) down to x(a)) as returning the negative of the forward account, which is the value at −ε; that reading is the derivation's, leg by leg, and has no Lean statement of its own. With it, the cycle run backwards with σ > 0 and ε > 0 destroys energy in the account of one scale exactly when y ≠ 0. Either way the account of one scale does not close.
+
+**The premise of general relativity this touches.** As in the section above: the amount of energy of a source written as one number, the same for every observer (1915, p. 833; 1916, p. 818, (69), and p. 819, (70a)). Held as the amount in every observer's law, that number converts every reading at one scale (Lemma 0), and by this theorem the closed cycle between places where the integral of f · dr is not zero then creates or destroys energy, with the sign of σε, for every scale and every light. The burden is on the premise wherever that integral is not zero.
+
+**The observation that could decide.** As in the section above: between platforms at different clock rates, the work the holders read for lowering and raising a probe, and the energy with which light sent between them is read at each end. No such observation is on file.
+
+**How to calculate with it.**
+
+```
+INPUT  f_a, f_b      the clock rates at the ends x(a), x(b) of the path, in A's units
+       sigma, eps    the one scale, and the light's own energy where it is sent
+
+y      := integral of f . dr from x(a) to x(b)        # = ln(f_b / f_a)
+return := sigma eps (y - 1 + exp(-y))                 # (ii)
+for sigma eps > 0:  return > 0  exactly when y is not zero
+for sigma eps < 0:  return < 0  exactly when y is not zero
+```
+
+---
+
+## `light_cycles_suffice`
+
+Lean proof: [line 2085](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2085)
+
+**What it proves.** For every index type of stores, every finite set s of stores, every energy factor e that is zero at no store of s and every conversion c: c closes every light cycle between distinct stores of s (for the light sent from the store b to the store a, read with own energy E_b at b and E_a at a, with e_a E_a = e_b E_b, the account c_a E_a − c_b E_b is zero) exactly when it closes every pattern with Σ e·ℰ = 0 (every ℰ with Σ_{i in s} e_i ℰ_i = 0 has Σ_{i in s} c_i ℰ_i = 0), and exactly when c/e is the same at every store of s.
+
+**Which theorem it extends, and how.** The first conjunct of (iii) of [`constant_runs_a_machine_that_creates_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L476), [`cycles_close_iff_ratio_const`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L209), says that c closes every pattern with Σ e·ℰ = 0 exactly when c/e is the same on s; its second conjunct gives the light pattern, which realizes the failure. This theorem, which calls the first, adds that closing the light cycles between distinct stores alone is equivalent to both: no other pattern is needed to decide (iii). Nothing of (iii) is weakened.
+
+**What is under test.** Einstein's one fixed number, through every conversion of the readings that an entry added beside it could make: the conversion c is the object tested, on the comparison side, quantified and never assumed.
+
+**Symbols.** As for (iii) in the section above: ι, any type that indexes stores; s, a finite set of stores; e_i, the energy factor of the store i (f for a store on a platform, γf for a store at rest with an observer in motion); c_i, the conversion of the readings at the store i into A's units; ℰ_i, the energy left in the store i, in its own reading. Besides: E_a and E_b, the own energy of the light sent from the store b to the store a, as read at a and at b.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | e_i ≠ 0 for every store i of s | `he : ∀ i ∈ s, e i ≠ 0` | mathematics (c/e is taken); e: A3.2 (DEFINITION) for stores on platforms, e = f; for stores at rest with observers in motion, e = γf (special relativity at a place, IMPORT, reduced) |
+| G2 | In the light-cycle condition: stores a ≠ b of s, and E_a, E_b with e_a E_a = e_b E_b | `a ≠ b`, `e a * Ea = e b * Eb` | the light's step (DERIVED: the light's entry e·E is the same along its path, as L4 in conjunct (0) of the section above) |
+
+The index type, the finite set, the energy factors and the conversion are any. No store is named: the stores a and b are every distinct stores of s. No statement of general relativity is a hypothesis, and none is used.
+
+**Derivation.**
+
+1. If c closes every light cycle: for stores i ≠ l of s, take a = i, b = l, E_a = e_l and E_b = e_i. Then e_a E_a = e_i e_l = e_b E_b (G2), so c_i e_l − c_l e_i = 0, and with e_i ≠ 0 and e_l ≠ 0 (G1): c_i/e_i = c_l/e_l. For i = l there is nothing to show. So c/e is the same on s.
+2. If c/e is the same on s: c_a E_a = (c_a/e_a)(e_a E_a) and c_b E_b = (c_b/e_b)(e_b E_b) (G1); the two ratios agree and e_a E_a = e_b E_b (G2), so c_a E_a − c_b E_b = 0 for every light cycle.
+3. Steps 1 and 2 are the second conjunct. The first conjunct of (iii), [`cycles_close_iff_ratio_const`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L209), gives: every pattern with Σ e·ℰ = 0 has Σ c·ℰ = 0 exactly when c/e is the same on s. Joined, the first conjunct. ∎
+
+**Result.** (c closes every light cycle between distinct stores of s) ⟺ (every ℰ with Σ_{i in s} e_i ℰ_i = 0 has Σ_{i in s} c_i ℰ_i = 0); and (c closes every light cycle between distinct stores of s) ⟺ (c_i/e_i = c_l/e_l for every i and l of s). ∎
+
+**What it means.** A closed cycle leaves a pattern with Σ e·ℰ = 0 (A3.1 with A3.2), and the light sent between two stores is a closed cycle that leaves the light pattern. So a conversion closes every closed cycle exactly when c/e is the same at every store, and the light cycles alone are needed for the converse: a conversion that closes the light sent between every two stores is already a constant times the energy factor, the variable.
+
+**The premise of general relativity this touches.** As in the section above: the amount of energy of a source written as one number, the same for every observer. An entry added beside the number, a potential energy or any other entry that depends only on where energy is left, changes only the total conversion c; by this theorem the light cycles between stores alone decide whether that conversion closes every cycle, and they close only when it is a constant times e, the variable. The burden is on the premise wherever the energy factors of the stores differ (for stores on platforms, their clock rates).
+
+**How to calculate with it.**
+
+```
+INPUT  s            a finite set of stores
+       e_i, c_i     the energy factor (not zero) and the conversion of the store i
+
+light sent from store b to store a, with e_a E_a = e_b E_b:
+account(a, b) := c_a E_a - c_b E_b  =  E_b e_b (c_a/e_a - c_b/e_b)
+every account(a, b) zero  <=>  c/e the same at every store of s  <=>  every pattern with sum(e E) zero has sum(c E) zero
+```
 
 ---
 
@@ -474,3 +577,103 @@ both balances hold at every V, in every direction
 > | fixed-number momentum | −75E/(68C) | −102E/(68C) | no: before minus after is 27E/(68C) |
 >
 > The formula (a) gives D = 27E/(68C). On S both accounts agree (energy 5E/2, momentum 0); the fixed numbers fail only for the observers who move relative to S.
+
+---
+
+## `ce_l3_without_A3M`
+
+Lean proof: [line 2314](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2314)
+
+**What it proves.** For any finite numbers of bodies before and after an exchange of any form, every κ > 0, every unit χ ≠ 0 and all fixed numbers h, h′ whose energy balance Σ_i h_i = Σ_j h′_j is kept on S, with no A3-M with the fixed numbers:
+- on a line, for every velocities w, w′ below C, every rest energies E₀, E₀′ with each fixed number fixed in S's units (h_i = E₀_i γ(w_i), h′_j = E₀′_j γ(w′_j)) and every relative velocity V below C:
+  - each side's energies read at V minus its fixed numbers: &nbsp; Σ_i E₀_i γ(velIn(V, w_i)) − Σ_i h_i = (γ_V − 1)Σ_i h_i − γ_V V(κΣ_i h_i w_i), &nbsp; and &nbsp; Σ_j E₀′_j γ(velIn(V, w′_j)) − Σ_j h′_j = (γ_V − 1)Σ_j h′_j − γ_V V(κΣ_j h′_j w′_j);
+  - where Σ_i h_i w_i = 0, the first is H(e^(ln γ_V) − 1), and it is positive when H > 0 and V ≠ 0;
+  - for V ≠ 0: the second equals the first exactly when Σ_i h_i w_i = Σ_j h′_j w′_j;
+  - where Σ_i h_i w_i = Σ_j h′_j w′_j, the variable keeps both balances at V: Σ_i E₀_i γ(velIn(V, w_i)) = Σ_j E₀′_j γ(velIn(V, w′_j)) and Σ_i χE₀_i γ(velIn(V, w_i))·velIn(V, w_i) = Σ_j χE₀′_j γ(velIn(V, w′_j))·velIn(V, w′_j);
+- in every real inner-product space E of velocities, for every w, w′ below C and every E₀, E₀′ with h_i = E₀_i γ(|w_i|) and h′_j = E₀′_j γ(|w′_j|):
+  - for every V below C, each side's energies read at V minus its fixed numbers are (γ_V − 1)Σ_i h_i − γ_V κV·(Σ_i h_i w_i), and (γ_V − 1)Σ_j h′_j − γ_V κV·(Σ_j h′_j w′_j); where Σ_i h_i w_i = 0, the first is H(e^(ln γ_V) − 1), positive when H > 0 and V ≠ 0;
+  - (the second equals the first at every V below C) exactly when Σ_i h_i w_i = Σ_j h′_j w′_j;
+  - where Σ_i h_i w_i = Σ_j h′_j w′_j, the variable keeps both balances at every V below C, with the velocities read at V by boostVel.
+
+**Which theorem it extends, and how.** In [`fixed_number_balance_kept_iff_nothing_exchanged`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1649), (c) and the variable's conjuncts stand under A3-M with the fixed numbers (G9 and G16 there) and the momentum balance on S (G10 and G17), which they use only at V = 0, where these give Σ_i h_i w_i = Σ_j h′_j w′_j (steps 5 and 24 there). Here they stand with no A3-M: each side's energies need no momentum hypothesis at all; before and after alike, and the variable's two balances, need only Σ_i h_i w_i = Σ_j h′_j w′_j; and the equivalence of before and after alike with that balance is added. The conjuncts there are its instances: A3-M with the balance on S gives Σ_i h_i w_i = Σ_j h′_j w′_j (steps 5 and 24 there), and this theorem then gives them. Nothing there is weakened; the momentum conjuncts there are not touched.
+
+**What is under test.** As in the section above: Einstein's one fixed number used as the energy of each body by observers in relative motion. Not his test, which passes for every metric ([`gr_test_passes_every_metric`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029)), and not a solution of his equations. The fixed numbers h and h′ are on the comparison side: the statement holds for every value of them, and they are never assumed.
+
+**Symbols.** As in the section above: ι and ι′, any finite types that index the bodies before and after; κ = 1/C²; χ, the unit of momentum; S, the observers on a platform; h_i, h′_j, the fixed numbers, H = Σ_i h_i; w_i, w′_j, the velocities as S reads them; E₀_i, E₀′_j, rest energies; γ = gam(κ, ·) (Lean: [`gam`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L110)), γ_V = gam(κ, V) on a line and gam(κ, |V|) in every direction; velIn(V, w) (definition [`velIn`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L757)) and boostVel(V, w) (definition [`boostVel`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1227)), the velocities read at V on a line and in every direction. A3-M with the fixed numbers (each body's momentum its fixed number times its velocity as read at V) is no hypothesis here.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | κ > 0 | `hκ : 0 < κ` | κ = 1/C², C the unit of speed (DEFINITION) |
+| G2 | χ ≠ 0 | `hχ : χ ≠ 0` | a unit of momentum |
+| G3 | Σ_i h_i = Σ_j h′_j | `hE` | A3.1 kept on the platform S, for the fixed numbers |
+
+On a line, for every w, w′, E₀, E₀′:
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G4 | κw_i² < 1 and κw′_j² < 1 for every body | `∀ i, κ * w i ^ 2 < 1`, `∀ j, κ * w' j ^ 2 < 1` | the class: velocities below C |
+| G5 | h_i = E₀_i γ(w_i) and h′_j = E₀′_j γ(w′_j) | `∀ i, h i = E₀ i * gam κ (w i)`, `∀ j, h' j = E₀' j * gam κ (w' j)` | the fixed numbers fixed in S's units: a hypothesis (the energy E₀γ: DERIVED in special relativity at a place, [`energy_function`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488)) |
+| G6 | κV² < 1 | `κ * V ^ 2 < 1` | the class: a relative velocity below C. The energies E₀γ and the velocities (velIn) read at V: special relativity at a place (IMPORT, reduced) |
+| G7 | For the second clause: Σ_i h_i w_i = 0; for its sign, besides, H > 0 and V ≠ 0 | `∑ i, h i * w i = 0`, `0 < ∑ i, h i`, `V ≠ 0` | the condition of that clause: S reads zero total momentum of the fixed numbers; mathematics |
+| G8 | For the third clause: V ≠ 0 | `V ≠ 0` | mathematics |
+| G9 | For the fourth clause: Σ_i h_i w_i = Σ_j h′_j w′_j | `∑ i, h i * w i = ∑ j, h' j * w' j` | the bodies' momentum balance on S (A3.4 kept on S): with h fixed in S's units (G5), the balance of the momenta χE₀γ(w)w, the momentum of special relativity at a place, A3-M as it carries it, at V = 0 only (UNTRACED, gap D-2). The variable's momentum χE₀γ·velIn read at V, in the conclusion: special relativity at a place with A3-M as it carries it (IMPORT, reduced; A3-M UNTRACED, gap D-2) |
+
+In every direction, for every w, w′, E₀, E₀′ with values of w, w′ in E:
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G10 | κ\|w_i\|² < 1 and κ\|w′_j\|² < 1 for every body | `∀ i, κ * ‖w i‖ ^ 2 < 1`, … | the class |
+| G11 | h_i = E₀_i γ(\|w_i\|) and h′_j = E₀′_j γ(\|w′_j\|) | `∀ i, h i = E₀ i * gam κ ‖w i‖`, … | as G5 |
+| G12 | For the first clause: κ\|V\|² < 1; for its last part Σ_i h_i w_i = 0, and for its sign H > 0 and V ≠ 0 | `κ * ‖V‖ ^ 2 < 1`, `∑ i, h i • w i = 0`, … | as G6 and G7, with boostVel |
+| G13 | For the third clause: Σ_i h_i w_i = Σ_j h′_j w′_j (vectors) | `∑ i, h i • w i = ∑ j, h' j • w' j` | as G9 |
+
+The numbers of bodies, the fixed numbers, the velocities and the relative velocities below C, the directions, the space of velocities and the unit of momentum are any. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L. No statement of general relativity is a hypothesis, and none is used.
+
+**Derivation.**
+
+*On a line* ([`energies_and_variable_line`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2112) and [`energies_alike_iff_balance_line`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2193), steps).
+
+1. [`energies_line`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L805) for each side by itself, with G4, G5 and G6 (step 20 of the section above, per side): &nbsp; Σ_i E₀_i γ(velIn(V, w_i)) − Σ_i h_i = (γ_V − 1)Σ_i h_i − γ_V V(κΣ_i h_i w_i), &nbsp; and the same after with h′ and w′. No momentum hypothesis is used.
+2. With G7: (γ_V − 1)H = H(e^(ln γ_V) − 1), since γ_V > 0 ([`gam_pos`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L115)); and γ_V > 1 for V ≠ 0 ([`one_lt_gam`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L785)), so with H > 0 it is positive.
+3. With G3, step 1 for both sides: &nbsp; (after) − (before) = γ_V V κ(Σ_i h_i w_i − Σ_j h′_j w′_j). &nbsp; With G8, γ_V > 0 and κ > 0 (G1), it is zero exactly when Σ_i h_i w_i = Σ_j h′_j w′_j.
+4. With G9: G3 and G5 give Σ_i E₀_i γ(w_i) = Σ_j E₀′_j γ(w′_j) and Σ_i χE₀_i γ(w_i)w_i = Σ_j χE₀′_j γ(w′_j)w′_j, and [`balance_kept_in_every_frame`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L638) gives both balances at V (step 22 of the section above, with G9 in the place of step 5).
+
+*In every direction* ([`energies_and_variable_every_direction`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2151) and [`energies_alike_iff_balance_every_direction`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2224), steps).
+
+5. [`energies_every_direction`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1461) for each side by itself, with G10, G11 and G12 (step 33 of the section above, per side): (γ_V − 1)Σ_i h_i − γ_V κV·(Σ_i h_i w_i), and the same after. Where Σ_i h_i w_i = 0 it is H(e^(ln γ_V) − 1) (γ_V > 0, [`gamma_facts`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1252)), positive for H > 0 and V ≠ 0 (|V| ≠ 0, [`one_lt_gam`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L785)).
+6. With G3: &nbsp; (after) − (before) = γ_V κV·Δ, &nbsp; Δ = Σ_i h_i w_i − Σ_j h′_j w′_j. If Δ = 0, it is zero at every V. Conversely, suppose it is zero at every V below C. Take V = sΔ with s = 1/(1 + κ|Δ|²) > 0: κ|V|² = s²·κ|Δ|² < 1 ([`small_factor`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L2214), a step: x/(1 + x)² < 1 for every x ≥ 0), so V is below C, and then γ_V κ s|Δ|² = 0 with γ_V > 0 ([`gamma_facts`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1252)), κ > 0 and s > 0: |Δ|² = 0, so Δ = 0.
+7. With G13: G3 and G11 give the totals Σ E₀γ(|w|) and Σ E₀γ(|w|)w the same before and after, and [`variable_every_direction`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean#L1420) gives both balances at every V below C (step 34 of the section above). ∎
+
+**Result.** For any finite ι and ι′, every κ and χ with G1 and G2, and every h, h′ with G3:
+- on a line, for every w, w′, E₀, E₀′ with G4 and G5 and every V with G6: the two formulas of step 1; with G7, Σ_i E₀_i γ(velIn(V, w_i)) − H = H(e^(ln γ_V) − 1), positive when H > 0 and V ≠ 0; with G8, (Σ_j E₀′_j γ(velIn(V, w′_j)) − Σ_j h′_j = Σ_i E₀_i γ(velIn(V, w_i)) − Σ_i h_i) ⟺ Σ_i h_i w_i = Σ_j h′_j w′_j; with G9, the variable's two balances at V;
+- in every real inner-product space E, for every w, w′, E₀, E₀′ with G10 and G11: for every V with κ|V|² < 1 the two formulas of step 5, and with G12 their value and sign where Σ_i h_i w_i = 0; (the two sides equal at every V with κ|V|² < 1) ⟺ Σ_i h_i w_i = Σ_j h′_j w′_j; with G13, the variable's two balances at every V with κ|V|² < 1. ∎
+
+**What it means.** Fixed in S's units, the fixed numbers are not what observers moving relative to S read, and that needs no A3-M: each side's energies read at V exceed its fixed numbers by (γ_V − 1)H − γ_V κV·(Σ h w), and, where S reads zero total momentum of the fixed numbers, by H(e^(ln γ_V) − 1) > 0 for every V ≠ 0 (H > 0). With the energy balance kept on S, those differences agree before and after (at a nonzero relative velocity on a line; at every relative velocity in every direction) exactly when the bodies' momentum balance on S holds, and with that balance the energy factor, the variable, keeps both balances at every relative velocity. Of the imports and untraced premises, the energy part rests on special relativity at a place (IMPORT, reduced) alone; A3-M does not enter it.
+
+**The premise of general relativity this touches.** Stated as a premise: each body's energy is one number, the same for every observer. Einstein's printed number is fixed for a source at rest (1915, p. 834), and his printed lines write none for moving bodies; the premise is the use of one fixed number as each body's energy by observers in relative motion. By this theorem, with no A3-M, the numbers fixed in S's units differ from what the moving observers read by (γ_V − 1)H − γ_V κV·(Σ h w), and by H(e^(ln γ_V) − 1) > 0 for every V ≠ 0 where S reads zero total momentum. The burden is on the premise wherever bodies are read by observers in relative motion. Where the premise and the theorem give the same energies, that agreement is not a result.
+
+**The observation that could decide.** A meeting of bodies whose energies are read by the observers on a platform and by observers moving relative to them: with each body's energy as one fixed number, fixed in S's units, the moving observers read more by (γ_V − 1)H − γ_V κV·(Σ h w). No such observation is on file.
+
+**What it does not show.**
+- The momentum conjuncts (a), (b), (d) and (e) of the section above: they rest on A3-M with the fixed numbers (UNTRACED, gap D-2), and this theorem does not touch them.
+- Exchanges between bodies at places of different clock rate and in relative motion together; arrangements that change in time.
+- Any statement about a solution of Einstein's equations.
+
+**How to calculate with it.** Given the fixed numbers, fixed in S's units, and the velocities before and after, as S reads them, with the energy balance kept on S:
+
+```
+INPUT  kappa      1 / C^2
+       before     bodies i: rest energies E0_i, velocities w_i read by S, |w_i| < C;  h_i := E0_i gamma(w_i)
+       after      bodies j: rest energies E0'_j, velocities w'_j read by S, |w'_j| < C;  h'_j := E0'_j gamma(w'_j)
+                  with sum h = sum h'  (no momentum hypothesis, no A3-M)
+       V          the velocity of the moving observers relative to S, |V| < C
+
+read_minus_fixed(before) := (gamma(V) - 1) sum h  - gamma(V) kappa V . (sum h w)
+read_minus_fixed(after)  := (gamma(V) - 1) sum h' - gamma(V) kappa V . (sum h' w')
+after - before           =  gamma(V) kappa V . (sum h w - sum h' w')
+where sum h w is zero:   read_minus_fixed(before) = (sum h)(exp(ln gamma(V)) - 1), positive for V not zero
+alike  <=>  sum h w = sum h' w'     (on a line: at any nonzero V; in every direction: at every V)
+with sum h w = sum h' w':  the variable (energy E0 gamma, momentum chi E0 gamma w, read at V) keeps both balances
+```

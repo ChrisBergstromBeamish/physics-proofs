@@ -4,7 +4,7 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 
 **These physics proofs are NOT load bearing.** The Lean proofs carry every result. Where a physics proof and its Lean proof differ, the Lean proof leads.
 
-92 general physics proofs stand, in 21 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
+99 general physics proofs stand, in 21 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
 
 | Physics proofs | State | The Lean file |
 |---|---|---|

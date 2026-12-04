@@ -131,7 +131,7 @@ For (ii), for every two members O and O′, every g, x, x′, a, b and every v, 
 | G8 | t_O′ = t_O: the members at one moment t | `O'.1 = O.1` | the class of the integral form |
 | G9 | x(a) = p_O and x(b) = p_O′ | `x a = O.2.1`, `x b = O'.2.1` | mathematics (the path's ends) |
 | G10 | x has the velocity x′(s) at every s of [a, b] | `HasDerivAt x (x' s) s` | mathematics |
-| G11 | The clock step at the places of the path at the moment t: y ↦ f(t, y) has at x(s) the derivative g(t, x(s))/C², that is ∇f = g/C² | `HasFDerivAt (fun y => f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)` | DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323), with g = f·w; its words *at the moment* rest on the document *Conservation Requires That Changes Are Instantaneous* (Lean proof to come: [Proofs/General/AtOnce.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean)) |
+| G11 | The clock step at the places of the path at the moment t: y ↦ f(t, y) has at x(s) the derivative g(t, x(s))/C², that is ∇f = g/C² | `HasFDerivAt (fun y => f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)` | DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323), with g = f·w; its words *at the moment* rest on the document *Conservation Requires That Changes Are Instantaneous* (its proof is still to come; the file AtOnce.lean does not state it) |
 | G12 | f(t, x(s)) > 0 at every s of [a, b] | `0 < f (O.1, x s)` | mathematics |
 | G13 | s ↦ g(t, x(s))(x′(s))/(C² f(t, x(s))) is continuous on [a, b] | `ContinuousOn … (Set.uIcc a b)` | mathematics |
 | G14 | μ > 0 | `0 < μ` | mathematics |
@@ -300,4 +300,67 @@ it exists exactly when I(O, Q) is zero between every two members; it is then �
 # I and J zero together between every two members                                          (vi), (vii)
 for every set: exactly when f(t_O, p_O) and |u_O| agree between every two members
 with the frame's own observers among the members: exactly when every u_O is zero and f(t_O, p_O) agrees
+```
+
+---
+
+## `fixed_at_infinity_with_platforms`
+
+Lean proof: [line 754](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L754)
+
+**What it proves.** Conjunct (vi) of [`fixed_amount_conserved_iff_fdr_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L416), extended to the number fixed at infinite distance. For every real inner-product space E of places, every setting, every clock rate f of the moment and the place, and every set D of observers with f > 0 at every member's place and every member's speed below C: if the frame's own observer on the platform at every member's place, at that member's moment, is a member (the hypothesis of (vi)), then 𝓜, the number fixed at infinite distance, is the amount of energy in every member's law exactly when no member moves relative to the frame and the clock rate at every member's place is 1.
+
+**Which theorem it extends, and how.** Conjunct (vi) of `fixed_amount_conserved_iff_fdr_zero` says, with the same hypothesis, that the number fixed in a member's units, 𝓜/f_O₀, is the amount in every member's law exactly when no member moves relative to the frame and the clock rates at all the members' places agree. This theorem says it of the number fixed at infinite distance, 𝓜, with the clock rate at every member's place equal to 1 where (vi) has the clock rates at all the members' places agreeing. Neither (vi) (it speaks of the number fixed in a member's units) nor (iv) (it does not carry the hypothesis of (vi)) gives it; it is proved from (iv) and from [`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L583). Nothing of (vi) is weakened.
+
+**What is under test.** Of the objects of Einstein's that a result can test (his test of conservation, his one fixed number for the amount of energy, a solution of his equations), this theorem tests his one fixed number, the amount of energy of the source written as one number, fixed at infinite distance and the same for every observer (1915, p. 833; 1916, p. 818, (69), and p. 819, (70a)). It does not test his test ∇_μT^μν = 0, which passes for every metric ([`gr_test_passes_every_metric`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L1029)), and it does not test a solution of his equations. The number 𝓜 is on the comparison side: it appears only inside the statement, never as a hypothesis.
+
+**Symbols.** As in the section of `fixed_amount_conserved_iff_fdr_zero`: E, the places, any real inner-product space; G, C and 𝓜, the constants of the Lean's `Setting S`; A, the observer at infinite distance, at rest there, with clock rate 1; f(t, y), the clock rate in A's units of the observer on a platform at the place y at the moment t; an observer O = (t_O, p_O, u_O), a moment, a place and a velocity relative to the observer on the platform at p_O at t_O; D, any set of observers, the members; γ(u) = 1/√(1 − |u|²/C²) (definition [`energyFactor`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L522)); f_O = f(t_O, p_O)/γ(u_O), O's clock rate in A's units; ConservedAmong(X), short for f_O · X = 𝓜 for every member O.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | G > 0, C > 0, 𝓜 > 0 | `S : Setting` | DEFINITION (𝓜 > 0 is used, through (iv)) |
+| G2 | f(t_O, p_O) > 0 for every member O | hypothesis `hpos` | mathematics (the places where an observer can be on a platform) |
+| G3 | \|u_O\|² < C² for every member O | hypothesis `hu` | the class |
+| G4 | For every member O, the frame's own observer on the platform at O's place at O's moment, (t_O, p_O, 0), is a member | `hK : ∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D` | a HYPOTHESIS of this statement only: our reading of the author's sentence quoted in the section of `fixed_amount_conserved_iff_fdr_zero`, labelled so, as G28 there (HINT for his sentence; the reading is ours). Without it the mathematics gives (iv) of that section: 𝓜 is the amount in every member's law exactly when f_O = 1, that is f(t_O, p_O) = γ(u_O), for every member |
+| G5 | The amount in each member's law: f_O · m_O = 𝓜 | definition [`ConservedAmong`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L166) | as G4 of the section of `fixed_amount_conserved_iff_fdr_zero` |
+| G6 | O's clock rate in A's units: f_O = f(t_O, p_O)/γ(u_O) | definition [`obsClock`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L302) | as G5 of that section: special relativity at a place (IMPORT, reduced) for its reading as that clock rate |
+
+The clock rate f, the set D, the moments, the places and the velocities below C are any. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L. The 1 is the clock rate of A: the conversion to A's units. No statement of general relativity is a hypothesis, and none is used.
+
+**Derivation.**
+
+1. Conjunct (iv) of [`fixed_amount_conserved_iff_fdr_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L416), its first clause, with G1 to G3: &nbsp; ConservedAmong(𝓜) ⟺ f_O = 1 for every member O.
+2. γ(0) = 1 ([`gam_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L128)), so the frame's own observer (t_O, p_O, 0) has the clock rate &nbsp; f(t_O, p_O)/γ(0) = f(t_O, p_O).
+3. [`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L583), taken with the clock rate 1 and the amount 𝓜 (so that 1 · 𝓜 = 𝓜): its conjunct &nbsp; u = 0 ⟺ 1/γ(u) = 1, &nbsp; for every u with |u|² < C².
+4. Suppose f_O = 1 for every member. For a member O, the observer (t_O, p_O, 0) is a member (G4), so its clock rate is 1, and by step 2 &nbsp; f(t_O, p_O) = 1. &nbsp; Then f_O = 1/γ(u_O) = 1, and step 3 (G3) gives u_O = 0.
+5. Conversely, if u_O = 0 and f(t_O, p_O) = 1 for every member, then f_O = 1/γ(u_O), and step 3 gives 1/γ(u_O) = 1: f_O = 1 for every member.
+6. Steps 1, 4 and 5: &nbsp; ConservedAmong(𝓜) ⟺ (u_O = 0 for every member O, and f(t_O, p_O) = 1 for every member O). ∎
+
+**Result.** For every space of places E, every setting, every clock rate f and every set D of observers with G2, G3 and G4: ConservedAmong(𝓜) ⟺ (u_O = 0 for every member O, and f(t_O, p_O) = 1 for every member O). ∎
+
+**With (iv): the integral of f · dr out to infinite distance.** For a member O, apply the integral clause of (iv) of `fixed_amount_conserved_iff_fdr_zero` to the member (t_O, p_O, 0) (a member by G4), along a path from p_O out to infinite distance with G20 to G26 of that section: since γ(0) = 1 and ln 1 = 0, &nbsp; I∞ = −ln f(t_O, p_O), &nbsp; so f(t_O, p_O) = 1 exactly when I∞, the integral of f · dr from p_O out to infinite distance at the moment t_O, is zero. So, with G4: 𝓜 is the amount in every member's law exactly when no member moves relative to the frame and the integral of f · dr from every member's place out to infinite distance is zero, along every path out to infinite distance that meets the hypotheses of (iv). Where no such path leaves a member's place, the statement speaks of the clock rate there only. This is the transitive argument through (iv) and this theorem, made explicit; it has no Lean statement of its own.
+
+**What it means.** With the frame's own observers on platforms at the members' places among the members, the number fixed at infinite distance is the amount of energy in every member's law exactly when nothing moves relative to the frame and every member's clock rate is A's. Wherever a member moves relative to the frame, or the clock rate at a member's place is not 1 (wherever the integral of f · dr from that place out to infinite distance is not zero), 𝓜 is not the amount in every member's law.
+
+**The premise of general relativity this touches.** Einstein's derivation writes the amount of energy of the source as one number, fixed at infinite distance and the same for every observer (1915, p. 833; 1916, p. 818, (69), and p. 819, (70a)). Stated as a premise: that number is the amount of energy in the law of every observer, whatever its place and its motion. By this theorem, with the frame's own observers among the members, it is the amount in every member's law exactly when no member moves relative to the frame and the clock rate at every member's place is 1, exactly when the integral of f · dr from every member's place out to infinite distance is zero. The burden is on the premise wherever a member moves relative to the frame or that integral is not zero. Where the premise and the theorem give the same amount, that agreement is not a result.
+
+**The observation that could decide.** None is on file. The clock of the platform at a member's place against A's clock, compared by signals (its rate is f(t_O, p_O)); and the amount of energy in the law that each member writes, set against the number fixed at infinite distance (by step 1 they agree exactly when f_O = 1).
+
+**What it does not show.**
+- The integral form with it is (iv)'s, taken at the member's moment on a frame of the calculation whose line element has no term joining the time and a place, as the section of `fixed_amount_conserved_iff_fdr_zero` says.
+- Nothing about a solution of Einstein's equations: the object here is the one fixed number, not a solution.
+
+**How to calculate with it.**
+
+```
+INPUT  f(t, y)    the clock rate of the observer on a platform at the place y at the moment t, in A's units
+       members    O = (t_O, p_O, u_O), |u_O| < C, with the frame's own observer (t_O, p_O, 0) among them
+
+X := 𝓜                                    # the number fixed at infinite distance
+f_O := f(t_O, p_O) / gamma(u_O)           # O's clock rate in A's units
+miss := 𝓜 * (f_O - 1)                     # what X misses in O's law, in A's units                     (iv)
+X is the amount in every member's law  <=>  every u_O is zero  and  every f(t_O, p_O) is 1
+with (iv):  f(t_O, p_O) is 1  <=>  I_inf, the integral of f . dr from p_O out to infinite distance at t_O, is zero
 ```

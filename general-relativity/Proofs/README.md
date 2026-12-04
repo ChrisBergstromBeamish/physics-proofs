@@ -15,7 +15,7 @@ The Lean files: [lean-proofs/general-relativity/Proofs/](https://github.com/Chri
 
 Each moved page explained Lean results that hold only for a specific case. It keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. The links will be fixed for good in an audit after all the pages are built.
 
-Folders: [General](General) (the general proofs: 61 physics proofs in 13 pages), [FieldEquations](FieldEquations), [HiddenStaticConstant](HiddenStaticConstant).
+Folders: [General](General) (the general proofs: 68 physics proofs in 13 pages), [FieldEquations](FieldEquations), [HiddenStaticConstant](HiddenStaticConstant).
 
 These physics proofs are NOT load bearing. The Lean proofs carry every result.
 

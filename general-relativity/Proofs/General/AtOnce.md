@@ -40,8 +40,8 @@ Where a sentence on this page describes a change that acts on the others only af
 | D1, D5, D7 | Distinct parts are at distinct places; the light-time τ_ab(T) > 0 with C τ_ab(T) = \|x_a(T) − x_b(T − τ_ab(T))\|; the places are continuous and do not jump at a change | DEFINITION | — |
 
 **Symbols used in every section.**
-- Parts a, b, c: n of them, any n (the Lean's `Fin n`); the first section takes any type ι of parts. A body is any set of parts; K and L are the sets of the parts of bodies k and l (`K L : Finset (Fin n)`). L is never the length 2G𝓜/C², and no statement singles out a place: there is no difference between inside and outside L.
-- E: the places, any real inner-product space (the first section: any metric space; the last: any real normed space). The three distance coordinates of the documents, with one time coordinate, are one instance, the specific case the author allows. Where a step needs a number of distance coordinates the statement names it: two or more for the total push on a group of parts, three or more for its total turning; three distance coordinates are covered by both.
+- Parts a, b, c: n of them, any n (the Lean's `Fin n`); the sections of `circumstance_implies_no_motion` and `circumstance_one_partner_no_motion` take any type ι of parts. A body is any set of parts; K and L are the sets of the parts of bodies k and l (`K L : Finset (Fin n)`). L is never the length 2G𝓜/C², and no statement singles out a place: there is no difference between inside and outside L.
+- E: the places, any real inner-product space (the sections of `circumstance_implies_no_motion` and `circumstance_one_partner_no_motion`: any metric space; those of `delayed_law_breaks_momentum` and `momentum_b_diffY`: any real normed space). The three distance coordinates of the documents, with one time coordinate, are one instance, the specific case the author allows. Where a step needs a number of distance coordinates the statement names it: two or more for the total push on a group of parts, three or more for its total turning; three distance coordinates are covered by both.
 - T: a moment, read in the time of the row *The time* above. C: the speed of light, named; its value is not printed.
 - x_a(T), v_a(T), ε_a(T): the place, the velocity and the own energy (rest energy and energy of motion) of part a; x(T) the arrangement, the list of the places. A list is a function from the parts to E (`Fin n → E`). F_a: what acts on part a, under any law.
 - 𝒰(y): the potential-energy entry, a function of the arrangement y (`𝒰 : (Fin n → E) → ℝ`). 𝒰′(y): its derivative at y, a linear map on lists (`fderiv ℝ 𝒰 y`, or a given `𝒰'`). Pi.single a w: the list that is w at part a and zero at every other part. ∇_a𝒰(y): the vector with ∇_a𝒰(y)·w = 𝒰′(y)(Pi.single a w); −∇_a𝒰(y) is what the present arrangement gives part a. D²𝒰(y)(h)(h′) (`fderiv ℝ (fderiv ℝ 𝒰) y h h'`): the change of 𝒰′(·)(h′) along the list h. H_ab(y): the block of second derivatives between parts a and b, q·H_ab(y) p = D²𝒰(y)(Pi.single b p)(Pi.single a q).
@@ -118,6 +118,66 @@ on (CL):     tau_ab(T) = dist(x_a(T), x_b(T)) / C
 near T:      x_a(s) = x_a(T)  whenever  |s - T| < dist(x_a(T), x_b(T)) / (2 C)  and the distance stays above half its value at T
 result:      (CL) at every moment  =>  every x_a is constant
 read back:   if some part moves, (CL) fails at some moment for some parts a, b
+```
+
+---
+
+## `circumstance_one_partner_no_motion`
+
+Lean proof: [line 1831](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1831)
+
+**What it proves (Theorem S with a partner for each part).** The author's implication quoted in the section of [`circumstance_implies_no_motion`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L294), at the strength its proof gives, with no hypothesis of physics. For every type of parts, every metric space of places (every real normed space is one), every C > 0, every motion and every light-time: if the places are continuous and every part a has a partner b, a part at a place distinct from that of a at every moment, such that τ_ab is the light-time of D5 between them at every moment and (CL) holds for a and b at every moment, then no part moves: x_a(T₁) = x_a(T₂) for every part a and all moments T₁, T₂. The partner may differ from part to part, and need not be mutual. No law of what acts and no conservation law is used.
+
+**Which theorem it extends, and how.** [`circumstance_implies_no_motion`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L294) asks that every part have another part, and asks distinct places, the light-time and (CL) of every two distinct parts. This theorem asks them of each part and its partner only, and nothing of any other pair. That theorem is its instance in which any other part serves as the partner: G4 of that section gives a part b ≠ a, and G3, G5 and G6 there, for the parts a and b, give G3a, G3b and G3c below. The Lean file checks this substitution, word for word, by an `example` that stands directly after the theorem and is elaborated at every build.
+
+**What is under test.** None of Einstein's objects: it is mathematics about the circumstance itself.
+
+**Symbols.** As in the section of `circumstance_implies_no_motion`: ι, any type that indexes the parts; P, the places, any metric space with its distance dist (`[MetricSpace P]`); x_a(T) (`x a T`), the place of part a at the moment T; τ_ab(T) (`τ a b T`), the light-time between a and b at T.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | C > 0 | `hC : 0 < C` | the constant C named; its value is not printed |
+| G2 | For every part a, T ↦ x_a(T) is continuous | `hcont` | D7, the places do not jump: DEFINITION |
+| G3 | For every part a there is a part b, its partner, with G3a, G3b and G3c | `hpartner : ∀ a : ι, ∃ b : ι, …` | the three conjuncts below |
+| G3a | x_a(T) ≠ x_b(T) at every moment T | the first conjunct of `hpartner` | D1: DEFINITION (it makes b another part) |
+| G3b | At every moment T: τ_ab(T) > 0 and C τ_ab(T) = dist(x_a(T), x_b(T − τ_ab(T))) | the second conjunct of `hpartner` | D5's light-time: DEFINITION |
+| G3c | (CL) for a and b: at every moment T and every s with T − τ_ab(T) ≤ s ≤ T, x_a(s) = x_a(T) and x_b(s) = x_b(T) | the third conjunct of `hpartner` | the antecedent of the implication: the words of the circumstance are ours, with the author's yes; this mathematical form of them is ours |
+
+The type of parts, the space of places, the motion, the light-time and the choice of partners are any. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L.
+
+**Derivation.** The route of the section of `circumstance_implies_no_motion`, with the partner in the place of the other part.
+
+1. Take a part a and its partner b (G3). Only this part b is used.
+2. G3c at T with s = T − τ_ab(T) (in the range, since τ_ab(T) > 0 by G3b) gives x_b(T − τ_ab(T)) = x_b(T); with G3b: &nbsp; C τ_ab(T) = dist(x_a(T), x_b(T)) &nbsp; at every moment T. On (CL) the light-time is the distance at that moment divided by C.
+3. Fix a moment T and let d = dist(x_a(T), x_b(T)) > 0 (G3a). The function s ↦ dist(x_a(s), x_b(s)) is continuous (G2), so near T it stays above d/2; take, besides, |s − T| < d/(2C). Then, by step 2 and C > 0: &nbsp; τ_ab(s) > d/(2C) &nbsp; and &nbsp; τ_ab(T) > d/(2C).
+4. For such s: if T ≤ s, then s − τ_ab(s) < s − d/(2C) < T, so T lies between s − τ_ab(s) and s, and G3c at the moment s gives x_a(T) = x_a(s). If s ≤ T, then T − τ_ab(T) < T − d/(2C) < s, and G3c at the moment T gives x_a(s) = x_a(T).
+5. So x_a is constant on a neighbourhood of every moment: it is locally constant on ℝ. ℝ is connected, so x_a is constant (Mathlib's `IsLocallyConstant.apply_eq_of_preconnectedSpace`).
+
+**Result.** For every part a and all moments T₁ and T₂: x_a(T₁) = x_a(T₂). ∎
+
+**What it means.** If every part has a partner with which nothing changes during the time light takes between them, at every moment, nothing moves. The circumstance has to hold only between each part and its partner, not between every two parts, for the world to be one in which nothing moves.
+
+**The premise of general relativity this touches.** None directly: the theorem is about the circumstance, not about a law.
+
+**What it does not show.** As the Lean file states it:
+- That the conservation laws under a delay exclude motion: they do not (the derivation's (B3) (c); see the section of `circumstance_implies_no_motion`). The absence of motion comes from the circumstance itself.
+- Any statement about a solution of Einstein's equations.
+
+**How to calculate with it.** Given the motion and a partner for each part, the lines below check the circumstance and show why it pins every place.
+
+```
+INPUT  x_a(T)     the place of each part at each moment, continuous
+       C          the speed of light
+       b(a)       a partner for each part a, at a place distinct from that of a at every moment
+
+tau_ab(T) :  a positive tau with  C tau = dist(x_a(T), x_b(T - tau))           # D5's light-time, b = b(a)
+(CL) at T :  x_a(s) = x_a(T) and x_b(s) = x_b(T)  for T - tau_ab(T) <= s <= T,  for each part a and b = b(a)
+
+on (CL):     tau_ab(T) = dist(x_a(T), x_b(T)) / C
+result:      (CL) at every moment, between each part and its partner  =>  every x_a is constant
+read back:   if some part moves, some part has no partner with which G3a, G3b and (CL) hold at every moment
 ```
 
 ---
@@ -520,6 +580,81 @@ with every part its own group, and the check for every two distinct parts:  U'(y
 
 ---
 
+## `noPotentialCoupling_ii_diffY`
+
+Lean proof: [line 2150](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L2150)
+
+**What it proves (Theorem B2 (ii), with no derivative in the moment asked).** The statement of (ii) of [`delayed_law_leaves_no_potential_coupling`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1315), word for word, but for the regularity of R: in the place of a derivative DΦ_a of (T, y) ↦ Φ_a(T, y) at (T₀, x^α_a(T₀)), jointly in the moment and the place, it asks DiffY(Φ_a, D_a, T₀, x^α_a(T₀)) for every part a of L, and DΦ_a(0, u_a) becomes D_a(u_a). For every number n of parts, every real inner-product space E of places and every potential-energy entry 𝒰: for every part a of L, every list u in the span of S_l and every direction q, &nbsp; q·D_a(u_a) + D²𝒰(x^α(T₀))(u)(Pi.single a q) = 0, &nbsp; and so &nbsp; H_ab(x^α(T₀)) = 0 &nbsp; for every two distinct parts a and b of L. L is the set of the parts of l, not the length L; there is no difference between inside and outside L.
+
+**Which theorem it extends, and how.** (ii) of `delayed_law_leaves_no_potential_coupling` asks a derivative of (T, y) ↦ Φ_a(T, y) at (T₀, x^α_a(T₀)) jointly in the moment and the place (its G12), and so a derivative of Φ_a in the moment at T₀. DiffY asks none. That joint derivative gives DiffY, with D_a h = DΦ_a(0, h) ([`diffY_of_joint`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1923)), so (ii) is this theorem's instance; the Lean file checks it, word for word, by an `example` that stands directly after the theorem and is elaborated at every build. The regularity that the derivation asks after its independent check (Φ_a and its derivative in the place continuous in the moment and the place, and no derivative in the moment) gives DiffY too ([`diffY_of_cont_partial`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1951)), with less asked than it writes. Neither of those two regularities contains the other (the Lean file's words), and each gives DiffY: this theorem is stronger than (ii), and at least as strong as the derivation in its regularity.
+
+**What is under test.** As in (ii): the premise of a front at the speed of light, together with H1 (his printed (8) and (8a) of p. 846 deny H1 by giving the pattern of clocks and rulers an entry t^λ_σ). It tests no solution of his equations, not his test and not his one fixed number. Under the premise under test a change of another body at T₀ − τ enters what the delayed law gives a part at T₀, so what acts on that part can have a kink in the moment at T₀ (the Lean file's reading): the joint derivative of (ii) leaves such laws out, and DiffY does not.
+
+**Symbols.** As for (ii) in the section of `delayed_law_leaves_no_potential_coupling`: x^α(T), v₀, S_l, x^β_u(T), Z_α(T), Z_β(u, T), vα(T), vβ_u(T), Fα(T), Fβ_u(T), Fα′(T, z), Fβ′_u(T, z), Φ_a, W = (T₀, T₀ + τ), 𝒰′ and D²𝒰. Besides:
+- D_a (`D a`): a continuous linear map on E, for every part a.
+- DiffY(Φ, D, T₀, x₀) (definition [`DiffY`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1915)): the map (T, y, y′) ↦ Φ(T, y′) − Φ(T, y), what acts at the place y′ minus what acts at the place y at the same moment T, has at (T₀, x₀, x₀) the derivative (t, h, h′) ↦ D(h′ − h). In words: for moments T near T₀ and places y, y′ near x₀, &nbsp; Φ(T, y′) − Φ(T, y) = D(y′ − y) + a remainder &nbsp; whose ratio to the largest of |T − T₀|, |y − x₀| and |y′ − x₀| tends to zero (the definition of a derivative; exact). Adding to Φ any function of the moment alone changes nothing in it: it asks no derivative of Φ in the moment, and Φ may have a kink in T at T₀.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | τ > 0 | `0 < τ` | mathematics: a window |
+| G2 | The derivative of 𝒰 has a derivative at x^α(T₀) | `DifferentiableAt ℝ (fderiv ℝ 𝒰) (xα T₀)` | D2 (H2) |
+| G3 | x^α has, just after T₀, the derivative v₀ | `HasDerivWithinAt xα v₀ (Set.Ici T₀) T₀` | D7 |
+| G4 | For every u of S_l: u is zero outside the parts of l; x^β_u(T₀) = x^α(T₀); and x^β_u has, just after T₀, the derivative v₀ + u | the hypothesis on `Sl` and `xβ` | D7 with COL: the places do not jump, and the outcome u changes the velocities |
+| G5 | Every list zero outside the parts of l is in span S_l | the span hypothesis on `Sl` | H4 for l's change at T₀ (full span) |
+| G6 | For every part a of L: DiffY(Φ_a, D_a, T₀, x^α_a(T₀)) | `∀ a ∈ L, DiffY (Φ a) (D a) T₀ (xα T₀ a)` | R's regularity, with no derivative in the moment: HYPOTHESIS, UNTRACED with R |
+| G7 | For every T of W and every part a of L: Fα(T)_a = Φ_a(T, x^α_a(T)), and Fβ_u(T)_a = Φ_a(T, x^β_{u,a}(T)) for every u of S_l: the same Φ_a in α and in every β_u | the hypothesis `hR` | R (HYPOTHESIS, UNTRACED) with 𝔇: the inputs of Φ_a are histories before T₀ |
+| G8 | For every T of W: every z of Z_α(T), and every z of Z_β(u, T) for every u of S_l, is zero outside the parts of l | the hypothesis on `Zα`, `Zβ` | D7 with COL: a second change of l at T, in α and in β_u |
+| G9 | For every T of W: every list zero outside the parts of l is in span Z_α(T) and in span Z_β(u, T) for every u of S_l | the span hypothesis on `Zα`, `Zβ` | H4 for l's second change |
+| G10 | For every T of W: Fα′(T, z) = Fα(T) for every z of Z_α(T), and Fβ′_u(T, z) = Fβ_u(T) for every u of S_l and every z of Z_β(u, T) | `hsame` | what acts just after T is not changed by the second change: for l's parts R gives V0; for the other parts 𝔇 gives it |
+| G11 | For every T of W: mismatchPower(Fα(T), 𝒰′(x^α(T)), vα(T)) = 0, mismatchPower(Fα′(T, z), 𝒰′(x^α(T)), vα(T) + z) = 0 for every z of Z_α(T), and the same in every β_u, u of S_l, with Z_β(u, T) | the rates hypothesis | A3.1 (DEFINITION) with H1, HOLD-E (HYPOTHESIS; words and form ours), H2 (HYPOTHESIS) and H5, NL (HYPOTHESIS, UNTRACED) |
+
+The number of parts, every set L, every delayed law with R and G6, every history, every window and every outcome set with the stated spans are any. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L.
+
+**Derivation.** Steps 5 to 9 of the derivation of (ii) in the section of `delayed_law_leaves_no_potential_coupling`, with step 7 taken through DiffY.
+
+1. Fix a part a of L, an outcome u of S_l and a direction q. At every moment T of W, [`at_once_from_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L482) for body l, in α and, separately, in β_u: its hypotheses are G8, G10 and G11, and its full span is G9. Its second conjunct with G7: &nbsp; q·Φ_a(T, x^α_a(T)) = −𝒰′(x^α(T))(Pi.single a q) &nbsp; and &nbsp; q·Φ_a(T, x^β_{u,a}(T)) = −𝒰′(x^β_u(T))(Pi.single a q).
+2. So the function &nbsp; T ↦ q·(Φ_a(T, x^β_{u,a}(T)) − Φ_a(T, x^α_a(T))) + 𝒰′(x^β_u(T))(Pi.single a q) − 𝒰′(x^α(T))(Pi.single a q) &nbsp; is zero at every moment of W, and zero at T₀, where the places agree (G4).
+3. Its one-sided derivative just after T₀. The step [`diffY_along`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L2002): along two motions at the same place at T₀, with one-sided velocities vα and vβ just after T₀, DiffY gives T ↦ Φ(T, x^β(T)) − Φ(T, x^α(T)) the one-sided derivative D(vβ − vα), by the derivative of a composition: the curve T ↦ (T, x^α(T), x^β(T)) has, just after T₀, the derivative (1, vα, vβ), and the derivative of DiffY takes it to D of the difference of its last two entries; its first entry enters nothing. Here, with G6 and the places and velocities of G3 and G4, the first difference has the one-sided derivative D_a((v₀_a + u_a) − v₀_a) = D_a(u_a), and q·D_a(u_a) after the product with q. The first conjunct of [`coupling_eq_mixed_deriv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L678) (G2, G3, G4) gives the rest. Altogether: &nbsp; q·D_a(u_a) + D²𝒰(x^α(T₀))(u)(Pi.single a q).
+4. [`rightDeriv_eq_zero_of_vanish`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L353) with G1 and step 2: that derivative is zero, for every u of S_l. It is linear and continuous in u, so it is zero on span S_l ([`clm_zero_on_span`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1218)): the first conjunct.
+5. For a part b of L with b ≠ a, the list u = Pi.single b p is in span S_l (G5) and its entry at a is zero, so D_a(0) = 0, and what is left is &nbsp; D²𝒰(x^α(T₀))(Pi.single b p)(Pi.single a q) = q·H_ab(x^α(T₀)) p = 0. ∎
+
+The two steps that give DiffY, each for every real normed space, every Φ and every x₀:
+- [`diffY_of_joint`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1923): if (T, y) ↦ Φ(T, y) has the derivative DΦ at (T₀, x₀), then DiffY(Φ, D, T₀, x₀) with D h = DΦ(0, h). The map (T, y, y′) ↦ Φ(T, y′) − Φ(T, y) is Φ after (T, y, y′) ↦ (T, y′) minus Φ after (T, y, y′) ↦ (T, y); by the derivative of a composition its derivative at (T₀, x₀, x₀) is (t, h, h′) ↦ DΦ(t, h′) − DΦ(t, h) = DΦ(0, h′ − h).
+- [`diffY_of_cont_partial`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1951): if, at every moment and place (T, y) near (T₀, x₀), Φ(T, ·) has at y a derivative D′(T, y) in the place, and (T, y) ↦ D′(T, y) is continuous at (T₀, x₀), then DiffY(Φ, D′(T₀, x₀), T₀, x₀). For ε > 0, take a ball about (T₀, x₀) on which D′ stays within ε/2 of D′(T₀, x₀); at each moment T of it, the mean-value inequality in the place gives |Φ(T, y′) − Φ(T, y) − D′(T₀, x₀)(y′ − y)| ≤ (ε/2)|y′ − y| ≤ ε times the largest of |T − T₀|, |y − x₀| and |y′ − x₀|. No derivative in T, and no continuity of Φ itself, is asked.
+
+**Result.** For every part a of L, every u in span S_l and every direction q: q·D_a(u_a) + D²𝒰(x^α(T₀))(u)(Pi.single a q) = 0; and for every two distinct parts a and b of L and all p, q: D²𝒰(x^α(T₀))(Pi.single b p)(Pi.single a q) = 0. ∎
+
+**What it means.** Under a law in which a change of a body acts on the other bodies only after the time light takes (the premise under test), with each part of l responding where it is (R) and no derivative of what acts in the moment of the change asked, the amount of energy is the same at every moment (with H1 and the other hypotheses of G11) only if, at the arrangement of the change, no two distinct parts of l are coupled through the potential energy: H_ab = 0. With COL that arrangement is every arrangement reached. What the section of `delayed_law_leaves_no_potential_coupling` draws from (ii) holds with this theorem in the place of (ii), under the hypotheses named there: with (i) between each body and every other body, and this theorem for every body, the lemma [`no_coupling_no_action`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1138), its (3) (two or more distance coordinates), gives 𝒰′ = 0 at every arrangement reached, and [`at_once_from_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L482) gives F_a = −∇_a𝒰 = 0: where each part responds where it is, with the regularity DiffY, **nothing acts on anything**. That is the transitive argument through those Lean statements, made explicit; it has no Lean statement of its own.
+
+**The premise of general relativity this touches.** That a change has a front at the speed of light, named in words. With H1, COL with full spans and R with DiffY, it leaves no coupling through the potential energy among the parts of a body, at every arrangement reached, now with no derivative of what acts in the moment of the change asked: a kink in the moment at T₀, which a change of another body can put into what acts on a part under the premise, is not excluded. Against the observation that bodies act on each other (OBSERVED; no primary observation cited in the derivation), the burden is on the premise. Without H1 none of this follows: the premise keeps the balances only by giving the pattern of clocks and rulers energy of its own, which is what Einstein's printed (8) and (8a) of p. 846 do.
+
+**The observation that could decide.** As for (ii): whether a body's motion responds to a change of another body at a distance before light could cross between them, at the level of what acts on it; and a calibrated absorber's gain or recoil as such a change is registered, with every other transfer accounted for. No such observation is on file.
+
+**What it does not show.**
+- That a given delayed law meets G6: DiffY is a hypothesis, R's regularity (UNTRACED with R).
+- What the section of `delayed_law_leaves_no_potential_coupling` lists for (ii): the general proof of H4, and whether the conservation of the energy, the momentum and the angular momentum together excludes every coupling that depends on the present velocities (not computed).
+- Any statement about a solution of Einstein's equations.
+
+**How to calculate with it.** Given what acts on the parts of l as a function of the moment and the place, and the arrangement of the change:
+
+```
+INPUT  Phi_a(T, y)    what acts on part a of l at the place y and the moment T (under R), for the parts a of l
+       x(T0), u       the arrangement at the change of l at T0, and an outcome u of that change (zero outside the parts of l)
+       U              the potential-energy entry
+
+DiffY at (T0, x_a(T0)):  Phi_a(T, y') - Phi_a(T, y) = D_a (y' - y) + a remainder small against
+                         the largest of |T - T0|, |y - x_a(T0)|, |y' - x_a(T0)|
+                         (no derivative in T asked: Phi_a may have a kink in T at T0)
+identity:  q . D_a u_a + D2U(x(T0))(u)(Pi.single a q) = 0     for every part a of l, every u in span S_l, every q
+so:        H_ab(x(T0)) = 0     for every two distinct parts a, b of l
+read back: if the identity fails for some a, u, q, then with G1 to G10 the rates of G11 are not all zero:
+           the amount of energy is not the same at every moment in some history of the comparison
+```
+
+---
+
 ## `delayed_law_breaks_momentum`
 
 Lean proof: [line 1634](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1634)
@@ -606,4 +741,66 @@ defect     :=  sum over the parts a of l of  d_y Phi_a u_a               (b)
 defect not zero  =>  the total momentum is not the same at every moment, in alpha or in beta
 confined outcomes, sum over the parts of l of rho_a u_a = 0:  defect zero for all of them  <=>  d_y Phi_a = rho_a Gamma   (c)
 on the window (a), (d):  sum over the parts a of l of [Phi_a(T, x_beta_a(T)) - Phi_a(T, x_alpha_a(T))]  must be zero
+```
+
+---
+
+## `momentum_b_diffY`
+
+Lean proof: [line 2060](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L2060)
+
+**What it proves (Theorem B′ (b), with no derivative in the moment asked).** For every number n of parts, every real normed space E of places, every set L of parts (L is the set of the parts of l, not the length L; there is no difference between inside and outside L), every Φ and every list D of continuous linear maps on E: with the hypotheses of conjunct (b) of [`delayed_law_breaks_momentum`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1634) (R on the window, A4, the total momentum the same at every moment in α and in β, the histories the same at a moment before the change, the parts outside l with the same momenta in both on the window, the places equal at T₀, and the one-sided velocities v₀ in α and v₀ + u in β just after T₀), and with DiffY(Φ_a, D_a, T₀, x^α_a(T₀)) for every part a of L in the place of the joint derivative: &nbsp; Σ_{a∈L} D_a(u_a) = 0.
+
+**Which theorem it extends, and how.** Conjunct (b) of `delayed_law_breaks_momentum` asks a derivative DΦ_a of (T, y) ↦ Φ_a(T, y) at (T₀, x^α_a(T₀)) jointly in the moment and the place (its G7), and so a derivative of Φ_a in the moment at T₀; DiffY, defined in the section of `noPotentialCoupling_ii_diffY` (definition [`DiffY`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1915)), asks none. Through [`diffY_of_joint`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1923), with D_a h = DΦ_a(0, h), conjunct (b) is this theorem's instance; the Lean file checks it, word for word, by an `example` that stands directly after the theorem and is elaborated at every build. Through [`diffY_of_cont_partial`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1951), the regularity that the derivation asks after its independent check gives DiffY as well. So this theorem is stronger than (b), and it covers the derivation's regularity.
+
+**What is under test.** As in (b): the premise of a front at the speed of light, together with HOLD-P (his printed (8) and (8a) give the pattern of clocks and rulers a momentum t^λ_σ of its own); not his test, not his one fixed number, not a solution of his equations. The burden is on the premise.
+
+**Symbols.** As in the section of `delayed_law_breaks_momentum`: x^α_a(T), x^β_a(T), p^α_a(T), p^β_a(T), F^α_a(T), F^β_a(T) (`xα a T`, …: the part comes first), and Φ_a(T, y) (`Φ a T y`). Besides: D_a (`D a`), a continuous linear map on E, for every part a; DiffY as in the section of `noPotentialCoupling_ii_diffY`.
+
+**Given.**
+
+| | Statement | In the Lean | Label |
+|---|---|---|---|
+| G1 | τ > 0 | `hτ : 0 < τ` | mathematics: a window |
+| G2 | For every T of the window and every part a of L: F^α_a(T) = Φ_a(T, x^α_a(T)) and F^β_a(T) = Φ_a(T, x^β_a(T)) | `hR` | R: HYPOTHESIS, UNTRACED. Its inputs, the other parts' histories up to the light-times, are histories before T₀ on the window (the class 𝔇, the premise under test) |
+| G3 | For every part a and every T of the window: p^α_a has at T the derivative F^α_a(T), and p^β_a has F^β_a(T) | `hp` | A4 (IMPORT) |
+| G4 | Σ_a p^α_a(T) = Σ_a p^α_a(T′) and Σ_a p^β_a(T) = Σ_a p^β_a(T′) for all moments T, T′ | `hPα`, `hPβ` | A3.4's conservation clause (DEFINITION) with HOLD-P (HYPOTHESIS; words and form ours), H5 and COL |
+| G5 | There is a moment T₁ with p^β_a(T₁) = p^α_a(T₁) for every part a | `hbefore` | D7: the histories are the same before the change (DEFINITION) |
+| G6 | For every part a not in the set L and every T of the window: p^β_a(T) = p^α_a(T) | `hout` | Lemma W (D5 with U): the premise under test |
+| G7 | For every part a of L: DiffY(Φ_a, D_a, T₀, x^α_a(T₀)) | `hΦ : ∀ a ∈ L, DiffY (Φ a) (D a) T₀ (xα a T₀)` | R's regularity, with no derivative in the moment: HYPOTHESIS, UNTRACED with R |
+| G8 | x^β_a(T₀) = x^α_a(T₀) for every part a; just after T₀, x^α_a has the derivative v₀_a and x^β_a has v₀_a + u_a | `hplace`, `hxα`, `hxβ` | D7 with COL: the places do not jump, and the outcome u changes the velocities |
+
+The number of parts, every set L, every Φ, every D, every history and every window are any. No hypothesis names a body, a centre, a number of bodies, a chosen clock, a power or a region named by L; there is no difference between inside and outside L.
+
+**Derivation.**
+
+1. Conjunct (a) of [`delayed_law_breaks_momentum`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1634), with G2 to G6 (steps 1 to 4 of that section, [`momentum_window_step`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1502)): &nbsp; Σ_{a∈L} [Φ_a(T, x^β_a(T)) − Φ_a(T, x^α_a(T))] = 0 &nbsp; at every moment T of the window.
+2. For a part a of L, the step [`diffY_along`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L2002) (see the section of `noPotentialCoupling_ii_diffY`) with G7 and G8: T ↦ Φ_a(T, x^β_a(T)) − Φ_a(T, x^α_a(T)) has, just after T₀, the one-sided derivative D_a((v₀_a + u_a) − v₀_a) = D_a(u_a).
+3. Added over L: the function of step 1 has, just after T₀, the one-sided derivative Σ_{a∈L} D_a(u_a). It is zero at T₀, where the places agree (G8), and at every moment of the window (step 1).
+4. [`rightDeriv_eq_zero_of_vanish`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L353) with G1: &nbsp; Σ_{a∈L} D_a(u_a) = 0. ∎
+
+**Result.** Σ_{a∈L} D_a(u_a) = 0. ∎
+
+**What it means.** Within the light-time after the change, under a delayed law in which each part of l responds where it is (R), the total momentum is the same at every moment in α and in β only if Σ_{a∈L} D_a(u_a) = 0 for the outcome u, with no derivative of what acts in the moment of the change asked. With conjunct (c) of `delayed_law_breaks_momentum`, applied to these D_a: with the outcomes confined to the lists zero outside the set L with Σ_{a∈L} ρ_a u_a = 0, each with its history β, the sum is zero for all of them exactly when D_a = ρ_aΓ for one map Γ and every part a of L; a larger span asks more. Wherever Σ_{a∈L} D_a(u_a) ≠ 0 for an outcome u, the hypotheses cannot all hold: with R and DiffY, A4, D7 and Lemma W, the total momentum is not the same at every moment in α or in β. That is the transitive argument through (c), made explicit.
+
+**The premise of general relativity this touches.** That a change has a front at the speed of light, here for the momentum. With R, its regularity DiffY and HOLD-P, it breaks the conservation of momentum within the light-time after a change the earlier state does not fix, wherever Σ_{a∈L} D_a(u_a) ≠ 0 for an outcome u of the change, now with no derivative of what acts in the moment of the change asked. The burden is on the premise; without HOLD-P it keeps the momentum only by giving the pattern of clocks and rulers a momentum of its own.
+
+**The observation that could decide.** A calibrated absorber's recoil as a change of a body at a distance is registered, with every other transfer accounted for. No such observation is on file.
+
+**What it does not show.**
+- That a given delayed law meets G7: DiffY is a hypothesis, R's regularity (UNTRACED with R).
+- That the momentum fails without R's exclusion of a part's memory of its own history: with that memory it can be kept on the window (the amount of energy still fails: [`delayed_law_breaks_energy`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L593)).
+- Any statement about a solution of Einstein's equations.
+
+**How to calculate with it.** Given what acts on the parts of l as a function of the moment and the place, and the outcome of the change:
+
+```
+INPUT  Phi_a(T, y)      what acts on part a of l at the place y and the moment T, set (under R) by histories before T0
+       x_a(T0), u_a     the places at the change and the outcome (velocity differences) on the parts of l
+
+D_a     :=  the map with  Phi_a(T, y') - Phi_a(T, y) = D_a (y' - y) + a remainder small against
+            the largest of |T - T0|, |y - x_a(T0)|, |y' - x_a(T0)|          # DiffY; no derivative in T asked
+defect  :=  sum over the parts a of l of  D_a u_a
+defect not zero  =>  the total momentum is not the same at every moment, in alpha or in beta
+confined outcomes, sum over the parts of l of rho_a u_a = 0:  defect zero for all of them  <=>  D_a = rho_a Gamma   (with (c))
 ```
