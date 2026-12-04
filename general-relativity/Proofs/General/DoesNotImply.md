@@ -352,7 +352,7 @@ Lean proof: [line 1076](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 - p = (T, y): a moment T and a place y of the grid of places. D: any set of moments and places.
 - f(p): the clock rate at p, compared with the clock of A, the observer at infinite distance. No sign and no form of f is assumed.
 - 𝓜: the amount of energy in A's units (`S.M`).
-- `ConservedOn S f m D` ([line 117 of `ConservationGeneral.lean`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L117)): f(p) · m(p) = 𝓜 at every p in D, where m(p) is the amount of energy that the law of the observer at p holds, in that observer's units. This is axiom A3, item 3: the definition of conservation.
+- `ConservedOn S f m D` (Lean: [`ConservedOn`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L128), in `ConservationGeneral.lean`): f(p) · m(p) = 𝓜 at every p in D, where m(p) is the amount of energy that the law of the observer at p holds, in that observer's units. This is axiom A3, item 3: the definition of conservation.
 - `fun _ => S.M`: m(p) = 𝓜 at every p, one fixed number in every observer's law. It is the object tested.
 
 **Given.**

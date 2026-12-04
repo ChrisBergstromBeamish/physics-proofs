@@ -145,7 +145,7 @@ The clock step in G2 is stated at each moment in [`clockStep_from_conservation`]
 
 **Result.** At every T in I: d/dT [γ(T) f(T, x(T))] = γ(T) ∂_T f(T, x(T)); and if γ(T) ≠ 0, d/dT ln(γ(T) f(T, x(T))) = ∂_T f(T, x(T))/f(T, x(T)). ∎
 
-**What it means.** The energy of an observer in free motion in A's units, γ f, changes along its path only as the clock rate at its place changes in time. Where the clock rate does not change in time it is the same at every point of the path: that instance, ∂_T f = 0, is `free_amount_rate_still` (Lean line 346), the statement of [`free_amount_constant`](Scale.md#free_amount_constant).
+**What it means.** The energy of an observer in free motion in A's units, γ f, changes along its path only as the clock rate at its place changes in time. Where the clock rate does not change in time it is the same at every point of the path: that instance, ∂_T f = 0, is `free_amount_rate_still` (Lean line 485), the statement of [`free_amount_constant`](Scale.md#free_amount_constant).
 
 ---
 
@@ -192,7 +192,7 @@ For the last part, for every f₀, g, y, y′, a, b, I, γ₀ and M:
 
 **Derivation.**
 
-*Part 1: the energy factor (`energyFactor_facts`, Lean line 388).*
+*Part 1: the energy factor (`energyFactor_facts`, Lean line 527).*
 
 1. C² > 0 (G1), so G4 gives |u|²/C² < 1 and 1 − |u|²/C² > 0. Then γ = 1/√(1 − |u|²/C²) > 0, and &nbsp; γ² F = 1 &nbsp; (`gam_sq`). √(1 − |u|²/C²) ≤ 1, so &nbsp; γ ≥ 1.
 

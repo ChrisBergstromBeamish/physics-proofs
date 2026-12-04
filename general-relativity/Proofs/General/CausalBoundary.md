@@ -49,11 +49,11 @@ G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://gith
 2. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47) with step 1, G7 and G8: &nbsp; ln(f_Q/f_P) = W/C².
 3. f_Q/f_P > 0 (G7), so &nbsp; f_Q/f_P = exp(W/C²).
 
-*Part 2: the lengths and the amounts (`lengthOf_between`, Lean line 128).*
+*Part 2: the lengths and the amounts (`lengthOf_between`, Lean line 165).*
 
 4. f_P · m_P = 𝓜 and f_Q · m_Q = 𝓜 (G2 with G3 and G4). Neither f_P nor f_Q is zero, since otherwise 𝓜 = 0, against G1. So &nbsp; m_P = 𝓜/f_P, &nbsp; m_Q = 𝓜/f_Q, &nbsp; and by step 3, exp(−W/C²) = f_P/f_Q.
 5. &nbsp; Λ_Q = 2G𝓜/(C² f_Q) = (2G𝓜/(C² f_P)) · (f_P/f_Q) = Λ_P · exp(−W/C²).
-6. For every observer whose law holds m with f · m = 𝓜 (`lengthOf_mul_and_eq_L_iff`, Lean line 105): &nbsp; f · Λ(m) = 2G (f m)/C² = 2G𝓜/C² = L. So f_P Λ_P = L and f_Q Λ_Q = L.
+6. For every observer whose law holds m with f · m = 𝓜 (`lengthOf_mul_and_eq_L_iff`, Lean line 142): &nbsp; f · Λ(m) = 2G (f m)/C² = 2G𝓜/C² = L. So f_P Λ_P = L and f_Q Λ_Q = L.
 7. L ≠ 0 (G1). At every p in D, f(p) Λ(m(p)) = L (step 6 with G2). If Λ(m(p)) = L, then (f(p) − 1) L = 0, so f(p) = 1; if f(p) = 1, then Λ(m(p)) = L. So &nbsp; Λ(m(p)) = L ⟺ f(p) = 1.
 8. 2G/C² ≠ 0 (G1), so dividing step 5 by it: &nbsp; m_Q = m_P · exp(−W/C²).
 

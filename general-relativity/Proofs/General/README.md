@@ -15,6 +15,7 @@ The general proofs: each holds for an arbitrary distribution of energy, at every
 | [Curvature.md](Curvature.md) | GENERAL | [Curvature.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean) | `still_metric_curvature`, `clock_curv`, `clock_curv_sum`, `space_curv_across` |
 | [CurvatureAlongPaths.md](CurvatureAlongPaths.md) | GENERAL | [CurvatureAlongPaths.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean) | `clock_along_straightest_path`, `clock_curv_from_factor` |
 | [FieldEquations.md](FieldEquations.md) | GENERAL | [FieldEquations.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean) | `conserved_iff_clock_curvature_totals`, `free_path`, `light_path` |
+| [Circumstances.md](Circumstances.md) | GENERAL | [Circumstances.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean) | `conservedAmong_fixed_iff`, `fixed_amount_conserved_iff_fdr_zero` |
 | [CausalBoundary.md](CausalBoundary.md) | GENERAL | [CausalBoundary.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean) | `length_between_observers`, `own_length_surface_of_every_observer`, `registration_edge_of_every_observer` |
 
 These physics proofs are NOT load bearing. The Lean proofs carry every result.

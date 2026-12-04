@@ -42,7 +42,7 @@ The moment t is any. The path is chosen; nothing physical is assumed of it.
 2. f has a derivative on V (G1), so with G2 and G3 and the derivative of a composite function: &nbsp; (f∘γ)′(s) = df_γ(s)(γ′(s)) = Σᵢ γ′ⁱ(s) ∂ᵢf(γ(s)).
 3. The derivative of that sum (G4, and ∂ᵢf has a derivative on V by G1): &nbsp; d/ds Σᵢ γ′ⁱ ∂ᵢf(γ) = Σᵢ (γ″ⁱ ∂ᵢf + γ′ⁱ Σⱼ γ′ʲ ∂ⱼ∂ᵢf).
 4. Put in G5 and step 1: &nbsp; = Σᵢⱼ γ′ⁱγ′ʲ (∂ᵢ∂ⱼf − Σₘ Γᵐᵢⱼ ∂ₘf).
-5. `clockCurvAt_mul` (Lean line 157), from [`clock_curv`](Curvature.md#clock_curv) and `covHess_spatial`: at every moment and every place z of V, &nbsp; C_u(z) · f(z) = Σᵢⱼ uⁱuʲ (∂ᵢ∂ⱼf − Σₘ Γᵐᵢⱼ ∂ₘf)(z).
+5. `clockCurvAt_mul` (Lean line 162), from [`clock_curv`](Curvature.md#clock_curv) and `covHess_spatial`: at every moment and every place z of V, &nbsp; C_u(z) · f(z) = Σᵢⱼ uⁱuʲ (∂ᵢ∂ⱼf − Σₘ Γᵐᵢⱼ ∂ₘf)(z).
 6. Steps 4 and 5 with u = γ′(s) and z = γ(s): &nbsp; (f∘γ)″(s) = C_γ′(s)(γ(s)) · f(γ(s)).
 
 *Part 2: the integrated form.*

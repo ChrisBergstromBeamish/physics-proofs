@@ -40,7 +40,7 @@ The set U, the velocity v and the function w are any; the statement asks nothing
 
 1. C² > 0 (G1), so G2 gives |v|²/C² < 1, and &nbsp; F = 1 − |v|²/C² > 0 at every place of U.
 
-*Part 2: the split at a place (`faller_split_place`, Lean line 157).*
+*Part 2: the split at a place (`faller_split_place`, Lean line 163).*
 
 2. F ≠ 0 (step 1), so C² − |v|² ≠ 0 and &nbsp; F = (C² − |v|²)/C², C²F = C² − |v|².
 3. The left side, expanded: &nbsp; −C²τ² + |ξ − τv|² = −C²τ² + |ξ|² − 2τ v·ξ + τ²|v|².
@@ -95,7 +95,7 @@ G2 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://gith
 1. Along the path, φ(s) = f(x(s)). G1, G2 and the derivative of a composite function: &nbsp; φ′(s) = g(x(s))(x′(s))/C².
 2. f(x(s)) ≠ 0 (G3), so g(x(s))(x′(s))/C² = φ(s) k(s): &nbsp; φ′ = φ k. (For C = 0 the Lean's convention for division makes both sides zero.)
 3. G4: &nbsp; γ′ = −γ k.
-4. `product_constant` (Lean line 283): for every s of [a, b], at every point of [a, s] the product γφ has the derivative &nbsp; γ′φ + γφ′ = −γkφ + γφk = 0.
+4. `product_constant` (Lean line 289): for every s of [a, b], at every point of [a, s] the product γφ has the derivative &nbsp; γ′φ + γφ′ = −γkφ + γφk = 0.
 5. The fundamental theorem of calculus on [a, s]: &nbsp; γ(s)φ(s) − γ(a)φ(a) = ∫ₐˢ 0 = 0.
 
 **Result.** γ(s) f(x(s)) = γ(a) f(x(a)) at every s of [a, b]. ∎
