@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `conserved_iff_clock_curvature_totals`
 
-Lean proof: [line 636](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L636)
+Lean proof: [line 654](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654)
 
 **What it proves.** For every clock rate and every rulers of the class, every distribution of the amount of energy and every box of labels in the open set: the holding accelerations read by the observers on platforms on the boundary of the box, each converted into A's units and added over the boundary, equal C² ∫_B √(det h)·h^{ab}∇_a∇_b f d³x, and at every moment they equal the time–time curvature total ∫_B (R₀₀/f)·√(det h) d³x; the amount that every observer reads inside the box, converted into A's units, minus the amount inside, is that total over 4πG minus the amount inside; and conservation through every box holds exactly when the curvature totals (C²/4πG) ∫ √(det h)·h^{ab}∇_a∇_b f d³x equal the amount totals on every box, and exactly when they are equal on every bounded region whose closure lies in the open set.
 
@@ -46,11 +46,11 @@ Lean proof: [line 636](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G4 | For (i) to (iii): a box B = [a, b] with a ≤ b and B ⊆ V | the premises of the first conjunct |
 | G5 | For (ii) and (iii): any moment t; for (iii): any f_p > 0 | the premises inside the first conjunct |
 
-The labels. G1 and G2 are the class: hypotheses of mathematics on f, h and 𝓜. The readings: the observer on a platform at each place of the boundary reads the holding acceleration a; the clock step f·a = C²∇_h f, DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246), converts it into A's units; the sum over the boundary, with the areas on the rulers of its places, is Σ(B). Nothing is said to pass through the boundary. `amountReadBox` and `ConservedThroughBox`: DEFINITION (A3.2 for the conversion into the observer's units; A3.3, axiom A3 item 3, for every closed surface). 𝓜: DEFINITION (axiom A3, item 1, for a continuum of entries). No amount is placed at a place by assumption: 𝓜 enters only through its totals on boxes and regions. f, h, 𝓜, G, the box, the moment and the observer are any; no body, centre, number of bodies, chosen clock, power, symmetry of the arrangement or special place is in a hypothesis, and there is no difference between inside and outside L.
+The labels. G1 and G2 are the class: hypotheses of mathematics on f, h and 𝓜. The readings: the observer on a platform at each place of the boundary reads the holding acceleration a; the clock step f·a = C²∇_h f, DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323), converts it into A's units; the sum over the boundary, with the areas on the rulers of its places, is Σ(B). Nothing is said to pass through the boundary. `amountReadBox` and `ConservedThroughBox`: DEFINITION (A3.2 for the conversion into the observer's units; A3.3, axiom A3 item 3, for every closed surface). 𝓜: DEFINITION (axiom A3, item 1, for a continuum of entries). No amount is placed at a place by assumption: 𝓜 enters only through its totals on boxes and regions. f, h, 𝓜, G, the box, the moment and the observer are any; no body, centre, number of bodies, chosen clock, power, symmetry of the arrangement or special place is in a hypothesis, and there is no difference between inside and outside L.
 
 **Derivation.**
 
-*Part 1: the divergence form of the Laplacian on the rulers ([`laplacian_divergence_form`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L308), with its step `div_form_eq_lapRulers`, Lean line 236).* At every place of V:
+*Part 1: the divergence form of the Laplacian on the rulers ([`laplacian_divergence_form`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L320), with its step `div_form_eq_lapRulers`, Lean line 236).* At every place of V:
 
 1. Jacobi's formula for the derivative of a determinant (`hasDerivAt_det3`, `pdS_det3`, Lean lines 132 and 160), with adj(h) = det h · h⁻¹: &nbsp; ∂ᵢ det h = Σ_ab adj(h)_ba ∂ᵢh_ab = det h · Σ_ab hᵇᵃ ∂ᵢh_ab.
 2. det h > 0 (G1), so ∂ᵢ√(det h) = ∂ᵢ det h/(2√(det h)) (`pdS_sqrt`). With step 1, the symmetry of h⁻¹ (`hinv_symm`) and the contracted Christoffel symbols Σₘ Γᵐ_mi = ½ Σ_ab hᵇᵃ ∂ᵢh_ab (`rulerChr_contracted`): &nbsp; ∂ᵢ√(det h) = √(det h) · Σₘ Γᵐ_mi &nbsp; (`pdS_sqrt_det`, Lean line 218).
@@ -106,7 +106,7 @@ and
 
 ## `free_path`
 
-Lean proof: [line 931](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L931)
+Lean proof: [line 1007](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007)
 
 **What it proves.** For every clock rate and every rulers of the class, every path, every moment at which the path lies in the open set and every carrier energy E ≠ 0: the carrier's momentum changes at that moment as law (F) gives exactly when the path's acceleration there is that of a straightest path of the metric −C²f²dT² + h on M3,1, with A's time as the variable along the path; and on such a path h(v, v) − C²f² changes at the rate 4(Σ_l v^l ∂_l f/f)(h(v, v) − C²f²), and where h(v, v) < C²f² the energy factor γf does not change.
 
@@ -138,7 +138,7 @@ Lean proof: [line 931](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 The clock rate, the rulers, the path, the moment and the carrier are any; no body, centre, number of bodies, chosen clock, power or special place is in a hypothesis, and there is no difference between inside and outside L.
 
 **Where law (F) comes from.** In this theorem law (F) is not assumed: it is one side of the equivalence, and the theorem is mathematics about the metric for every clock rate and every rulers of the class. Read as the law of free motion, law (F) is the premise, with these labels.
-- Its part even in the velocity: DERIVED from A3.1, A3.2 and A3.4, with special relativity at a place (IMPORT, reduced to its anchors), for an arrangement every part of which is still. The energy law of a free body, γf the same at every point of its path ([`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L162)), fixes the part along the motion; the holding force of a box whose contents move (the holder holds the energy of motion as it holds every other energy, and the forces inside the box add to zero) fixes the part even in the velocity.
+- Its part even in the velocity: DERIVED from A3.1, A3.2 and A3.4, with special relativity at a place (IMPORT, reduced to its anchors), for an arrangement every part of which is still. The energy law of a free body, γf the same at every point of its path ([`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L175)), fixes the part along the motion; the holding force of a box whose contents move (the holder holds the energy of motion as it holds every other energy, and the forces inside the box add to zero) fixes the part even in the velocity.
 - That it has no part odd in the velocity: the premise R, in an arrangement that is the same with every velocity of its entries reversed, the reversal of a free path is a free path. HINT, in the author's words:
 
   The author (3 December 2026): "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case."
@@ -174,7 +174,7 @@ The clock rate, the rulers, the path, the moment and the carrier are any; no bod
 
 ## `light_path`
 
-Lean proof: [line 1035](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1035)
+Lean proof: [line 1111](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111)
 
 **What it proves.** For light, a carrier that moves at C on the clock and rulers of the observer on a platform at its place: law (F) holds on its path exactly when the path is a straightest path of −C²f²dT² + h on M3,1, and on such a path h(v, v) − C²f² does not change: a null straightest path.
 

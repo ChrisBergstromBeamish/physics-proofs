@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `clock_along_straightest_path`
 
-Lean proof: [line 202](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L202)
+Lean proof: [line 208](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L208)
 
 **What it proves.** Along every straightest path γ of the rulers, the clock rate obeys (f∘γ)″ = C_γ′ · (f∘γ), with C_γ′ the curvature component R(e₀, γ′, e₀, γ′); integrated, the clock rate at the end of the path is f(γ(b)) = f(γ(a)) + (b − a)·(f∘γ)′(a) + ∫ₐᵇ (b − s)·C_γ′(s)·f(γ(s)) ds: the clock rate and its slope at the start and the curvature along the path give the clock rate at the end.
 
@@ -59,7 +59,7 @@ The moment t is any. The path is chosen; nothing physical is assumed of it.
 
 ## `clock_curv_from_factor`
 
-Lean proof: [line 301](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L301)
+Lean proof: [line 307](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L307)
 
 **What it proves.** At every point γ(s₀) of a straightest path of the rulers, the curvature component C_γ′(s₀) is the second derivative, along the path, of the bridge's factor 1/Γ(γ(s₀), γ(s)) = f(γ(s))/f(γ(s₀)) between the place and its neighbours, at s = s₀.
 

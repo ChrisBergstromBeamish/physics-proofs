@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `length_between_observers`
 
-Lean proof: [line 192](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L192)
+Lean proof: [line 213](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L213)
 
 **What it proves.** At any moment T, for observers P and Q on platforms at places joined by a path, with W/C² the integral of f · dr along the path from P to Q: f_Q/f_P = exp(W/C²); the length Λ = 2G m/C² of the amount of energy m = 𝓜/f that each observer's law holds is Λ_Q = Λ_P · exp(−W/C²); f_P Λ_P = f_Q Λ_Q = L with L = 2G𝓜/C²; at every moment and place where conservation holds, Λ = L exactly when f = 1, and Λ = L/f; the amounts read are m_Q = m_P · exp(−W/C²); and W/C² = ln f_Q − ln f_P.
 
@@ -39,7 +39,7 @@ Lean proof: [line 192](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G7 | f(T, x(s)) > 0 at every s of [a, b] | hypothesis `hpos` |
 | G8 | g(T, x(s))(x′(s))/(C² f(T, x(s))) is continuous on [a, b] | hypothesis `hk` |
 
-G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L163)).
+G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L240)).
 
 **Derivation.**
 
@@ -85,7 +85,7 @@ The author (3 December 2026): "They do. THere was a paper we previously wrote th
 
 The author (3 December 2026): "Also write a proof that shows how far away the causal boundary is. We'll derive it with f dot dr."
 
-Lean proof: [line 627](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L627)
+Lean proof: [line 678](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678)
 
 **What it proves.** For every observer P on a platform and every surface of equal clock rate, with the amount 𝓜_in inside it and the area radius R: P's own length for the amount inside, Λ_P = 2G(𝓜_in/f_P)/C², is the length Λ_x read on the surface times exp(−W/C²), with W/C² the integral of f · dr from the surface to the observer; on the surface, Λ_x/R = 2āR/C²; R ≤ Λ_P exactly when W/C² ≤ ln(Λ_x/R), one condition on a finite value of the integral of f · dr between the observer and the surface; observers with the same clock rate have the same condition, and observers whose surfaces meet have the same clock rate; the set of a deeper observer holds the set of a higher one; and the condition is R ≤ 2G𝓜_in/C² for the observer at infinite distance, and for every observer whose own unit is laid over the radius too.
 
@@ -99,7 +99,7 @@ Lean proof: [line 627](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 - 𝓜_in: the complete amount of energy inside that surface, in A's units (`Min`); any real number, positive where a conjunct says so.
 - R > 0: the area radius of that surface (its area is 4πR²), read on the rulers.
 - m_P = 𝓜_in/f_P: the amount inside, as P reads it; m_x = 𝓜_in/f_x: as the observers on the surface read it (A3.2).
-- Λ(m) = 2G·m/C² (`lengthOf`, [line 627](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L627)). Λ_P = Λ(m_P): P's own length for the amount inside; Λ_x = Λ(m_x); Λ_Q likewise.
+- Λ(m) = 2G·m/C² (`lengthOf`, [line 678](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678)). Λ_P = Λ(m_P): P's own length for the amount inside; Λ_x = Λ(m_x); Λ_Q likewise.
 - W/C² = ln f_P − ln f_x: the integral of f · dr from the surface to the observer, per unit of C², with the sign of [`length_between_observers`](#length_between_observers) (it runs from the first end to the second, f_second/f_first = exp(W/C²)). Conjunct (i) shows that it is that integral along every path at T with the clock step. The Lean text calls it W.
 - ā: the mean holding acceleration over the surface (`abar`).
 - For (i) along a path: g(T, y), the acceleration that holds an observer on a platform at y, as a linear map on directions; y(s), s in [a, b], a path at T from the surface, y(a), to the observer, y(b), with the velocity y′(s); [a, b] is every s between a and b, both ends included, in either order (`Set.uIcc a b`).
@@ -120,8 +120,8 @@ Lean proof: [line 627](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 The labels.
 - G1 and the length Λ: DEFINITION. The amount read, m = 𝓜_in/f: DEFINITION (A3.2; axiom A3, item 3).
-- G4's clock step: DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L163)).
-- G5: the law each observer writes, read on the surface. The observers on its platforms share the clock rate f_x and read the amount inside as m_x = 𝓜_in/f_x, the complete amount, every entry once, placed nowhere; their law, ā·4πR² = 4πG·m_x, is law (T) of [`law_from_point_amount`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L383) on the region inside the surface: DERIVED from the hint that the curvature total of a region is one function of the complete amount inside it (HINT) and the observation at infinite distance (OBSERVED). Here it is a hypothesis.
+- G4's clock step: DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L240)).
+- G5: the law each observer writes, read on the surface. The observers on its platforms share the clock rate f_x and read the amount inside as m_x = 𝓜_in/f_x, the complete amount, every entry once, placed nowhere; their law, ā·4πR² = 4πG·m_x, is law (T) of [`law_from_point_amount`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386) on the region inside the surface: DERIVED from the hint that the curvature total of a region is one function of the complete amount inside it (HINT) and the observation at infinite distance (OBSERVED). Here it is a hypothesis.
 - The area radius R is read on the rulers.
 - The surface where R = Λ_P, and its dependence on the integral of f · dr, are DERIVED (below). That this surface is the observer's causal boundary is a reading, labelled HINT, on the author's words above and these; the theorem does not make that reading:
 
@@ -213,7 +213,7 @@ The author (3 December 2026): "There's a chance it's not defined at the casual b
 
 So the registration edge is not required to be defined at the causal boundary. This page states the registration edge here, and the own-length surface in the section above ([`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer)), each with what carries it.
 
-Lean proof: [line 347](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L347)
+Lean proof: [line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L386)
 
 **What it proves.** The edge of what an observer registers, on the registration statement, is one condition on a finite value of the integral of f · dr between the observer and the place: for a quantum of own energy E₀ it lies at W_T(P, x) = ln(E₀/ε), with no largest energy needed; for every quantum together, with the largest own energy E_cap attained, it lies at W_T(P, x) = κ = ln(E_cap/ε). Each edge moves one-for-one with the integral of f · dr between observers; observers with the same clock rate have the same edge, and observers with different clock rates share no place of their edges; no observer is on or beyond its own edge; every condition fixed by a clock rate that reaches zero gives every observer joined by a finite integral the same set; along every path whose clock rate runs across the edge's value some place lies on the edge; and observers in any motion add the f · dr of their motions.
 
@@ -228,7 +228,7 @@ Lean proof: [line 347](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 - κ = ln(E_cap/ε).
 - W_T(P, x) = ln(f_P/f_x): the integral of f · dr from x up to P, per unit of C² (conjunct (path) shows it is minus the integral from p to x along every path with the clock step).
 - The registration statement: a quantum registers at an observer exactly when its energy in that observer's units is at least ε.
-- onOrBeyond(ε, E_cap, f_P, f_x): E_cap·f_x ≤ ε·f_P (`onOrBeyond`, [line 347](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L347)). The most energetic quantum the observer at x can send, E_cap in its own units, reaches P with the energy E_cap·f_x/f_P, at most ε: x lies on or beyond the edge of what P registers from every quantum.
+- onOrBeyond(ε, E_cap, f_P, f_x): E_cap·f_x ≤ ε·f_P (`onOrBeyond`, [line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L386)). The most energetic quantum the observer at x can send, E_cap in its own units, reaches P with the energy E_cap·f_x/f_P, at most ε: x lies on or beyond the edge of what P registers from every quantum.
 - E₀ > 0: the own energy of a quantum; it reaches P from x with E₀·f_x/f_P.
 - A: a set of admissible own energies of quanta.
 - m_P, m_x: the amounts that the laws of the observers at p and x hold, f_P·m_P = 𝓜 and f_x·m_x = 𝓜 (A3, item 3).
@@ -258,9 +258,9 @@ The labels.
 - The registration statement: HINT (the author's words on registration), on the law list. It is what makes onOrBeyond the edge of what P registers; the algebra below does not use it.
 - ε: the smallest transition, held by Granularity and the Collapse (the author's words above), anchored by Planck's constant (OBSERVED, used as the anchor). It is an own reading, the same number in every observer's own units (DEFINITION, SA-4).
 - E_cap: the largest own energy of a quantum, DEFINITION of the symbol, attained (E_cap in A in (reg)). The statement takes it as a real number with ε ≤ E_cap, so κ is a finite value. It is the energy of the largest own amount of a quantum, E_cap = 𝓜_max·C², a defined symbol. The author (3 December 2026): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite." The theorem shows exactly that: its statements hold for every E_cap that is a real number with ε ≤ E_cap, so for every 𝓜_max that is not infinite; (E₀) needs no largest energy.
-- The share f_x/f_P of what P receives from x: DERIVED, the bridge's factor Γ(P, x) = f_P/f_x = exp(W_T(P, x)) from A3.1 and A3.2, in an arrangement every part of which is still ([`bridge_between_two_places`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L424)). onOrBeyond: DEFINITION.
-- The clock step in (path): DERIVED ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246)).
-- In (M): the own clock rate f(T, x_P)/γ_P of an observer in motion is DERIVED ([`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L447)); the direction factors and the share of a quantum in motion: special relativity at a place, IMPORT, reduced to its anchors. In the statement they are positive real numbers.
+- The share f_x/f_P of what P receives from x: DERIVED, the bridge's factor Γ(P, x) = f_P/f_x = exp(W_T(P, x)) from A3.1 and A3.2, in an arrangement every part of which is still ([`bridge_between_two_places`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L430)). onOrBeyond: DEFINITION.
+- The clock step in (path): DERIVED ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)).
+- In (M): the own clock rate f(T, x_P)/γ_P of an observer in motion is DERIVED ([`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L583)); the direction factors and the share of a quantum in motion: special relativity at a place, IMPORT, reduced to its anchors. In the statement they are positive real numbers.
 - f may have any sign at x in (I3) and (Z), as algebra; where f_x ≤ 0 no observer is on a platform at x to read the edge there.
 
 Every space of places, every moment, every clock rate, every ε and E_cap with 0 < ε ≤ E_cap, all places, every path and every observer in any motion are covered; no body, centre, number of bodies, power, value or region is in a hypothesis. L enters no hypothesis and no conclusion: there is no difference between inside and outside L.

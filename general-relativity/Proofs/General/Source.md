@@ -101,7 +101,7 @@ Lean proof: [line 164](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `law_from_point_amount`
 
-Lean proof: [line 383](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L383)
+Lean proof: [line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386)
 
 **What it proves.** From the hint that the curvature total of a region is one function of the complete amount of energy inside it, the additivity of both totals over every division, the bound of that function on an interval, and the observation at infinite distance: the curvature total of every region that divides into pieces of total below ε in size is G times the complete amount inside it, with one constant G (law (T)); the same G holds in the units of every observer on a platform; and only the first power of the clock rate keeps G the same for every observer.
 
@@ -119,7 +119,7 @@ Lean proof: [line 383](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 **Given.**
 
-The definition `DividesSmall` ([line 383](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L383)): the region V divides small when |M(V)| < ε, or when Div(V, V₁, V₂) with V₁ and V₂ each dividing small. In words: V divides, by successive divisions into disjoint pieces, into finitely many pieces whose totals lie between −ε and ε. The number of pieces is not fixed; it enters only the transitive argument of step 8, and the argument needs it.
+The definition `DividesSmall` ([line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386)): the region V divides small when |M(V)| < ε, or when Div(V, V₁, V₂) with V₁ and V₂ each dividing small. In words: V divides, by successive divisions into disjoint pieces, into finitely many pieces whose totals lie between −ε and ε. The number of pieces is not fixed; it enters only the transitive argument of step 8, and the argument needs it.
 
 | | Statement | In the Lean |
 |---|---|---|

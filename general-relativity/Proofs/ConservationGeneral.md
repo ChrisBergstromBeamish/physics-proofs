@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `conservedOn_iff_law_holds_amountRead`
 
-Lean proof: [line 158](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L158)
+Lean proof: [line 172](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L172)
 
 **What it proves.** For any arrangement, at every moment, on any set of moments and places: energy is conserved exactly when the law of gravity of every observer there holds the amount of energy 𝓜/f, the amount as that observer reads it.
 
@@ -51,7 +51,7 @@ Lean proof: [line 158](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `eventually_slice_mem`
 
-Lean proof: [line 175](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L175)
+Lean proof: [line 189](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L189)
 
 A helper lemma, written as step 3 of [`static_conserved_only_without_gravity`](#static_conserved_only_without_gravity). For an open set D of moments and places and any p = (T, x) in D, the places y with (T, y) in D form a neighbourhood of x: the map y ↦ (T, y) is continuous, and D is a neighbourhood of p.
 
@@ -59,7 +59,7 @@ A helper lemma, written as step 3 of [`static_conserved_only_without_gravity`](#
 
 ## `eventually_time_slice_mem`
 
-Lean proof: [line 182](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L182)
+Lean proof: [line 196](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L196)
 
 A helper lemma, written as step 3 of [`static_conserved_spaceTime`](#static_conserved_spacetime). For an open set D of moments and places and any p = (T, x) in D, the moments t with (t, x) in D form a neighbourhood of T: the map t ↦ (t, x) is continuous, and D is a neighbourhood of p.
 
@@ -67,7 +67,7 @@ A helper lemma, written as step 3 of [`static_conserved_spaceTime`](#static_cons
 
 ## `static_conserved_only_without_gravity`
 
-Lean proof: [line 192](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L192)
+Lean proof: [line 206](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L206)
 
 **What it proves.** With one fixed number 𝓜 in the law of every observer, the clock step and conservation together, on an open set of moments and places, every clock runs at A's rate and no force acts there.
 
@@ -112,7 +112,7 @@ Lean proof: [line 192](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `clockStepOn_of_spaceTime`
 
-Lean proof: [line 215](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L215)
+Lean proof: [line 229](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L229)
 
 A helper lemma, written as step 1 of [`static_conserved_spaceTime`](#static_conserved_spacetime). If f has, at every p in D, a derivative in the moment and the place together, with the part τ(p) along the moment and the part g(p)/C² along the places, then the clock step ∇ₓf = g/C² holds on D (restrict the derivative to y ↦ (T, y)), and the derivative of t ↦ f(t, x) at T is τ(p) (restrict it to t ↦ (t, x)).
 
@@ -120,7 +120,7 @@ A helper lemma, written as step 1 of [`static_conserved_spaceTime`](#static_cons
 
 ## `static_conserved_spaceTime`
 
-Lean proof: [line 245](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L245)
+Lean proof: [line 259](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L259)
 
 **What it proves.** With one fixed number 𝓜 in the law of every observer, the clock step written in the moment and the place together, and conservation, on an open set of moments and places: every clock runs at A's rate, no force acts, and the clock rate does not change in time there.
 
@@ -153,7 +153,7 @@ Lean proof: [line 245](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `static_conserved_law_gives_no_acceleration`
 
-Lean proof: [line 264](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L264)
+Lean proof: [line 278](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L278)
 
 **What it proves.** Whatever law of gravity the observers write, if it holds one fixed number 𝓜 for every observer, then with the clock step and conservation on an open set it gives no acceleration with the amount 𝓜 at any moment and place of that set.
 
@@ -186,7 +186,7 @@ Lean proof: [line 264](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `force_far_units_eq_grad_sq`
 
-Lean proof: [line 283](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L283)
+Lean proof: [line 297](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L297)
 
 **What it proves.** With the clock step, for any arrangement and at every moment, the acceleration that holds an observer on a platform, in A's units, is f · g = (C²/2) ∇ₓ(f²).
 
@@ -215,7 +215,7 @@ Lean proof: [line 283](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `gridDist_ray`
 
-Lean proof: [line 300](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L300)
+Lean proof: [line 314](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L314)
 
 A helper lemma, written as step 7 of [`several_bodies_clock_premises_unmet`](#several_bodies_clock_premises_unmet). Along the ray X₀ + t e from any place X₀, with e the unit direction `rayDir`, the distance in the grid from X₀ is |t|.
 
@@ -223,7 +223,7 @@ A helper lemma, written as step 7 of [`several_bodies_clock_premises_unmet`](#se
 
 ## `gridDist_self`
 
-Lean proof: [line 305](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L305)
+Lean proof: [line 319](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L319)
 
 A helper lemma, written as step 10 of [`several_bodies_clock_premises_unmet`](#several_bodies_clock_premises_unmet). The distance in the grid from a place to itself is zero.
 
@@ -231,7 +231,7 @@ A helper lemma, written as step 10 of [`several_bodies_clock_premises_unmet`](#s
 
 ## `continuous_gridDist`
 
-Lean proof: [line 309](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L309)
+Lean proof: [line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L323)
 
 A helper lemma, written as step 9 of [`several_bodies_clock_premises_unmet`](#several_bodies_clock_premises_unmet). The distance in the grid from a fixed place is a continuous function of the place.
 
@@ -239,7 +239,7 @@ A helper lemma, written as step 9 of [`several_bodies_clock_premises_unmet`](#se
 
 ## `pointSum_neg_somewhere`
 
-Lean proof: [line 318](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L318)
+Lean proof: [line 332](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L332)
 
 A helper lemma, written as steps 7 to 11 of [`several_bodies_clock_premises_unmet`](#several_bodies_clock_premises_unmet). For any finite set of bodies, any coefficients kₐ and any places X(a): if the kₐ of the bodies at the place of the body b add up to a positive number, then 1 − Σₐ kₐ/|x − X(a)| < 0 at some place x that is off the bodies.
 
@@ -247,7 +247,7 @@ A helper lemma, written as steps 7 to 11 of [`several_bodies_clock_premises_unme
 
 ## `several_bodies_clock_premises_unmet`
 
-Lean proof: [line 392](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L392)
+Lean proof: [line 406](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L406)
 
 **What it proves.** For every power n, any number of bodies and any place of each: when the bodies at the place of some body hold a positive total amount of energy, no clock rate and no acceleration meet all of the premises of [`several_bodies_clock`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SeveralBodies.lean#L206).
 
@@ -303,7 +303,7 @@ Lean proof: [line 392](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `sum_every_moment_premises_unmet`
 
-Lean proof: [line 447](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L447)
+Lean proof: [line 461](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L461)
 
 **What it proves.** When, at some moment, the bodies at the place of some body hold a positive total amount of energy, no clock rate and no acceleration meet all of the premises of [`sum_every_moment`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/Moving.lean#L60).
 
@@ -337,7 +337,7 @@ Lean proof: [line 447](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `total_pos_of_body_pos`
 
-Lean proof: [line 459](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L459)
+Lean proof: [line 473](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L473)
 
 **What it proves.** A body with a positive amount of energy, at a place where no body holds a negative amount, gives the bodies at its place a positive total: the condition G2 of the results above.
 

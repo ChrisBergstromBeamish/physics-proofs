@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `free_amount_constant_from_conservation`
 
-Lean proof: [line 162](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L162)
+Lean proof: [line 175](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L175)
 
 **What it proves.** From A3.1 and A3.2, a probe in free motion has the same e = γ f at every point of its path; and with the clock step this gives the work step, dγ/ds = −γ g(x′)/(C² f), that [`free_amount_constant`](Scale.md#free_amount_constant) and the bridge carry as a hypothesis.
 
@@ -42,7 +42,7 @@ For the second part, at a value s of the parameter:
 | G6 | The clock step at x(s): ∇f = g/C² | third premise |
 | G7 | f(x(s)) ≠ 0 | fourth premise |
 
-G3 is A3.2 (the probe's entry enters A's amount as f times its reading γμ) with the class: every part of the arrangement is still, so no entry other than the probe's changes while the probe moves, and the derivative of the complete amount in μ at zero is γ f at the probe's place. A clock rate that does not change in time is not enough for G3: an arrangement whose clock rates stay the same while parts of it move (a body that turns, a steady current of energy) is not in the class. G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246).
+G3 is A3.2 (the probe's entry enters A's amount as f times its reading γμ) with the class: every part of the arrangement is still, so no entry other than the probe's changes while the probe moves, and the derivative of the complete amount in μ at zero is γ f at the probe's place. A clock rate that does not change in time is not enough for G3: an arrangement whose clock rates stay the same while parts of it move (a body that turns, a steady current of energy) is not in the class. G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323).
 
 **Derivation.**
 
@@ -66,7 +66,7 @@ G3 is A3.2 (the probe's entry enters A's amount as f times its reading γμ) wit
 
 ## `bridge_between_two_places_derived`
 
-Lean proof: [line 237](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L237)
+Lean proof: [line 294](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L294)
 
 **What it proves.** The bridge for the observer let go at rest at P ([`bridge_between_two_places_at_rest`](Scale.md#bridge_between_two_places_at_rest)), with its work step replaced by A3.1 and A3.2: Γ = exp(−W/C²), the clock rates in the ratio 1/Γ, the amounts read in the ratio Γ, the factors multiply, clocks and amounts unchanged exactly when W = 0; the observer reaches Q with γ_Q = Γ and |v_Q|² = C²(1 − Γ⁻²), the rulers at Q have the factor Γ along the relative motion and none across it, the observer is at rest at Q exactly when W = 0, and then the rulers are unchanged.
 
@@ -98,7 +98,7 @@ G11 carries the class of [`free_amount_constant_from_conservation`](#free_amount
 
 **Derivation.**
 
-1. [`bridge_between_two_places_at_rest`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L576) with G1 to G7 gives its conjuncts (0), (i), (ii), (iv) and (v), and its part (iii) for every γ and v_Q with γ_P = 1, the work step along the path and G12.
+1. [`bridge_between_two_places_at_rest`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L582) with G1 to G7 gives its conjuncts (0), (i), (ii), (iv) and (v), and its part (iii) for every γ and v_Q with γ_P = 1, the work step along the path and G12.
 2. a lies in I: I is a neighbourhood of a (G8 at s = a).
 3. For every s of [a, b], [`free_amount_constant_from_conservation`](#free_amount_constant_from_conservation) with step 2, G10 and G11, and at s with G8, G2, G3 and f(x(s)) ≠ 0 (G4), gives the work step at s: &nbsp; γ′(s) = −γ(s) g(x(s))(x′(s))/(C² f(x(s))).
 4. So part (iii) of step 1 applies, with G9, step 3 and G12: &nbsp; γ_Q = Γ; |v_Q|² = C²(1 − Γ⁻²); h v_Q = Γ² v_Q; h u = u for every u with v_Q·u = 0; W = 0 ⟺ v_Q = 0; and (h ξ = ξ for every ξ) ⟺ W = 0.
@@ -112,7 +112,7 @@ G11 carries the class of [`free_amount_constant_from_conservation`](#free_amount
 
 ## `free_amount_rate`
 
-Lean proof: [line 315](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L315)
+Lean proof: [line 451](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L451)
 
 **What it proves.** Along the path of an observer in free motion on which the work step in its moving form holds, d/dT (γ f) = γ ∂_T f, and d/dT ln(γ f) = ∂_T f / f wherever γ ≠ 0.
 
@@ -134,7 +134,7 @@ Lean proof: [line 315](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G3 | f(T, x(T)) ≠ 0 at every T in I | hypothesis `hf` |
 | G4 | The work step in its moving form: γ′(T) = −γ(T) g(T, x(T))(x′(T))/(C² f(T, x(T))) at every T in I | hypothesis `hwork` |
 
-The clock step in G2 is stated at each moment in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L246). For an arrangement every part of which is still, G4 is derived ([`free_amount_constant_from_conservation`](#free_amount_constant_from_conservation)); for an arrangement that changes in time it waits on the probe's exchange with the entries that change (the document "Conservation Requires That Changes Are Instantaneous"), and the Lean carries it as a hypothesis.
+The clock step in G2 is stated at each moment in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323). For an arrangement every part of which is still, G4 is derived ([`free_amount_constant_from_conservation`](#free_amount_constant_from_conservation)); for an arrangement that changes in time it waits on the probe's exchange with the entries that change (the document "Conservation Requires That Changes Are Instantaneous"), and the Lean carries it as a hypothesis.
 
 **Derivation.**
 
@@ -151,7 +151,7 @@ The clock step in G2 is stated at each moment in [`clockStep_from_conservation`]
 
 ## `moving_observer_reads`
 
-Lean proof: [line 447](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L447)
+Lean proof: [line 583](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L583)
 
 **What it proves.** An observer P in any motion at a place, with the velocity u relative to the observer on a platform there and γ the energy factor of its speed: its clock rate in A's units is f_x/γ; every amount its law holds is γ m_x, and its length is γ times the platform's; its rulers have the factor γ along its motion and none across it; its clock rate equals the platform's exactly when u = 0. When its motion was produced by the f · dr of a free path from rest, γ is the bridge's Γ = exp(−W/C²).
 
@@ -198,12 +198,12 @@ For the last part, for every f₀, g, y, y′, a, b, I, γ₀ and M:
 
 *Part 2: the clock.*
 
-2. [`moving_clock`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L378) (SR-L8): while the platform's clock reads τ, P's clock reads &nbsp; γ(τ − (1/C²)|u|(|u|τ)) = γτ(1 − |u|²/C²) = γτ/γ² = τ/γ &nbsp; (step 1).
+2. [`moving_clock`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380) (SR-L8): while the platform's clock reads τ, P's clock reads &nbsp; γ(τ − (1/C²)|u|(|u|τ)) = γτ(1 − |u|²/C²) = γτ/γ² = τ/γ &nbsp; (step 1).
 3. f_x/γ > 0 (G2, step 1), and f_x/γ ≤ f_x (γ ≥ 1).
 
 *Part 3: the amount P's law holds.*
 
-4. Take any m_P with (f_x/γ) · m_P = 𝓜. (f_x/γ)/f_x = 1/γ = exp(−ln γ), so [`lengthOf_between`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L144) with G3 gives &nbsp; Λ(m_P) = Λ(m_x) · exp(ln γ) = γ Λ(m_x).
+4. Take any m_P with (f_x/γ) · m_P = 𝓜. (f_x/γ)/f_x = 1/γ = exp(−ln γ), so [`lengthOf_between`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L165) with G3 gives &nbsp; Λ(m_P) = Λ(m_x) · exp(ln γ) = γ Λ(m_x).
 5. (f_x/γ) · m_P = 𝓜 = f_x m_x = (f_x/γ)(γ m_x) (G3), and f_x/γ ≠ 0: &nbsp; m_P = γ m_x.
 
 *Part 4: the rulers.*
@@ -240,7 +240,7 @@ For the last part, for every f₀, g, y, y′, a, b, I, γ₀ and M:
 
 ## `carrier_at_place`
 
-Lean proof: [line 600](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L600)
+Lean proof: [line 738](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L738)
 
 **What it proves.** At every moment, for places p and q with 0 < f_q ≤ f_p, every observer that passes q with |v|² = C²(1 − (f_q/f_p)²), in any direction, has F = (f_q/f_p)² = Γ⁻², carries p's energy factor ((√F)⁻¹ f_q = f_p), sees the observer on the platform at q run at √F = 1/Γ of its own clock, and finds the rulers at q with the factor Γ along the relative motion and none across it; with a path at that moment, √F = exp(W/C²).
 
@@ -282,7 +282,7 @@ For the last part, for every g, x, x′, a and b:
 3. F = r² > 0, so F ≠ 0, and √F = √(r²) = r: &nbsp; √F = f_q/f_p.
 4. &nbsp; (√F)⁻¹ f_q = f_q/r = f_p.
 5. `faller_split_place` at v (F ≠ 0): the split −C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ; &nbsp; h v = v/F = r⁻² v = (f_p/f_q)² v; &nbsp; h u = u for every u with v·u = 0.
-6. With a path as in G5 to G10: [`length_between_observers`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L192) at the moment T, with the amounts 𝓜/f on the set where f > 0 (there f · (𝓜/f) = 𝓜), gives f_q/f_p = exp(W/C²); with step 3: &nbsp; √F = exp(W/C²).
+6. With a path as in G5 to G10: [`length_between_observers`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L213) at the moment T, with the amounts 𝓜/f on the set where f > 0 (there f · (𝓜/f) = 𝓜), gives f_q/f_p = exp(W/C²); with step 3: &nbsp; √F = exp(W/C²).
 
 **Result.** F = (f_q/f_p)²; (√F)⁻¹ f_q = f_p; for every τ and ξ, −C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ; h v = (f_p/f_q)² v; h u = u for every u with v·u = 0; √F = f_q/f_p; and for every path with G5 to G10, √F = exp(W/C²). ∎
 
@@ -292,7 +292,7 @@ For the last part, for every g, x, x′, a and b:
 
 ## `torques_sum_zero`
 
-Lean proof: [line 719](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L719)
+Lean proof: [line 900](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L900)
 
 **What it proves.** For every number of bodies, if the amount B of their places is unchanged by every common rotation about every point and the force on each body is −C² times the derivative of B at its place, the moments of the forces about every point add to zero.
 
@@ -334,7 +334,7 @@ G2 is the class (nothing outside the closed surface turns the system). G3, the f
 
 ## `angular_momentum_conserved`
 
-Lean proof: [line 790](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L790)
+Lean proof: [line 971](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L971)
 
 **What it proves.** For every number of bodies, with the forces and the amount as in [`torques_sum_zero`](#torques_sum_zero) at every moment, dp/dT = F, and each momentum along its body's velocity, the total angular momentum about every point is the same at every moment.
 

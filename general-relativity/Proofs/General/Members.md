@@ -10,14 +10,14 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `member_einstein`
 
-Lean proof: [line 168](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L168)
+Lean proof: [line 184](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L184)
 
 **What it proves.** For every constant C ≠ 0 and every continuous linear function ℓ on the places, the still arrangement with the clock rate f = exp ∘ ℓ and flat rulers has, at every point, with a_i = ℓ(e_i) and |a|² = Σ_k a_k²: G_00 = 0, G_0i = G_i0 = 0 and G_ij = |a|² δ_ij − a_i a_j.
 
 **Symbols.**
 - x = (t, y): a point of the coordinates, with the time coordinate t (index 0) and the place y, a point of the grid ℝ³ of three distance coordinates (indices i, j, k, a, b). `placeOf x` = y.
 - e_i: the unit step along the distance coordinate i (`Pi.single i 1`). ℓ: a continuous linear function on the places; a_i = ℓ(e_i), the components of its gradient; |a|² = Σ_k a_k². δ_ij: 1 if i = j, else 0.
-- f = `expClock ℓ` ([line 168](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L168)): the clock rate f(y) = exp(ℓ(y)). `flatRulers` (line 85): h = 1, the identity at every place.
+- f = `expClock ℓ` ([line 184](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L184)): the clock rate f(y) = exp(ℓ(y)). `flatRulers` (line 85): h = 1, the identity at every place.
 - g = `arrangementMetric C f 1`: g_00 = −C² f(y)², g_0i = g_i0 = 0, g_ij = δ_ij; the metric −C²f² dt² + h of a still arrangement.
 - ∂_a: the derivative along the distance coordinate a (`pdS`). ∇_a∇_b f = ∂_a∂_b f − Γ^m_ab ∂_m f: the covariant second derivative of f on the rulers (`covHess`), with Γ^m_ab the connection of the rulers h alone (`rulerChr`).
 - R_μν, R, G_μν, g^μν: the curvature of the metric on M3,1, as in the physics proof of [`conservation_and_bianchi_do_not_give_einstein`](DoesNotImply.md#conservation_and_bianchi_do_not_give_einstein).
@@ -49,7 +49,7 @@ Lean proof: [line 168](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `member_einstein_not_multiple`
 
-Lean proof: [line 207](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L207)
+Lean proof: [line 223](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L223)
 
 **What it proves.** For every constant C ≠ 0 and every nonzero continuous linear function ℓ on the places, at every point the Einstein tensor of the member is not a multiple of the metric.
 
@@ -76,13 +76,13 @@ x is any point and l any real number.
 
 **Result.** For every point x and every real l, some μ and ν have G_μν(x) ≠ l g_μν(x). ∎
 
-**What it means.** Every member of the family with ℓ ≠ 0 has, at every point, an Einstein tensor that is not a multiple of the metric: it meets the hypothesis of [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L633) at every point.
+**What it means.** Every member of the family with ℓ ≠ 0 has, at every point, an Einstein tensor that is not a multiple of the metric: it meets the hypothesis of [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L640) at every point.
 
 ---
 
 ## `members_fail_every_kappa_lambda`
 
-Lean proof: [line 248](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L248)
+Lean proof: [line 264](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L264)
 
 **What it proves.** For every constant C ≠ 0, every nonzero continuous linear function ℓ on the places and every c (zero included): for the member with the clock rate exp ∘ ℓ and flat rulers, the source c·g⁻¹ has zero covariant divergence at every point, and at every point it fails Einstein's equations for every κ and every Λ at once.
 
@@ -103,19 +103,19 @@ c is any real number.
 **Derivation.**
 
 1. The family is in the class of every metric with three continuous derivatives, symmetric and invertible, on all the coordinates (`stillArrangement_member`, then `metricClass` of [`Curvature.lean`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L507)).
-2. [`covDiv_c_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L620), for every metric of that class and every c: the source c·g⁻¹ is the source G/κ + c·g⁻¹ with κ = 0, where the term G/κ is zero in the Lean's arithmetic (`shiftedSource_kappa_zero`); that source has zero divergence for every κ, by metric compatibility (∇_μ g^μν = 0) and the contracted Bianchi identity (∇_μG^μν = 0) (`covDiv_shiftedSource`). So &nbsp; ∇_μ(c g^μν) = 0 at every point.
+2. [`covDiv_c_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L624), for every metric of that class and every c: the source c·g⁻¹ is the source G/κ + c·g⁻¹ with κ = 0, where the term G/κ is zero in the Lean's arithmetic (`shiftedSource_kappa_zero`); that source has zero divergence for every κ, by metric compatibility (∇_μ g^μν = 0) and the contracted Bianchi identity (∇_μG^μν = 0) (`covDiv_shiftedSource`). So &nbsp; ∇_μ(c g^μν) = 0 at every point.
 3. At every point x the Einstein tensor is not a multiple of the metric ([`member_einstein_not_multiple`](#member_einstein_not_multiple), G1, G2).
-4. [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L633) at every point x, with steps 1 and 3: &nbsp; for every κ and every Λ, some μ and ν have G_μν(x) ≠ κ (c g⁻¹)_μν(x) − Λg_μν(x).
+4. [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L640) at every point x, with steps 1 and 3: &nbsp; for every κ and every Λ, some μ and ν have G_μν(x) ≠ κ (c g⁻¹)_μν(x) − Λg_μν(x).
 
 **Result.** ∇_μ(c g^μν) = 0 at every point x and for every ν; and at every point x, for every κ and every Λ, some μ and ν have G_μν(x) ≠ κ (c g⁻¹)_μν(x) − Λg_μν(x). ∎
 
-**What it means.** The family has a force at every place (the gradient of exp ∘ ℓ is exp(ℓ) ℓ, never zero), and at every point a source of zero covariant divergence fails Einstein's equations for every κ and every Λ at once. The general statement is [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L633); this family is in its class at every point.
+**What it means.** The family has a force at every place (the gradient of exp ∘ ℓ is exp(ℓ) ℓ, never zero), and at every point a source of zero covariant divergence fails Einstein's equations for every κ and every Λ at once. The general statement is [`fails_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L640); this family is in its class at every point.
 
 ---
 
 ## `members_refute_kappa_zero`
 
-Lean proof: [line 304](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L304)
+Lean proof: [line 320](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L320)
 
 **What it proves.** For every constant C ≠ 0, every nonzero continuous linear function ℓ on the places and every Λ (zero included): the member with the clock rate exp ∘ ℓ and flat rulers has G + Λg ≠ 0 at every point, and it refutes the statements under test with κ = 0, with a cosmological term and in their form for metrics of signature (−, +, +, +).
 
@@ -137,8 +137,8 @@ Lean proof: [line 304](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 1. [`member_einstein_not_multiple`](#member_einstein_not_multiple) with l = −Λ, at every point x: some μ and ν have G_μν(x) ≠ −Λ g_μν(x), that is &nbsp; G_μν(x) + Λg_μν(x) ≠ 0.
 2. Every member is a smooth metric of signature (−, +, +, +) on every set, U included (`member_isLorentzianOn`): its components −C² exp(ℓ(y))², 0 and δ_ij are smooth, and with P = diag(1/(Cf), 1, 1, 1), which is invertible, Pᵀ g P = diag(−1, 1, 1, 1) = η, since (1/(Cf))² · (−C²f²) = −1.
 3. The point whose every coordinate is 1 lies in U (`one_mem_U`), and step 1 holds there.
-4. [`kappa_zero_refutes_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L845) and [`kappa_zero_refutes_class_lorentzian`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L859), with steps 2 and 3: &nbsp; both statements with κ = 0 are false.
+4. [`kappa_zero_refutes_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L852) and [`kappa_zero_refutes_class_lorentzian`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L866), with steps 2 and 3: &nbsp; both statements with κ = 0 are false.
 
 **Result.** At every point x some μ and ν have G_μν(x) + Λg_μν(x) ≠ 0; `ConservationAndBianchiImplyEinsteinLambda 0 Λ` is false; `ConservationAndBianchiImplyEinsteinLorentzian 0 Λ` is false. ∎
 
-**What it means.** For every Λ, Λ = 0 included, every member of this family, which has a force at every place, refutes the statements under test with κ = 0. The general statement is [`kappa_zero_refutes_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L845); this family is in its class for every Λ.
+**What it means.** For every Λ, Λ = 0 included, every member of this family, which has a force at every place, refutes the statements under test with κ = 0. The general statement is [`kappa_zero_refutes_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L852); this family is in its class for every Λ.
