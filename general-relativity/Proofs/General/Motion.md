@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `free_amount_constant_from_conservation`
 
-Lean proof: [line 161](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L161)
+Lean proof: [line 162](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L162)
 
 **What it proves.** From A3.1 and A3.2, a probe in free motion has the same e = γ f at every point of its path; and with the clock step this gives the work step, dγ/ds = −γ g(x′)/(C² f), that [`free_amount_constant`](Scale.md#free_amount_constant) and the bridge carry as a hypothesis.
 
@@ -66,7 +66,7 @@ G3 is A3.2 (the probe's entry enters A's amount as f times its reading γμ) wit
 
 ## `bridge_between_two_places_derived`
 
-Lean proof: [line 236](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L236)
+Lean proof: [line 237](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L237)
 
 **What it proves.** The bridge for the observer let go at rest at P ([`bridge_between_two_places_at_rest`](Scale.md#bridge_between_two_places_at_rest)), with its work step replaced by A3.1 and A3.2: Γ = exp(−W/C²), the clock rates in the ratio 1/Γ, the amounts read in the ratio Γ, the factors multiply, clocks and amounts unchanged exactly when W = 0; the observer reaches Q with γ_Q = Γ and |v_Q|² = C²(1 − Γ⁻²), the rulers at Q have the factor Γ along the relative motion and none across it, the observer is at rest at Q exactly when W = 0, and then the rulers are unchanged.
 
@@ -112,7 +112,7 @@ G11 carries the class of [`free_amount_constant_from_conservation`](#free_amount
 
 ## `free_amount_rate`
 
-Lean proof: [line 312](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L312)
+Lean proof: [line 315](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L315)
 
 **What it proves.** Along the path of an observer in free motion on which the work step in its moving form holds, d/dT (γ f) = γ ∂_T f, and d/dT ln(γ f) = ∂_T f / f wherever γ ≠ 0.
 
@@ -151,7 +151,7 @@ The clock step in G2 is stated at each moment in [`clockStep_from_conservation`]
 
 ## `moving_observer_reads`
 
-Lean proof: [line 443](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L443)
+Lean proof: [line 447](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L447)
 
 **What it proves.** An observer P in any motion at a place, with the velocity u relative to the observer on a platform there and γ the energy factor of its speed: its clock rate in A's units is f_x/γ; every amount its law holds is γ m_x, and its length is γ times the platform's; its rulers have the factor γ along its motion and none across it; its clock rate equals the platform's exactly when u = 0. When its motion was produced by the f · dr of a free path from rest, γ is the bridge's Γ = exp(−W/C²).
 
@@ -203,7 +203,7 @@ For the last part, for every f₀, g, y, y′, a, b, I, γ₀ and M:
 
 *Part 3: the amount P's law holds.*
 
-4. Take any m_P with (f_x/γ) · m_P = 𝓜. (f_x/γ)/f_x = 1/γ = exp(−ln γ), so [`lengthOf_between`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L128) with G3 gives &nbsp; Λ(m_P) = Λ(m_x) · exp(ln γ) = γ Λ(m_x).
+4. Take any m_P with (f_x/γ) · m_P = 𝓜. (f_x/γ)/f_x = 1/γ = exp(−ln γ), so [`lengthOf_between`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L144) with G3 gives &nbsp; Λ(m_P) = Λ(m_x) · exp(ln γ) = γ Λ(m_x).
 5. (f_x/γ) · m_P = 𝓜 = f_x m_x = (f_x/γ)(γ m_x) (G3), and f_x/γ ≠ 0: &nbsp; m_P = γ m_x.
 
 *Part 4: the rulers.*
@@ -240,7 +240,7 @@ For the last part, for every f₀, g, y, y′, a, b, I, γ₀ and M:
 
 ## `carrier_at_place`
 
-Lean proof: [line 595](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L595)
+Lean proof: [line 600](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L600)
 
 **What it proves.** At every moment, for places p and q with 0 < f_q ≤ f_p, every observer that passes q with |v|² = C²(1 − (f_q/f_p)²), in any direction, has F = (f_q/f_p)² = Γ⁻², carries p's energy factor ((√F)⁻¹ f_q = f_p), sees the observer on the platform at q run at √F = 1/Γ of its own clock, and finds the rulers at q with the factor Γ along the relative motion and none across it; with a path at that moment, √F = exp(W/C²).
 
@@ -282,7 +282,7 @@ For the last part, for every g, x, x′, a and b:
 3. F = r² > 0, so F ≠ 0, and √F = √(r²) = r: &nbsp; √F = f_q/f_p.
 4. &nbsp; (√F)⁻¹ f_q = f_q/r = f_p.
 5. `faller_split_place` at v (F ≠ 0): the split −C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ; &nbsp; h v = v/F = r⁻² v = (f_p/f_q)² v; &nbsp; h u = u for every u with v·u = 0.
-6. With a path as in G5 to G10: [`length_between_observers`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L176) at the moment T, with the amounts 𝓜/f on the set where f > 0 (there f · (𝓜/f) = 𝓜), gives f_q/f_p = exp(W/C²); with step 3: &nbsp; √F = exp(W/C²).
+6. With a path as in G5 to G10: [`length_between_observers`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L192) at the moment T, with the amounts 𝓜/f on the set where f > 0 (there f · (𝓜/f) = 𝓜), gives f_q/f_p = exp(W/C²); with step 3: &nbsp; √F = exp(W/C²).
 
 **Result.** F = (f_q/f_p)²; (√F)⁻¹ f_q = f_p; for every τ and ξ, −C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ; h v = (f_p/f_q)² v; h u = u for every u with v·u = 0; √F = f_q/f_p; and for every path with G5 to G10, √F = exp(W/C²). ∎
 
@@ -292,7 +292,7 @@ For the last part, for every g, x, x′, a and b:
 
 ## `torques_sum_zero`
 
-Lean proof: [line 714](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L714)
+Lean proof: [line 719](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L719)
 
 **What it proves.** For every number of bodies, if the amount B of their places is unchanged by every common rotation about every point and the force on each body is −C² times the derivative of B at its place, the moments of the forces about every point add to zero.
 
@@ -334,7 +334,7 @@ G2 is the class (nothing outside the closed surface turns the system). G3, the f
 
 ## `angular_momentum_conserved`
 
-Lean proof: [line 785](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L785)
+Lean proof: [line 790](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L790)
 
 **What it proves.** For every number of bodies, with the forces and the amount as in [`torques_sum_zero`](#torques_sum_zero) at every moment, dp/dT = F, and each momentum along its body's velocity, the total angular momentum about every point is the same at every moment.
 
