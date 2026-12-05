@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `clock_ratio_eq_fdr_integral`
 
-Lean proof: [line 47](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47)
+Lean proof: [line 54](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L54)
 
 **What it proves.** Between two places a and b, the logarithm of the ratio of the two clock rates is the integral of f · dr along the path: ln(f(b)/f(a)) = ∫ₐᵇ g(s)/(C² f(s)) ds.
 
@@ -45,7 +45,7 @@ Lean proof: [line 47](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 ## `same_clock_iff_fdr_integral_zero`
 
-Lean proof: [line 65](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L65)
+Lean proof: [line 72](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72)
 
 **What it proves.** The clocks at two places a and b run at the same rate exactly when the integral of f · dr along the path between them is zero.
 

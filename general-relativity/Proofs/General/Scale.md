@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `faller_split`
 
-Lean proof: [line 237](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L237)
+Lean proof: [line 239](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L239)
 
 **What it proves.** Wherever observers in free motion pass the observer on a platform with a velocity v below C, a step (τ, ξ) of their time and grid splits as −C²τ² + |ξ − τv|² = −C²F (τ + v·ξ/(C²F))² + ξ·hξ, with F = 1 − |v|²/C² > 0 and the rulers h = 1 + v v/(C²F): h v = v/F along the motion and h u = u across it. The time T = t + w(x) is the time of this split exactly when ∇w = v/(C²F), and |v/(C²F)|² = (1 − F)/(C²F²).
 
@@ -40,7 +40,7 @@ The set U, the velocity v and the function w are any; the statement asks nothing
 
 1. C² > 0 (G1), so G2 gives |v|²/C² < 1, and &nbsp; F = 1 − |v|²/C² > 0 at every place of U.
 
-*Part 2: the split at a place (`faller_split_place`, Lean line 163).*
+*Part 2: the split at a place (`faller_split_place`, Lean line 165).*
 
 2. F ≠ 0 (step 1), so C² − |v|² ≠ 0 and &nbsp; F = (C² − |v|²)/C², C²F = C² − |v|².
 3. The left side, expanded: &nbsp; −C²τ² + |ξ − τv|² = −C²τ² + |ξ|² − 2τ v·ξ + τ²|v|².
@@ -66,7 +66,7 @@ The set U, the velocity v and the function w are any; the statement asks nothing
 
 ## `free_amount_constant`
 
-Lean proof: [line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L330)
+Lean proof: [line 332](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L332)
 
 **What it proves.** Along the path of an observer in free motion, its energy factor γ times the clock rate f at its place, e = γ f, is the same at every point of the path.
 
@@ -88,14 +88,14 @@ Lean proof: [line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G3 | f(x(s)) ≠ 0 at every s of [a, b] | hypothesis `hf` |
 | G4 | The work step: γ′(s) = −γ(s) k(s) at every s of [a, b] | hypothesis `hwork` |
 
-G2 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L240)). G4 is derived from A3.1 and A3.2 for an arrangement every part of which is still in [`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L175); [`free_amount_constant_derived`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L259) is this theorem with G4 derived that way.
+G2 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L247)). G4 is derived from A3.1 and A3.2 for an arrangement every part of which is still in [`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L180); [`free_amount_constant_derived`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L264) is this theorem with G4 derived that way.
 
 **Derivation.**
 
 1. Along the path, φ(s) = f(x(s)). G1, G2 and the derivative of a composite function: &nbsp; φ′(s) = g(x(s))(x′(s))/C².
 2. f(x(s)) ≠ 0 (G3), so g(x(s))(x′(s))/C² = φ(s) k(s): &nbsp; φ′ = φ k. (For C = 0 the Lean's convention for division makes both sides zero.)
 3. G4: &nbsp; γ′ = −γ k.
-4. `product_constant` (Lean line 289): for every s of [a, b], at every point of [a, s] the product γφ has the derivative &nbsp; γ′φ + γφ′ = −γkφ + γφk = 0.
+4. `product_constant` (Lean line 291): for every s of [a, b], at every point of [a, s] the product γφ has the derivative &nbsp; γ′φ + γφ′ = −γkφ + γφk = 0.
 5. The fundamental theorem of calculus on [a, s]: &nbsp; γ(s)φ(s) − γ(a)φ(a) = ∫ₐˢ 0 = 0.
 
 **Result.** γ(s) f(x(s)) = γ(a) f(x(a)) at every s of [a, b]. ∎
@@ -110,7 +110,7 @@ The author (3 December 2026): "I feel like we need to make the proof that shows 
 
 The author (26 November 2026): "The bridge is f dot dr and the energy required to go from one frame of reference to another."
 
-Lean proof: [line 430](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L430)
+Lean proof: [line 432](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432)
 
 **What it proves.** Between any places P and Q joined by a path, the integral of f · dr gives one factor, Γ = f_P/f_Q = exp(−W/C²). The clock rates are in the ratio f_Q/f_P = 1/Γ; the amounts of energy read are in the ratio m_Q/m_P = Γ; the factors multiply, Γ(P, R) = Γ(P, Q)·Γ(Q, R); clocks and amounts are unchanged exactly when W = 0. An observer in free motion with the energy factor γ_P at P reaches Q with γ_Q = γ_P Γ, so the rulers at Q have the factor γ_P Γ along the relative motion and none across it, and they are unchanged exactly when the observer is at rest at Q.
 
@@ -147,14 +147,14 @@ For part (iii), for every γ and every v_Q:
 | G8 | The work step along the path: γ′(s) = −γ(s) g(x(s))(x′(s))/(C² f(x(s))) at every s of [a, b] | first premise of part (iii) (`hwork` in the proof) |
 | G9 | The energy factor at Q is that of the speed there: γ_Q² (1 − \|v_Q\|²/C²) = 1 | second premise of part (iii) (`hγv` in the proof) |
 
-G3 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323). G8 is derived from A3.1 and A3.2 for an arrangement every part of which is still in [`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L175); [`bridge_between_two_places_derived`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L294) is the bridge with G8 derived that way. G9 is the energy factor of a speed, from special relativity at the place (derived from its anchors in [`ob4_hypotheses_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L750)).
+G3 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330). G8 is derived from A3.1 and A3.2 for an arrangement every part of which is still in [`free_amount_constant_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L180); [`bridge_between_two_places_derived`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L299) is the bridge with G8 derived that way. G9 is the energy factor of a speed, from special relativity at the place (derived from its anchors in [`ob4_hypotheses_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L753)).
 
 **Derivation.**
 
 *Part 1: the factor from the integral of f · dr (conjunct (0)).*
 
 1. Along the path, φ(s) = f(x(s)). G2, G3 and the derivative of a composite function: &nbsp; φ′(s) = g(x(s))(x′(s))/C².
-2. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47) with step 1, G4 and G5: &nbsp; ln(f_Q/f_P) = ∫ₐᵇ g(x(s))(x′(s))/(C² f(x(s))) ds = W/C².
+2. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L54) with step 1, G4 and G5: &nbsp; ln(f_Q/f_P) = ∫ₐᵇ g(x(s))(x′(s))/(C² f(x(s))) ds = W/C².
 3. f_Q/f_P > 0 (G4), so &nbsp; f_Q/f_P = exp(W/C²).
 4. &nbsp; Γ = f_P/f_Q = (f_Q/f_P)⁻¹ = exp(−W/C²).
 
@@ -174,7 +174,7 @@ G3 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://gith
 
 *Part 5: unchanged exactly when W = 0 (v).*
 
-10. [`same_clock_iff_fdr_integral_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L65) with step 1, G4 and G5: &nbsp; W = 0 ⟺ f_Q = f_P.
+10. [`same_clock_iff_fdr_integral_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72) with step 1, G4 and G5: &nbsp; W = 0 ⟺ f_Q = f_P.
 11. Step 8, with m_P ≠ 0 (step 6): &nbsp; m_Q = m_P ⟺ exp(−W/C²) = 1 ⟺ W = 0.
 
 *Part 6: the observer in free motion, and the rulers at Q (iii).* Take any γ and v_Q with G8 and G9.
@@ -197,7 +197,7 @@ G3 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://gith
 
 **What it means.** The integral of f · dr between any places is the one number that fixes the change from P to Q of the scale of time (the clock rates), of the amount of energy each observer reads, and, through the motion it gives an observer in free motion, of the rulers along that motion. Clocks and amounts are unchanged exactly where that integral is zero.
 
-**How to calculate with it.** Given the integral of f · dr from P to Q along any path, the steps below give the change of the clocks, of the amounts, of every reading and of the rulers. The lines marked (0) to (v) are the conjuncts above. The conversions of readings follow from A3.2 and the clock rate: an energy read where the clock rate is f enters A's units as f times the reading, and a duration read on a clock of rate f is that duration divided by f in A's time. The rulers are [`bridge_between_two_places_at_rest`](#bridge_between_two_places_at_rest) and, at every moment, [`carrier_at_place`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L738). The curvature is [`clock_curv_from_factor`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L307).
+**How to calculate with it.** Given the integral of f · dr from P to Q along any path, the steps below give the change of the clocks, of the amounts, of every reading and of the rulers. The lines marked (0) to (v) are the conjuncts above. The conversions of readings follow from A3.2 and the clock rate: an energy read where the clock rate is f enters A's units as f times the reading, and a duration read on a clock of rate f is that duration divided by f in A's time. The rulers are [`bridge_between_two_places_at_rest`](#bridge_between_two_places_at_rest) and, at every moment, [`carrier_at_place`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747). The curvature is [`clock_curv_from_factor`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CurvatureAlongPaths.lean#L307).
 
 ```
 INPUT  W      the integral of f . dr from P to Q along any path: the work per unit rest amount
@@ -237,7 +237,7 @@ C_n(p) := second derivative in s of exp(W(p -> x(s)) / C^2), at s = 0
 
 ## `bridge_between_two_places_at_rest`
 
-Lean proof: [line 582](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L582)
+Lean proof: [line 584](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584)
 
 **What it proves.** The bridge for the observer let go at rest at P: it reaches Q with the energy factor γ_Q = Γ and |v_Q|² = C²(1 − Γ⁻²), the rulers at Q have the factor Γ along the relative motion and none across it, the observer is at rest at Q exactly when W = 0, the rulers are unchanged exactly when W = 0, and W ≤ 0.
 
@@ -282,7 +282,7 @@ Where G3, G9 and G10 come from: as G3, G8 and G9 of the bridge.
 
 ## `joined_rods_from_bridge`
 
-Lean proof: [line 714](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L714)
+Lean proof: [line 716](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716)
 
 **What it proves.** For a family of observers in free motion that moves with the bridge's speed and shares a time with the observers on platforms, the rods of the observers on platforms are h = 1 + (Γ² − 1) n n, with Γ = f_P/f and n the direction of the motion: the factor Γ along the motion and none across it. The clock share of the observer on a platform in the family's time is F = Γ⁻².
 
@@ -326,7 +326,7 @@ G4 is the speed that [`bridge_between_two_places_at_rest`](#bridge_between_two_p
 
 ## `joined_rods_scale_free`
 
-Lean proof: [line 972](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L972)
+Lean proof: [line 991](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L991)
 
 **What it proves.** Multiplying every clock rate and the reference value by any factor λ > 0 leaves the joined rods as they were; and, with a direction u ≠ 0 across n, the map β²Γ² n n + β(1 − n n) of the joined rods equals the joined rods of some factor Γ′ exactly when β = 1.
 
@@ -348,7 +348,7 @@ Lean proof: [line 972](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G2 | u ≠ 0 | premise of the second part |
 | G3 | n·u = 0 | premise of the second part |
 
-A u with G2 and G3 exists in every space of two or more distance coordinates ([`exists_across`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L942)).
+A u with G2 and G3 exists in every space of two or more distance coordinates ([`exists_across`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L954)).
 
 **Derivation.**
 

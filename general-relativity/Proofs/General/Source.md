@@ -62,7 +62,7 @@ s, E, C, t, σ, σ′ and π are any.
 
 ## `complete_amount_measure`
 
-Lean proof: [line 164](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L164)
+Lean proof: [line 165](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L165)
 
 **What it proves.** For an arbitrary distribution of energy, given as a signed measure on any space of entries, and every countable division of the entries into measurable pieces that do not overlap and cover them: the amounts of the pieces add up to the complete amount, and every two such divisions give the same total.
 
@@ -101,14 +101,14 @@ Lean proof: [line 164](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `law_from_point_amount`
 
-Lean proof: [line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386)
+Lean proof: [line 387](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387)
 
 **What it proves.** From the hint that the curvature total of a region is one function of the complete amount of energy inside it, the additivity of both totals over every division, the bound of that function on an interval, and the observation at infinite distance: the curvature total of every region that divides into pieces of total below ε in size is G times the complete amount inside it, with one constant G (law (T)); the same G holds in the units of every observer on a platform; and only the first power of the clock rate keeps G the same for every observer.
 
 **Symbols.**
 - R: any type of regions of places at a moment. It may hold the regions of every arrangement at once.
 - Div(V, V₁, V₂): the region V is divided into the disjoint pieces V₁ and V₂.
-- K(V): the curvature total of the region V. The documents read it as K(V) = (C/4π) ∫_V (Σₙ Cₙ) √(−det ĝ) d³x: the time–time curvature on M3,1 summed over V, with Σₙ Cₙ the clock curvatures summed over orthogonal directions on the rulers ([`clock_curv_sum`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L962)) and √(−det ĝ) d³x the volume of M3,1 per unit of A's time. The curvature is the mathematical definition of curvature on M3,1 (the Riemann curvature of ĝ = −C²f²dT² + h). The theorem takes K as any real function of the regions.
+- K(V): the curvature total of the region V. The documents read it as K(V) = (C/4π) ∫_V (Σₙ Cₙ) √(−det ĝ) d³x: the time–time curvature on M3,1 summed over V, with Σₙ Cₙ the clock curvatures summed over orthogonal directions on the rulers ([`clock_curv_sum`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L963)) and √(−det ĝ) d³x the volume of M3,1 per unit of A's time. The curvature is the mathematical definition of curvature on M3,1 (the Riemann curvature of ĝ = −C²f²dT² + h). The theorem takes K as any real function of the regions.
 - M(V): the complete amount of energy inside V, in A's units, 𝓜_inside(V): every entry once (axiom A3, item 1).
 - φ: the function of the hint.
 - G: a real constant. ε > 0: a size of totals. σ: a sign, 1 or −1.
@@ -119,7 +119,7 @@ Lean proof: [line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 **Given.**
 
-The definition `DividesSmall` ([line 386](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386)): the region V divides small when |M(V)| < ε, or when Div(V, V₁, V₂) with V₁ and V₂ each dividing small. In words: V divides, by successive divisions into disjoint pieces, into finitely many pieces whose totals lie between −ε and ε. The number of pieces is not fixed; it enters only the transitive argument of step 8, and the argument needs it.
+The definition `DividesSmall` ([line 387](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387)): the region V divides small when |M(V)| < ε, or when Div(V, V₁, V₂) with V₁ and V₂ each dividing small. In words: V divides, by successive divisions into disjoint pieces, into finitely many pieces whose totals lie between −ε and ε. The number of pieces is not fixed; it enters only the transitive argument of step 8, and the argument needs it.
 
 | | Statement | In the Lean |
 |---|---|---|
@@ -156,7 +156,7 @@ Every type of regions, every division, every K and M that add over it, every φ,
 1. G5: &nbsp; σσ = 1 and |σy| = |y| for every y.
 2. ψ is additive on [0, ε): for a, b in [0, ε), G7 at the totals σa and σb gives V, V₁, V₂ with Div(V, V₁, V₂), M(V₁) = σa and M(V₂) = σb; G2 gives M(V) = σ(a + b); G1 with G3 gives φ(σ(a + b)) = φ(σa) + φ(σb), that is &nbsp; ψ(a + b) = ψ(a) + ψ(b).
 3. ψ is bounded on [0, ε): G6 with step 1.
-4. `additive_near_zero_linear` (Lean line 193), Cauchy's functional equation in a local form: a function additive on [0, ε) and bounded there is linear there, ψ(y) = c·y for every y in [0, ε), with c = ψ(ε/2)/(ε/2). Its steps:
+4. `additive_near_zero_linear` (Lean line 194), Cauchy's functional equation in a local form: a function additive on [0, ε) and bounded there is linear there, ψ(y) = c·y for every y in [0, ε), with c = ψ(ε/2)/(ε/2). Its steps:
    - ψ(0) = 0 (additivity at 0 and 0), and ψ(n·y) = n·ψ(y) for every whole number n with n·y < ε (induction on n);
    - for each n, with δₙ = (ε/2)/(n + 1): ψ(ε/2) = (n + 1)·ψ(δₙ), so c·δₙ = ψ(δₙ); write y = mₙδₙ + rₙ, with mₙ a whole number and 0 ≤ rₙ < δₙ; then ψ(y) − c·y = ψ(rₙ) − c·rₙ;
    - (n + 1)·rₙ < ε/2 < ε, so (n + 1)·|ψ(rₙ)| = |ψ((n + 1)rₙ)| ≤ B, and |c·rₙ| ≤ |c|·(ε/2)/(n + 1); so &nbsp; |ψ(y) − c·y| ≤ (B + |c|·ε/2)/(n + 1) for every n;

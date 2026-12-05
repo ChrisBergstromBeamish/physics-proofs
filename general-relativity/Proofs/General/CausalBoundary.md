@@ -39,14 +39,14 @@ Lean proof: [line 213](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 | G7 | f(T, x(s)) > 0 at every s of [a, b] | hypothesis `hpos` |
 | G8 | g(T, x(s))(x′(s))/(C² f(T, x(s))) is continuous on [a, b] | hypothesis `hk` |
 
-G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L240)).
+G6 is derived from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L247)).
 
 **Derivation.**
 
 *Part 1: the clock rates.*
 
 1. Along the path, φ(s) = f(T, x(s)). G5, G6 and the derivative of a composite function: &nbsp; φ′(s) = g(T, x(s))(x′(s))/C².
-2. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47) with step 1, G7 and G8: &nbsp; ln(f_Q/f_P) = W/C².
+2. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L54) with step 1, G7 and G8: &nbsp; ln(f_Q/f_P) = W/C².
 3. f_Q/f_P > 0 (G7), so &nbsp; f_Q/f_P = exp(W/C²).
 
 *Part 2: the lengths and the amounts (`lengthOf_between`, Lean line 165).*
@@ -120,8 +120,8 @@ Lean proof: [line 678](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 The labels.
 - G1 and the length Λ: DEFINITION. The amount read, m = 𝓜_in/f: DEFINITION (A3.2; axiom A3, item 3).
-- G4's clock step: DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L240)).
-- G5: the law each observer writes, read on the surface. The observers on its platforms share the clock rate f_x and read the amount inside as m_x = 𝓜_in/f_x, the complete amount, every entry once, placed nowhere; their law, ā·4πR² = 4πG·m_x, is law (T) of [`law_from_point_amount`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L386) on the region inside the surface: DERIVED from the hint that the curvature total of a region is one function of the complete amount inside it (HINT) and the observation at infinite distance (OBSERVED). Here it is a hypothesis.
+- G4's clock step: DERIVED from A3.1 and A3.2 in [`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330) (for any space of places, at a moment and a place: [`balance_iff_clockStep_anySpace`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L247)).
+- G5: the law each observer writes, read on the surface. The observers on its platforms share the clock rate f_x and read the amount inside as m_x = 𝓜_in/f_x, the complete amount, every entry once, placed nowhere; their law, ā·4πR² = 4πG·m_x, is law (T) of [`law_from_point_amount`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387) on the region inside the surface: DERIVED from the hint that the curvature total of a region is one function of the complete amount inside it (HINT) and the observation at infinite distance (OBSERVED). Here it is a hypothesis.
 - The area radius R is read on the rulers.
 - The surface where R = Λ_P, and its dependence on the integral of f · dr, are DERIVED (below). That this surface is the observer's causal boundary is a reading, labelled HINT, on the author's words above and these; the theorem does not make that reading:
 
@@ -258,9 +258,9 @@ The labels.
 - The registration statement: HINT (the author's words on registration), on the law list. It is what makes onOrBeyond the edge of what P registers; the algebra below does not use it.
 - ε: the smallest transition, held by Granularity and the Collapse (the author's words above), anchored by Planck's constant (OBSERVED, used as the anchor). It is an own reading, the same number in every observer's own units (DEFINITION, SA-4).
 - E_cap: the largest own energy of a quantum, DEFINITION of the symbol, attained (E_cap in A in (reg)). The statement takes it as a real number with ε ≤ E_cap, so κ is a finite value. It is the energy of the largest own amount of a quantum, E_cap = 𝓜_max·C², a defined symbol. The author (3 December 2026): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite." The theorem shows exactly that: its statements hold for every E_cap that is a real number with ε ≤ E_cap, so for every 𝓜_max that is not infinite; (E₀) needs no largest energy.
-- The share f_x/f_P of what P receives from x: DERIVED, the bridge's factor Γ(P, x) = f_P/f_x = exp(W_T(P, x)) from A3.1 and A3.2, in an arrangement every part of which is still ([`bridge_between_two_places`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L430)). onOrBeyond: DEFINITION.
-- The clock step in (path): DERIVED ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)).
-- In (M): the own clock rate f(T, x_P)/γ_P of an observer in motion is DERIVED ([`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L583)); the direction factors and the share of a quantum in motion: special relativity at a place, IMPORT, reduced to its anchors. In the statement they are positive real numbers.
+- The share f_x/f_P of what P receives from x: DERIVED, the bridge's factor Γ(P, x) = f_P/f_x = exp(W_T(P, x)) from A3.1 and A3.2, in an arrangement every part of which is still ([`bridge_between_two_places`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432)). onOrBeyond: DEFINITION.
+- The clock step in (path): DERIVED ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)).
+- In (M): the own clock rate f(T, x_P)/γ_P of an observer in motion is DERIVED ([`moving_observer_reads`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592)); the direction factors and the share of a quantum in motion: special relativity at a place, IMPORT, reduced to its anchors. In the statement they are positive real numbers.
 - f may have any sign at x in (I3) and (Z), as algebra; where f_x ≤ 0 no observer is on a platform at x to read the edge there.
 
 Every space of places, every moment, every clock rate, every ε and E_cap with 0 < ε ≤ E_cap, all places, every path and every observer in any motion are covered; no body, centre, number of bodies, power, value or region is in a hypothesis. L enters no hypothesis and no conclusion: there is no difference between inside and outside L.
@@ -329,3 +329,91 @@ Every space of places, every moment, every clock rate, every ε and E_cap with 0
 - (M) for positive f_xP, f_xO, γ_P, γ_O, c_P, c_O: ((f_xO/γ_O)/(f_xP/γ_P))·(c_P/c_O) = (f_xO/f_xP)·(γ_P c_P)/(γ_O c_O), and E_cap times this share is at most ε ⟺ κ ≤ ln(f_xP/f_xO) + ln(γ_O c_O) − ln(γ_P c_P). ∎
 
 **What it means.** The edge of what an observer registers is one condition on a finite value of the integral of f · dr between the observer and the place: for a quantum of own energy E₀ at W_T(P, x) = ln(E₀/ε), with no largest energy needed, and for every quantum together at κ = ln(E_cap/ε), with the largest own energy attained. Each edge moves one-for-one with the integral of f · dr between observers, and observers between whom a net force is needed share no place of their edges. The registration edge lies deeper than its observer, while the own-length surface of [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer) lies further out for a deeper observer; this page states each with what carries it, and the registration edge is not required to be defined at the causal boundary. Every condition fixed by a clock rate that reaches zero gives every observer joined by a finite integral of f · dr the same set, so it cannot separate observers between whom a net force is needed.
+
+---
+
+## `own_length_surface_equality`
+
+Lean proof: [line 823](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L823)
+
+**What it proves.** For every observer P on a platform with a positive clock rate and every surface of equal clock rate, with the amount 𝓜_in inside it and the area radius R > 0: the surface is P's own-length surface, R = Λ_P, exactly when P's own law, written with the amount it reads, m_P = 𝓜_in/f_P, gives 2G·m_P/(C²·R) = 1; for every ā_P with ā_P·R² = G·m_P (P's own law on the surface, in its own units), exactly when 2ā_P·R/C² = 1; and, for 𝓜_in > 0 and every place x with f_x > 0, exactly when ln f_P − ln f_x = ln(Λ_x/R): the equality case of conjunct (iii) of [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer), one equation on a finite value of the integral of f · dr between the observer and the surface.
+
+**Symbols.**
+- E, G, C, 𝓜, T, f, 𝓜_in, R: as in [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer).
+- p: the place of the observer P on a platform, f_P = f(T, p). x: a place, f_x = f(T, x); read as a place on the surface of equal clock rate, f_x is the clock rate that every observer on a platform on it shares. The third conjunct holds for every place x with f_x > 0.
+- m_P = 𝓜_in/f_P: the amount inside, as P reads it (A3.2); m_x = 𝓜_in/f_x.
+- Λ(m) = 2G·m/C² ([`lengthOf`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L138)); Λ_P = Λ(m_P), P's own length for the amount inside; Λ_x = Λ(m_x).
+- ā_P: an acceleration with ā_P·R² = G·m_P, the mean holding acceleration over the surface that P's own law gives with the amount P reads (the Lean's `aP`).
+- ln f_P − ln f_x: with x on the surface, the integral of f · dr from the surface to the observer, per unit of C² (W/C² in the section above, whose conjunct (i) shows that it is that integral along every path at T with the clock step).
+
+**Given.**
+
+| | Statement | In the Lean |
+|---|---|---|
+| G1 | G > 0, C > 0, 𝓜 > 0 | `S : Setting` |
+| G2 | R > 0 | hypothesis `hR` |
+| G3 | f_P > 0 | hypothesis `hp` |
+| G4 | For the second conjunct: ā_P·R² = G·m_P | the premise of the second conjunct |
+| G5 | For the third conjunct: 𝓜_in > 0, and f_x > 0 | the premises of the third conjunct |
+
+The labels.
+- G1 and the length Λ: DEFINITION. The amount read, m_P = 𝓜_in/f_P: DEFINITION (A3.2; axiom A3, item 3). G2 and G3: mathematics. 𝓜_in is any real number in the first two conjuncts and positive in the third.
+- G4: P's own law on the surface, in its own units, is law (T) of [`law_from_point_amount`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387) on the region inside the surface: DERIVED from the hint that the curvature total of a region is one function of the complete amount inside it (HINT) and the observation at infinite distance (OBSERVED). Here it is a hypothesis.
+- That the surface R = Λ_P is P's causal boundary is a reading, labelled HINT, on the author's words quoted in the section [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer). This theorem does not make that reading.
+
+Every space of places, every moment, every clock rate, every amount inside, every area radius and every observer with a positive clock rate are covered; no body, centre, chosen clock, power or value is in a hypothesis (the 2 of Λ = 2G·m/C², and the 1 of the equality itself, are the mathematics' own). No hypothesis or conclusion names L: there is no difference between inside and outside L.
+
+**Derivation.**
+
+*The first conjunct: P's own law, written with the amount it reads.*
+
+1. Λ_P = 2G·m_P/C² (the definition). C² > 0 and R > 0 (G1, G2), so C²·R ≠ 0, and &nbsp; 2G·m_P/(C²·R) = 1 ⟺ 2G·m_P = C²·R ⟺ R = 2G·m_P/C² = Λ_P.
+
+*The second conjunct: with the holding acceleration that P's law gives.*
+
+2. With G4, G·m_P = ā_P·R², so &nbsp; 2G·m_P/(C²·R) = 2ā_P·R²/(C²·R) = 2ā_P·R/C². With step 1: &nbsp; R = Λ_P ⟺ 2ā_P·R/C² = 1.
+
+*The third conjunct: the equality case of the condition on the integral.*
+
+3. With G3 and G5: Λ_x = 2G𝓜_in/(C²f_x) > 0, and conjunct (i) of [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer), with exp(−(ln f_P − ln f_x)) = f_x/f_P, gives &nbsp; Λ_P = Λ_x·f_x/f_P.
+4. If R = Λ_P, then Λ_x/R = Λ_x/Λ_P = f_P/f_x, so &nbsp; ln(Λ_x/R) = ln(f_P/f_x) = ln f_P − ln f_x.
+5. Conversely, if ln f_P − ln f_x = ln(Λ_x/R), then ln(f_P/f_x) = ln(Λ_x/R) with f_P/f_x > 0 and Λ_x/R > 0, and the logarithm is one to one on the positive numbers: f_P/f_x = Λ_x/R, so by step 3 &nbsp; R = Λ_x·f_x/f_P = Λ_P.
+
+**Result.** For every moment T, every 𝓜_in, every R > 0 and every observer at p with f_P > 0:
+
+- R = Λ_P ⟺ 2G·m_P/(C²·R) = 1;
+- for every ā_P with ā_P·R² = G·m_P: R = Λ_P ⟺ 2ā_P·R/C² = 1;
+- for 𝓜_in > 0 and every place x with f_x > 0: R = Λ_P ⟺ ln f_P − ln f_x = ln(Λ_x/R). ∎
+
+**What it means.** On an observer's own-length surface, the observer's own law, written with the amount it reads inside, m_P = 𝓜_in/f_P, gives 2G·m_P/(C²·R) = 1, and with the holding acceleration that law gives, 2ā_P·R/C² = 1; and the surface is exactly where the integral of f · dr from the surface to the observer takes the finite value ln(Λ_x/R). Each of the three is an equivalence, so each of them finds the surface. The statement places nothing where a clock rate reaches zero, and it holds for every observer with a positive clock rate, each at its own clock rate.
+
+**Where it meets established physics: the bridge, then the extension.** The premise of general relativity this touches is the merge: one causal boundary shared by every observer; stated as a premise, the surface R = 2G𝓜/C² is the causal boundary of every observer (as the physics proof of [`merge_of_own_surfaces`](Merge.md#merge_of_own_surfaces) names it; no printed line of the exhibits calls R = 2G𝓜/C² every observer's boundary, `reviews\CHECK-OWNB.md`, K1).
+
+- *The bridge.* For an observer with f_P = 1 (the observer at infinite distance, or an observer joined to it by a path along which the integral of f · dr is zero), m_P = 𝓜_in, and the first conjunct reads R = Λ_P ⟺ R = 2G𝓜_in/C²: its own-length surface is that premise's surface for the amount inside (conjunct (vi) of [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer)). Observers on platforms have the same condition, for every amount inside and every area radius, exactly when the integral of f · dr between them is zero ([`own_surfaces_one_iff_fdr_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Merge.lean#L332); [its physics proof](Merge.md#own_surfaces_one_iff_fdr_zero)). Within that domain the premise holds.
+- *The extension.* For every observer with f_P ≠ 1, the same equivalence puts its own-length surface at R = 2G𝓜_in/(C²·f_P), the surface on which its own law, with the amount it reads, gives 2G·m_P/(C²·R) = 1 and 2ā_P·R/C² = 1; and observers whose clock rates differ, so that the integral of f · dr between them is not zero, share no such surface (conjunct (iv) of [`own_length_surface_of_every_observer`](#own_length_surface_of_every_observer)). The conservation laws extend the description to every observer, each with its own surface; there the premise of the same surface for every observer does not apply, because the integral of f · dr between the observers is not zero. The burden is on that premise.
+
+**The observation that could decide.** The integral of f · dr between the observer and the surface is read through the clock rates, f_P/f_x (light sent between the platforms, read on each platform's clock), and the amount inside through the holding acceleration on the surface: law (T) gives ā·R² = G·𝓜_in/f_x where the one fixed number gives ā·R² = G·𝓜_in (`doc8\derive\OWN_BOUNDARY.md`, G2.5, item 1). For which surface is an observer's causal boundary, no observation of what an observer receives is yet named that separates the surface shared by every observer from each observer's own (`doc8\derive\OWN_BOUNDARY.md`, G2.5, item 3).
+
+**What it does not show.** As the Lean docstring states it: it places nothing where a clock rate reaches zero, and its reading as the observer's causal boundary is the author's HINT, not made here. The area radius R is read on the rulers; which family of observers in free motion carries one flat grid at a place, for an arbitrary distribution, is not yet understood (the docstring of `own_length_surface_of_every_observer`: RULERS_FROM_CYCLES section 7, item 1; CHECK-DERIV section 5).
+
+**How to calculate with it.** Given an observer's clock rate and, for a surface of equal clock rate, the amount inside and its area radius on the rulers, each of the three tests below decides whether that surface is the observer's own-length surface; the three agree, since each is an equivalence with R = Λ_P.
+
+```
+INPUT  f_P > 0    the clock rate of the observer P
+       M_in       the complete amount of energy inside the surface of equal clock rate, in A's units
+       R > 0      its area radius, read on the rulers (area 4 pi R^2)
+       G, C       the constants
+       aP         (for the second test) with aP * R^2 = G * m_P     # P's own law on the surface, its own units
+       f_x > 0    (for the third test, with M_in > 0) the clock rate on the surface
+
+m_P        := M_in / f_P                       # the amount P reads inside
+Lambda_P   := 2 * G * m_P / C^2                # P's own length for it
+Lambda_x   := 2 * G * (M_in / f_x) / C^2       # the length read on the surface
+
+test_1 := (2 * G * m_P / (C^2 * R) == 1)                   # <=> R == Lambda_P   (first conjunct)
+test_2 := (2 * aP * R / C^2 == 1)                          # <=> R == Lambda_P   (second conjunct)
+test_3 := (ln(f_P) - ln(f_x) == ln(Lambda_x / R))          # <=> R == Lambda_P   (third conjunct)
+
+# the observer's own surface:  R = 2 * G * M_in / (C^2 * f_P)
+# where f_P is A's clock rate: R = 2 * G * M_in / C^2, the premise's surface
+```

@@ -35,9 +35,9 @@ Lean proof: [line 69](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/
 
 *Part 1: the limit exists, and it is −ln f(a).*
 
-1. For every b ≥ a the path from a to b lies in [a, ∞), so G1 to G3 hold on it, and [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47) gives &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds = ln(f(b)/f(a)).
+1. For every b ≥ a the path from a to b lies in [a, ∞), so G1 to G3 hold on it, and [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L54) gives &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds = ln(f(b)/f(a)).
 2. f(a) > 0 (G2) and f(b) → 1 as b → ∞ (G4), so f(b)/f(a) → 1/f(a) > 0; ln is continuous there: &nbsp; ln(f(b)/f(a)) → ln(1/f(a)) = −ln f(a).
-3. Steps 1 and 2 ([`tendsto_fdr_integral_atTop`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L95)): &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds → −ln f(a) as b → ∞.
+3. Steps 1 and 2 ([`tendsto_fdr_integral_atTop`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L103)): &nbsp; ∫ₐᵇ g(s)/(C² f(s)) ds → −ln f(a) as b → ∞.
 
 *Part 2: a number is that limit exactly when f(a) = e^(−I).*
 

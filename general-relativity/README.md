@@ -4,7 +4,7 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 
 **These physics proofs are NOT load bearing.** The Lean proofs carry every result. Where a physics proof and its Lean proof differ, the Lean proof leads.
 
-99 general physics proofs stand, in 21 pages. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
+149 general physics proofs stand, in 27 pages. 29 worked examples stand, in 6 pages of instances, each an instance of a general proof. 13 pages explained Lean results that hold only for a specific case: they have moved. Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come. Every Lean proof must be general (the author, 3 December 2026: "Every lean proof must prove that it is general.").
 
 | Physics proofs | State | The Lean file |
 |---|---|---|
@@ -21,6 +21,18 @@ The physics proofs for the Lean proofs in [lean-proofs/general-relativity](https
 | [Proofs/General/CircumstancesCounterexamples.md](Proofs/General/CircumstancesCounterexamples.md) | GENERAL | [Proofs/General/CircumstancesCounterexamples.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean) |
 | [Proofs/General/AtOnce.md](Proofs/General/AtOnce.md) | GENERAL | [Proofs/General/AtOnce.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean) |
 | [Proofs/General/CausalBoundary.md](Proofs/General/CausalBoundary.md) | GENERAL | [Proofs/General/CausalBoundary.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean) |
+| [Proofs/General/AtOnceCycles.md](Proofs/General/AtOnceCycles.md) | GENERAL | [Proofs/General/AtOnceCycles.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnceCycles.lean) |
+| [Proofs/General/FieldEquationsCompared.md](Proofs/General/FieldEquationsCompared.md) | GENERAL | [Proofs/General/FieldEquationsCompared.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquationsCompared.lean) |
+| [Proofs/General/StillSolutions.md](Proofs/General/StillSolutions.md) | GENERAL | [Proofs/General/StillSolutions.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/StillSolutions.lean) |
+| [Proofs/General/PathConstant.md](Proofs/General/PathConstant.md) | GENERAL | [Proofs/General/PathConstant.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/PathConstant.lean) |
+| [Proofs/General/Merge.md](Proofs/General/Merge.md) | GENERAL | [Proofs/General/Merge.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Merge.lean) |
+| [Proofs/General/RulersAll.md](Proofs/General/RulersAll.md) | GENERAL | [Proofs/General/RulersAll.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/RulersAll.lean) |
+| [Proofs/Instances/Machine.md](Proofs/Instances/Machine.md) | INSTANCE | [Proofs/Instances/Machine.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/Machine.lean) |
+| [Proofs/Instances/FieldEquationsCompared.md](Proofs/Instances/FieldEquationsCompared.md) | INSTANCE | [Proofs/Instances/FieldEquationsCompared.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/FieldEquationsCompared.lean) |
+| [Proofs/Instances/Schwarzschild.md](Proofs/Instances/Schwarzschild.md) | INSTANCE | [Proofs/Instances/Schwarzschild.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/Schwarzschild.lean) |
+| [Proofs/Instances/RoundStar.md](Proofs/Instances/RoundStar.md) | INSTANCE | [Proofs/Instances/RoundStar.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/RoundStar.lean) |
+| [Proofs/Instances/OwnSurfaces.md](Proofs/Instances/OwnSurfaces.md) | INSTANCE | [Proofs/Instances/OwnSurfaces.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/OwnSurfaces.lean) |
+| [Proofs/Instances/RealSystems.md](Proofs/Instances/RealSystems.md) | INSTANCE | [Proofs/Instances/RealSystems.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/RealSystems.lean) |
 | [Proofs/AnyClock.md](Proofs/AnyClock.md) | GENERAL | [Proofs/AnyClock.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/AnyClock.lean) |
 | [Proofs/ConservationGeneral.md](Proofs/ConservationGeneral.md) | GENERAL | [Proofs/ConservationGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean) |
 | [Proofs/BianchiGeneral.md](Proofs/BianchiGeneral.md) | GENERAL | [Proofs/BianchiGeneral.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean) |

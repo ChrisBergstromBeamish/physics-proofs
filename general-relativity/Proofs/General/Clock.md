@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `clockStep_from_conservation`
 
-Lean proof: [line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)
+Lean proof: [line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)
 
 **What it proves.** For every distribution of energy, at every moment and every place where the balance of energy for a probe on a platform holds (axioms A3.1 and A3.2), the clock step ∇ₓf = g/C² holds with g = f·w, where w is the work per unit rest amount that the observer there reads; and along every path at a moment, the integral of f · dr, ∫ w(x′)/C² ds, is ln(f(end)/f(start)).
 
@@ -20,8 +20,8 @@ Lean proof: [line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 - C: the speed of light (`S.c`).
 - μ: the rest amount of the probe, as the observer at its place reads it.
 - w(p): the work reading, a linear map on the steps of the grid. w(p)(v) is the energy that the holder delivers to the probe when it is moved from x by the step v, per unit rest amount, as the observer on a platform at p reads it on his own instruments. It is a reading of energy, so it does not depend on a ruler.
-- `probeEntry S f μ p` = μ C² f(p) ([line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)): the probe's rest energy μC², read at p, entered in A's amount (A3.2). It is the derivative of the complete amount with respect to a rest amount added at the place, so the probe is not a body of the arrangement.
-- `BalanceOn S f w μ D` ([line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)): at every p = (T, x) in D, the function y ↦ μ C² f(T, y) has at x the derivative f(p) μ w(p). In words: the complete amount does not change (A3.1), so when the probe is moved at the moment T by a step of the grid, its entry in A's amount changes by exactly the work the holder delivers, μ w(p)(v) read at p, converted into A's units by f(p) (A3.2). The holder's store may sit anywhere: what it gives, converted into A's units, is what the probe receives. The comparison at the moment T rests on the document "Conservation Requires That Changes Are Instantaneous" (Lean proof to come: [Proofs/General/AtOnce.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean)).
+- `probeEntry S f μ p` = μ C² f(p) ([line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)): the probe's rest energy μC², read at p, entered in A's amount (A3.2). It is the derivative of the complete amount with respect to a rest amount added at the place, so the probe is not a body of the arrangement.
+- `BalanceOn S f w μ D` ([line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)): at every p = (T, x) in D, the function y ↦ μ C² f(T, y) has at x the derivative f(p) μ w(p). In words: the complete amount does not change (A3.1), so when the probe is moved at the moment T by a step of the grid, its entry in A's amount changes by exactly the work the holder delivers, μ w(p)(v) read at p, converted into A's units by f(p) (A3.2). The holder's store may sit anywhere: what it gives, converted into A's units, is what the probe receives. The comparison at the moment T rests on the document "Conservation Requires That Changes Are Instantaneous" (Lean proof to come: [Proofs/General/AtOnce.lean](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean)).
 - `ClockStepOn S f g D` ([line 131 of `ConservationGeneral.lean`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L131)): at every p = (T, x) in D, the function y ↦ f(T, y) has at x the derivative g(p)/C².
 - A path: x(s) for s between a and b (in either order), with the velocity x′(s).
 
@@ -41,7 +41,7 @@ f, w, D, the moment T and the path are any. No body, centre, shape, number of bo
 
 **Derivation.**
 
-*Part (i): the clock step (`balanceOn_iff_clockStepOn`, [line 323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)).*
+*Part (i): the clock step (`balanceOn_iff_clockStepOn`, [line 330](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)).*
 
 1. G3 at p = (T, x) in D: &nbsp; ∇ₓ(μ C² f(T, ·))(x) = f(p) μ w(p).
 2. μ C² ≠ 0 (G1, G2). Divide by it: &nbsp; ∇ₓf(T, ·)(x) = (1/C²) · f(p) w(p).
@@ -50,7 +50,7 @@ f, w, D, the moment T and the path are any. No body, centre, shape, number of bo
 *Part (ii): the integral of f · dr along a path at the moment T.*
 
 4. Along the path, by G4 and step 2 at (T, x(s)), and by the derivative of a composite function (G5): &nbsp; d/ds f(T, x(s)) = f(T, x(s)) w(T, x(s))(x′(s))/C².
-5. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L47), with step 4 and f > 0 on the path (G6) (`fdr_integral_eq_log_ratio`): &nbsp; ln(f(T, x(b))/f(T, x(a))) = ∫ₐᵇ g(T, x(s))(x′(s))/(C² f(T, x(s))) ds, with g = f·w.
+5. [`clock_ratio_eq_fdr_integral`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L54), with step 4 and f > 0 on the path (G6) (`fdr_integral_eq_log_ratio`): &nbsp; ln(f(T, x(b))/f(T, x(a))) = ∫ₐᵇ g(T, x(s))(x′(s))/(C² f(T, x(s))) ds, with g = f·w.
 6. The integrand, where f ≠ 0 (G6) (`fdr_integrand_eq_work`): &nbsp; (f·w)(x′)/(C² f) = w(x′)/C². So its continuity is G7, and &nbsp; ∫ₐᵇ w(T, x(s))(x′(s))/C² ds = ln(f(T, x(b))/f(T, x(a))).
 
 **Result.**
@@ -64,7 +64,7 @@ f, w, D, the moment T and the path are any. No body, centre, shape, number of bo
 
 ## `clock_paths_from_conservation`
 
-Lean proof: [line 368](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L368)
+Lean proof: [line 375](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L375)
 
 **What it proves.** With the balance on a set of moments and places, at every moment: the integral of f · dr between places is the same along every path; it is zero around every closed path; and along every chain of observers on platforms the clock rates multiply, link by link.
 
@@ -116,7 +116,7 @@ The moment T, every number N of observers, every chain and every path are any.
 
 ## `clock_response_symmetric`
 
-Lean proof: [line 449](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L449)
+Lean proof: [line 456](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L456)
 
 **What it proves.** Where the clock is the derivative of the complete amount with respect to the arrangement, its responses are symmetric: the response of the clock at x to a rest amount added at y is the response of the clock at y to a rest amount added at x, for every arrangement.
 

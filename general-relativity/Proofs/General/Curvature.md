@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `still_metric_curvature`
 
-Lean proof: [line 788](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L788)
+Lean proof: [line 789](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L789)
 
 **What it proves.** For every clock rate f and every rulers h of the class, the curvature of the metric −C²f²dt² + h on M3,1 has, at every point whose place lies in the class's open set: R₀ᵢ₀ⱼ = C² f ∇ᵢ∇ⱼf; R⁰ᵢⱼₖ = 0 and Rᵏᵢⱼ₀ = 0; the components with no time index are those of the rulers h alone; R₀₀ = C² f Δₕf; R₀ᵢ = Rᵢ₀ = 0; Rᵢⱼ = Ric(h)ᵢⱼ − (1/f)∇ᵢ∇ⱼf; and the scalar curvature R = R(h) − (2/f)Δₕf. The inverse metric is −1/(C²f²) for the time and h⁻¹ for the distance coordinates, and the Christoffel symbols with distance indices only are those of h.
 
@@ -67,7 +67,7 @@ The signs are those that the definition of `riemann` gives.
 *Part 3: the Ricci tensor and the scalar curvature.*
 
 12. R₀₀ = R⁰₀₀₀ + Σₖ Rᵏ₀ₖ₀, and R⁰₀₀₀ = 0 by the definition. With steps 3 and 4, &nbsp; Σₖ Rᵏ₀ₖ₀ = C² f Σₖ (∂ₖ(Σₗ hᵏˡ∂ₗf) + Σₗₘ Γᵏₖₗ hˡᵐ ∂ₘf), &nbsp; and step 5 cancels the terms in ∂h against the second sum: &nbsp; R₀₀ = C² f Σₖₗ hᵏˡ (∂ₖ∂ₗf − Σₘ Γᵐₖₗ ∂ₘf) = C² f Σₖₗ ĝᵏˡ ∇ₖ∇ₗf &nbsp; (`ricci_00`, with steps 1 and 7).
-13. R₀ᵢ = R⁰₀₀ᵢ + Σₖ Rᵏ₀ₖᵢ, and every term is zero by steps 3 and 4: &nbsp; R₀ᵢ = 0 &nbsp; (`ricci_0s`). ĝ is a metric of the class `IsC3MetricOn` on the points whose place lies in V ([`arrangementMetric_mem_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1002)), and the Ricci tensor of every metric of that class is symmetric ([`ricci_symm`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L414)): &nbsp; Rᵢ₀ = R₀ᵢ = 0.
+13. R₀ᵢ = R⁰₀₀ᵢ + Σₖ Rᵏ₀ₖᵢ, and every term is zero by steps 3 and 4: &nbsp; R₀ᵢ = 0 &nbsp; (`ricci_0s`). ĝ is a metric of the class `IsC3MetricOn` on the points whose place lies in V ([`arrangementMetric_mem_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1008)), and the Ricci tensor of every metric of that class is symmetric ([`ricci_symm`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L416)): &nbsp; Rᵢ₀ = R₀ᵢ = 0.
 14. Rᵢⱼ = R⁰ᵢ₀ⱼ + Σₖ Rᵏᵢₖⱼ (`ricci_ss`). For ĝ₁ the clock rate 1 has no derivative, so its R⁰ᵢ₀ⱼ is zero (step 6), and its Σₖ Rᵏᵢₖⱼ is that of ĝ (step 10). With steps 6 and 7: &nbsp; Rᵢⱼ(ĝ) = Rᵢⱼ(ĝ₁) − (1/f)∇ᵢ∇ⱼf.
 15. The Christoffel symbols with distance indices only are, for ĝ and for ĝ₁ alike, those of h (step 3): &nbsp; Γᵏᵢⱼ(ĝ) = Γᵏᵢⱼ(ĝ₁).
 16. ĝ⁰ⁱ = ĝⁱ⁰ = 0 (step 1), so &nbsp; R = ĝ⁰⁰R₀₀ + Σᵢⱼ ĝⁱʲRᵢⱼ = (−1/(C²f²)) C² f Δₕf + Σᵢⱼ hⁱʲ (Rᵢⱼ(ĝ₁) − (1/f)∇ᵢ∇ⱼf) = Σᵢⱼ hⁱʲRᵢⱼ(ĝ₁) − (2/f)Δₕf. For ĝ₁, R₀₀(ĝ₁) = 0 (step 12 with the clock rate 1) and its blocks are those of step 1 with f replaced by 1, so R(ĝ₁) = Σᵢⱼ hⁱʲRᵢⱼ(ĝ₁): &nbsp; R = R(ĝ₁) − (2/f)Δₕf.
@@ -86,7 +86,7 @@ The signs are those that the definition of `riemann` gives.
 - ĝ⁰⁰ = −1/(C²f²), ĝ⁰ⁱ = 0 and ĝⁱ⁰ = 0;
 - R = R(ĝ₁) − (2/f) Σₖₗ hᵏˡ ∇ₖ∇ₗf. ∎
 
-With the two antisymmetries [`riemannLow_anti1`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L999) and [`riemannLow_anti2`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1010), every component of the Riemann tensor follows from these.
+With the two antisymmetries [`riemannLow_anti1`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1000) and [`riemannLow_anti2`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1011), every component of the Riemann tensor follows from these.
 
 **What it means.** For every clock rate and every rulers of the class, the curvature on M3,1 of the metric they make is known completely: the components with the time direction twice are C² f times the second covariant derivative of the clock rate on the rulers, the components with the time direction once are zero, and the components with no time direction are the curvature of the rulers alone. The Ricci tensor and the scalar curvature follow.
 
@@ -94,7 +94,7 @@ With the two antisymmetries [`riemannLow_anti1`](https://github.com/ChrisBergstr
 
 ## `clock_curv`
 
-Lean proof: [line 939](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L939)
+Lean proof: [line 940](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L940)
 
 **What it proves.** With e₀ the time direction of unit length and n any distance vector, the component R(e₀, n, e₀, n) of the curvature is (1/f) ∇ₙ∇ₙf, the second covariant derivative of the clock rate along n divided by the clock rate.
 
@@ -128,7 +128,7 @@ The vector n is any.
 
 ## `clock_curv_sum`
 
-Lean proof: [line 962](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L962)
+Lean proof: [line 963](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L963)
 
 **What it proves.** For every h-orthonormal triple n₁, n₂, n₃ at the place of x, C_n₁ + C_n₂ + C_n₃ = Δₕf/f = R₀₀/(C²f²), each Cₙ = R(e₀, n, e₀, n) a component of the curvature.
 
@@ -148,7 +148,7 @@ Lean proof: [line 962](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 **Derivation.**
 
 1. [`clock_curv`](#clock_curv) (G1, G2) for each nₚ, summed: &nbsp; Σₚ Cₙₚ = (1/f) Σᵢⱼ (Σₚ nₚⁱ nₚʲ) ∇ᵢ∇ⱼf.
-2. `frame_sum` (Lean line 911): let N be the matrix whose columns are n₁, n₂, n₃. G3 reads Nᵀ h N = 1; for square matrices this gives N Nᵀ h = 1, so h⁻¹ = N Nᵀ: &nbsp; Σₚ nₚⁱ nₚʲ = hⁱʲ.
+2. `frame_sum` (Lean line 912): let N be the matrix whose columns are n₁, n₂, n₃. G3 reads Nᵀ h N = 1; for square matrices this gives N Nᵀ h = 1, so h⁻¹ = N Nᵀ: &nbsp; Σₚ nₚⁱ nₚʲ = hⁱʲ.
 3. hⁱʲ = ĝⁱʲ ([`still_metric_curvature`](#still_metric_curvature)): &nbsp; Σₚ Cₙₚ = (1/f) Σᵢⱼ ĝⁱʲ ∇ᵢ∇ⱼf.
 4. [`still_metric_curvature`](#still_metric_curvature) gives R₀₀ = C² f Σᵢⱼ ĝⁱʲ ∇ᵢ∇ⱼf, so with C ≠ 0 and f ≠ 0: &nbsp; (1/f) Σᵢⱼ ĝⁱʲ ∇ᵢ∇ⱼf = R₀₀/(C²f²).
 
@@ -160,7 +160,7 @@ Lean proof: [line 962](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `space_curv_across`
 
-Lean proof: [line 1089](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1089)
+Lean proof: [line 1090](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1090)
 
 **What it proves.** For every h-orthonormal triple u, a, b at the place of x, the curvature R(a, b, a, b) of the plane of a and b, across u, is minus the (u, u) component of Gₕ = Ric(h) − ½ R(h) h, the trace-reversed Ricci form of the rulers.
 
@@ -188,7 +188,7 @@ Lean proof: [line 1089](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 *Part 1: the symmetries of T.*
 
-1. Rₚᵢₖⱼ = −Rᵢₚₖⱼ ([`riemannLow_anti1`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L999): for every metric of the class `IsC3MetricOn`, from its lemma `lowered_curv`; ĝ is in that class), and Rₚᵢₖⱼ = −Rₚᵢⱼₖ ([`riemannLow_anti2`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1010), from the definition).
+1. Rₚᵢₖⱼ = −Rᵢₚₖⱼ ([`riemannLow_anti1`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1000): for every metric of the class `IsC3MetricOn`, from its lemma `lowered_curv`; ĝ is in that class), and Rₚᵢₖⱼ = −Rₚᵢⱼₖ ([`riemannLow_anti2`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Curvature.lean#L1011), from the definition).
 2. So &nbsp; T(Y, X, Z, W) = −T(X, Y, Z, W), &nbsp; T(X, Y, W, Z) = −T(X, Y, Z, W), &nbsp; T(X, X, Z, W) = 0, &nbsp; and K(Y, X) = T(Y, X, Y, X) = T(X, Y, X, Y) = K(X, Y).
 
 *Part 2: the curvature of the plane.*

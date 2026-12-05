@@ -10,7 +10,7 @@ One section per Lean proof, under the Lean proof's own name. Some proof names us
 
 ## `conservation_and_bianchi_do_not_give_einstein`
 
-Lean proof: [line 502](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L502)
+Lean proof: [line 504](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L504)
 
 **What it proves.** For every metric whose components have three continuous derivatives on an open set U, symmetric and invertible at every point of U, and for every κ ≠ 0, every Λ and every c with κc ≠ Λ: the source T = G/κ + c·g⁻¹ has zero covariant divergence at every point of U, and so has the curvature; T is symmetric and has one continuous derivative; and Einstein's equations with κ and Λ fail at every point of U, where κT_μν − Λg_μν − G_μν is exactly (κc − Λ)g_μν.
 
@@ -23,7 +23,7 @@ Lean proof: [line 502](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 - For a tensor S with two upper indices: (∇_k S)^ab = ∂_k S^ab + Γ^a_kc S^cb + Γ^b_kc S^ac (`nabla20`), and its covariant divergence ∇_μS^μν = ∂_μS^μν + Γ^μ_μλ S^λν + Γ^ν_μλ S^μλ (`covDiv`), the trace of ∇_μS (`covDiv_eq`).
 - S_μν = g_μα g_νβ S^αβ: the same tensor with both indices lowered (`lower`); as matrices, g S gᵀ.
 - κ, Λ: the constants of Einstein's equations. c: any real number.
-- T = `shiftedSource κ c g` ([line 502](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L502)): T^μν = G^μν/κ + c g^μν, both indices upper. G^μν/κ is `grSource κ g`, the source that Einstein's equations read from the metric.
+- T = `shiftedSource κ c g` ([line 504](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L504)): T^μν = G^μν/κ + c g^μν, both indices upper. G^μν/κ is `grSource κ g`, the source that Einstein's equations read from the metric.
 - Einstein's equations with κ and Λ at x: G_μν(x) = κT_μν(x) − Λg_μν(x) for every μ and ν. They are on the comparison side: they appear only in the conclusion, where they fail.
 
 **Given.**
@@ -43,7 +43,7 @@ No signature is assumed, and no symmetry of the arrangement: the components may 
 
 *Part 1: the divergence of the source is zero (`covDiv_shiftedSource`).*
 
-1. Metric compatibility on U, from G1 to G4 ([`dinv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L454)): ∂_k g⁻¹ = −(A_k g⁻¹ + g⁻¹ A_kᵀ). So ∇_k g⁻¹ = ∂_k g⁻¹ + A_k g⁻¹ + g⁻¹ A_kᵀ = 0 (`nabla20_metricInv`), and its trace over k is &nbsp; ∇_μ g^μν = 0 at every point of U ([`covDiv_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L223)).
+1. Metric compatibility on U, from G1 to G4 ([`dinv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L454)): ∂_k g⁻¹ = −(A_k g⁻¹ + g⁻¹ A_kᵀ). So ∇_k g⁻¹ = ∂_k g⁻¹ + A_k g⁻¹ + g⁻¹ A_kᵀ = 0 (`nabla20_metricInv`), and its trace over k is &nbsp; ∇_μ g^μν = 0 at every point of U ([`covDiv_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L225)).
 2. The covariant divergence is linear in its tensor where the components are differentiable at x (the derivative of a sum, and of a constant times a function; `covDiv_add_smul`): &nbsp; ∇·(S + cS′) = ∇·S + c ∇·S′.
 3. The g^ab and the G_αβ are differentiable at every point of U (G1 to G4; `mdiff_inv`, `diff_ein` of BianchiGeneral). So the components of g⁻¹, of G^μν and of G^μν/κ are differentiable at every point of U (`diff_einsteinUp`, `diff_grSource`).
 4. Steps 2 and 3, and each term of the divergence of G^μν/κ is the term of the divergence of G^μν divided by κ ([`covDiv_grSource`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/GRConservation.lean#L533)): &nbsp; ∇_μT^μν = (∇_μG^μν)/κ + c ∇_μg^μν.
@@ -51,7 +51,7 @@ No signature is assumed, and no symmetry of the arrangement: the components may 
 
 *Part 2: the source is symmetric and has one continuous derivative.*
 
-6. The Ricci tensor is symmetric on U ([`ricci_symm`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L414)). By the definitions, R_σν = ∂_aΓ^a_νσ − ∂_ν(Γ^a_aσ) + Γ^a_al Γ^l_νσ − Γ^a_νl Γ^l_aσ. The contracted connection is Γ^a_aσ = ½ tr(g⁻¹ ∂_σ g) (`trace_conn`, from metric compatibility and Γ^a_mn = Γ^a_nm). With ∂_ν g⁻¹ = −g⁻¹ (∂_ν g) g⁻¹ (`mpd_metricInv`), and the derivative of a trace being the trace of the derivative (`pd_trace`): ∂_ν(Γ^a_aσ) = ½ [−tr(g⁻¹ ∂_ν g g⁻¹ ∂_σ g) + tr(g⁻¹ ∂_ν∂_σ g)], which is symmetric in σ and ν, because tr(AB) = tr(BA) and the second derivatives of g commute (G2) (`pd_trace_conn_symm`). The other three terms are symmetric in σ and ν by Γ^a_mn = Γ^a_nm and an exchange of the summed indices. So &nbsp; R_σν = R_νσ.
+6. The Ricci tensor is symmetric on U ([`ricci_symm`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L416)). By the definitions, R_σν = ∂_aΓ^a_νσ − ∂_ν(Γ^a_aσ) + Γ^a_al Γ^l_νσ − Γ^a_νl Γ^l_aσ. The contracted connection is Γ^a_aσ = ½ tr(g⁻¹ ∂_σ g) (`trace_conn`, from metric compatibility and Γ^a_mn = Γ^a_nm). With ∂_ν g⁻¹ = −g⁻¹ (∂_ν g) g⁻¹ (`mpd_metricInv`), and the derivative of a trace being the trace of the derivative (`pd_trace`): ∂_ν(Γ^a_aσ) = ½ [−tr(g⁻¹ ∂_ν g g⁻¹ ∂_σ g) + tr(g⁻¹ ∂_ν∂_σ g)], which is symmetric in σ and ν, because tr(AB) = tr(BA) and the second derivatives of g commute (G2) (`pd_trace_conn_symm`). The other three terms are symmetric in σ and ν by Γ^a_mn = Γ^a_nm and an exchange of the summed indices. So &nbsp; R_σν = R_νσ.
 7. G_μν = R_μν − ½ R g_μν is then symmetric (G3; `einstein_symm`); so are G^μν (exchange the summed indices; `einsteinUp_symm`), G^μν/κ (`grSource_symm`) and g^μν (G3). So &nbsp; Tᵀ = T at every point of U (`shiftedSource_symm`).
 8. G^μν = g^μα g^νβ G_αβ is a sum of products of functions that have at least one continuous derivative on U (the g^ab three, the G_αβ one; `einsteinUp_C1`); dividing by κ and adding c g^μν keeps that: &nbsp; every component of T has one continuous derivative on U (`shiftedSource_C1`).
 
@@ -59,7 +59,7 @@ No signature is assumed, and no symmetry of the arrangement: the components may 
 
 9. With κ ≠ 0 (G5) and g g⁻¹ = 1 (G4) ([`einstein_eq_kappa_lower_grSource`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L964)): &nbsp; G_μν = κ (G/κ)_μν at every point of U.
 10. Lowering both indices of g⁻¹ gives g: g g⁻¹ gᵀ = g (G3, G4). So (`kappa_lower_shiftedSource`) &nbsp; κT_μν = G_μν + κc g_μν.
-11. Subtract ([`einstein_gap`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L316)): &nbsp; κT_μν − Λg_μν − G_μν = (κc − Λ) g_μν, at every point of U and for every μ and ν.
+11. Subtract ([`einstein_gap`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L318)): &nbsp; κT_μν − Λg_μν − G_μν = (κc − Λ) g_μν, at every point of U and for every μ and ν.
 12. Suppose that at some x in U every component had G_μν = κT_μν − Λg_μν. Step 11 gives (κc − Λ) g_μν(x) = 0 for every μ and ν; κc − Λ ≠ 0 (G6), so g(x) = 0 and det g(x) = 0, against G4. So (`einstein_fails`) &nbsp; at every x in U some component has G_μν ≠ κT_μν − Λg_μν.
 
 **Result.** At every point x of U and for every ν:
@@ -76,14 +76,14 @@ No signature is assumed, and no symmetry of the arrangement: the components may 
 
 ## `every_divergence_free_source`
 
-Lean proof: [line 547](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L547)
+Lean proof: [line 553](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L553)
 
 **What it proves.** For every metric of the class on an open set U, every κ ≠ 0, every Λ and every symmetric source term S of zero covariant divergence: the source T = G/κ + S has zero covariant divergence and is symmetric; κT_μν − Λg_μν − G_μν is exactly κS_μν − Λg_μν; and Einstein's equations with κ and Λ hold at a point of U exactly where κS = Λg⁻¹, and fail at every other point of U.
 
 **Symbols.**
 - x, U, g, g⁻¹, ᵀ, G_μν, G^μν, ∇_μ, the lowered S_μν, κ, Λ, Einstein's equations: as in [`conservation_and_bianchi_do_not_give_einstein`](#conservation_and_bianchi_do_not_give_einstein).
 - S(x): any tensor with two upper indices, S^ab(x), as a matrix.
-- T = `sourceWith κ g S` ([line 547](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L547)): T^μν = G^μν/κ + S^μν.
+- T = `sourceWith κ g S` ([line 553](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L553)): T^μν = G^μν/κ + S^μν.
 
 **Given.**
 
@@ -136,13 +136,13 @@ Lean proof: [line 547](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `fails_every_kappa_lambda`
 
-Lean proof: [line 640](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L640)
+Lean proof: [line 646](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L646)
 
 **What it proves.** For every metric of the class on an open set V, every c (zero included) and every point x of V at which the Einstein tensor is not a multiple of the metric: the source c·g⁻¹ fails Einstein's equations at x for every κ and every Λ at once.
 
 **Symbols.**
 - x, g, g⁻¹, ᵀ, G_μν, lowering, κ, Λ, Einstein's equations: as in [`conservation_and_bianchi_do_not_give_einstein`](#conservation_and_bianchi_do_not_give_einstein), with V in place of U.
-- The source c·g⁻¹: T^μν = c g^μν, both indices upper. Its covariant divergence is zero at every point of V, for every metric of the class and every c ([`covDiv_c_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L624)): it is the source of `conservation_and_bianchi_do_not_give_einstein` with κ = 0, where the term G/κ is zero in the Lean's arithmetic (`shiftedSource_kappa_zero`), and Part 1 of that section holds for every κ (`covDiv_shiftedSource`).
+- The source c·g⁻¹: T^μν = c g^μν, both indices upper. Its covariant divergence is zero at every point of V, for every metric of the class and every c ([`covDiv_c_metricInv`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L630)): it is the source of `conservation_and_bianchi_do_not_give_einstein` with κ = 0, where the term G/κ is zero in the Lean's arithmetic (`shiftedSource_kappa_zero`), and Part 1 of that section holds for every κ (`covDiv_shiftedSource`).
 
 **Given.**
 
@@ -165,13 +165,13 @@ c, κ and Λ are any real numbers.
 
 **Result.** For every κ and every Λ, some μ and ν have G_μν(x) ≠ κ (c g⁻¹)_μν(x) − Λg_μν(x). ∎
 
-**What it means.** At every point where the Einstein tensor is not a multiple of the metric, no κ and no Λ make Einstein's equations hold for the source c·g⁻¹, whose covariant divergence is zero. A family with a force at every place lies in its class at every point ([`members_fail_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L264)). The premise of general relativity this bears on is that ∇_μT^μν = 0, with ∇_μG^μν = 0, fixes the equations up to the choice of the constants κ and Λ.
+**What it means.** At every point where the Einstein tensor is not a multiple of the metric, no κ and no Λ make Einstein's equations hold for the source c·g⁻¹, whose covariant divergence is zero. A family with a force at every place lies in its class at every point ([`members_fail_every_kappa_lambda`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L269)). The premise of general relativity this bears on is that ∇_μT^μν = 0, with ∇_μG^μν = 0, fixes the equations up to the choice of the constants κ and Λ.
 
 ---
 
 ## `every_smooth_metric_refutes`
 
-Lean proof: [line 821](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L821)
+Lean proof: [line 827](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L827)
 
 **What it proves.** For every κ ≠ 0, every Λ and every c with κc ≠ Λ, every smooth metric on the set of the statements under test, with the source G/κ + c·g⁻¹, meets every hypothesis of those statements and fails their conclusion at every point of the set.
 
@@ -204,7 +204,7 @@ Lean proof: [line 821](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `kappa_zero_refutes_class`
 
-Lean proof: [line 852](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L852)
+Lean proof: [line 858](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L858)
 
 **What it proves.** For every Λ, every smooth metric on the set of the statements under test with G + Λg ≠ 0 somewhere in that set refutes the statement with κ = 0: with the source zero, every hypothesis holds and the conclusion fails there.
 
@@ -230,7 +230,7 @@ Lean proof: [line 852](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 4. Every hypothesis holds, so the statement gives at the x of G2, with T_μν = 0 (`lower_zero`): &nbsp; G_μν(x) = 0 · 0 − Λg_μν(x).
 5. So G_μν(x) + Λg_μν(x) = 0, against G2.
 
-The same steps, word for word, prove `kappa_zero_refutes_class_lorentzian` ([line 852](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L852)): for every metric of signature (−, +, +, +) on U with G + Λg ≠ 0 somewhere in U, the statement for those metrics with κ = 0 is false.
+The same steps, word for word, prove `kappa_zero_refutes_class_lorentzian` ([line 858](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L858)): for every metric of signature (−, +, +, +) on U with G + Λg ≠ 0 somewhere in U, the statement for those metrics with κ = 0 is false.
 
 **Result.** The statement under test with κ = 0 and the given Λ, `ConservationAndBianchiImplyEinsteinLambda 0 Λ`, is false. ∎
 
@@ -240,7 +240,7 @@ The same steps, word for word, prove `kappa_zero_refutes_class_lorentzian` ([lin
 
 ## `kappa_zero_refutes`
 
-Lean proof: [line 899](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L899)
+Lean proof: [line 905](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L905)
 
 **What it proves.** For every Λ, the statements under test with κ = 0 are false: the statement with a cosmological term, and its form for metrics of signature (−, +, +, +).
 
@@ -269,19 +269,19 @@ Each member, η and `flrwT2`, carries only that the class of [`kappa_zero_refute
 
 **Result.** For every Λ: `ConservationAndBianchiImplyEinsteinLambda 0 Λ` is false, and `ConservationAndBianchiImplyEinsteinLorentzian 0 Λ` is false. ∎
 
-**What it means.** With κ = 0, the statements under test are false for every Λ. The family of [`members_refute_kappa_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L320), with a force at every place, refutes them too, for every Λ. The premise of general relativity this bears on is that ∇_μT^μν = 0, with ∇_μG^μν = 0, leads to G_μν = κT_μν − Λg_μν.
+**What it means.** With κ = 0, the statements under test are false for every Λ. The family of [`members_refute_kappa_zero`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Members.lean#L325), with a force at every place, refutes them too, for every Λ. The premise of general relativity this bears on is that ∇_μT^μν = 0, with ∇_μG^μν = 0, leads to G_μν = κT_μν − Λg_μν.
 
 ---
 
 ## `not_implyOnEveryOpenSet`
 
-Lean proof: [line 926](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L926)
+Lean proof: [line 932](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L932)
 
 **What it proves.** For every κ and every Λ, the statement under test written on every open set is false.
 
 **Symbols.**
 - g, T, G_μν, G^μν, ∇_μ, lowering, κ, Λ: as in [`conservation_and_bianchi_do_not_give_einstein`](#conservation_and_bianchi_do_not_give_einstein); U, `IsMetricOn`, `SmoothOn`, η and the statement on U: as in [`every_smooth_metric_refutes`](#every_smooth_metric_refutes).
-- `ImplyOnEveryOpenSet κ Λ` ([line 926](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L926)): for every open set s, every g smooth, symmetric and invertible on s, and every T smooth and symmetric on s, if ∇_μT^μν = 0 and ∇_μG^μν = 0 at every point of s, then G_μν = κT_μν − Λg_μν at every point of s. On the comparison side: stated, never assumed.
+- `ImplyOnEveryOpenSet κ Λ` ([line 932](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L932)): for every open set s, every g smooth, symmetric and invertible on s, and every T smooth and symmetric on s, if ∇_μT^μν = 0 and ∇_μG^μν = 0 at every point of s, then G_μν = κT_μν − Λg_μν at every point of s. On the comparison side: stated, never assumed.
 
 **Given.** No hypothesis: κ and Λ are any real numbers.
 
@@ -300,7 +300,7 @@ Lean proof: [line 926](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `not_conservationAndBianchiImplyEinsteinLambda`
 
-Lean proof: [line 937](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L937)
+Lean proof: [line 943](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L943)
 
 **What it proves.** For every κ and every Λ, the statement under test with a cosmological term is false.
 
@@ -322,7 +322,7 @@ Lean proof: [line 937](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `not_conservationAndBianchiImplyEinsteinLorentzian`
 
-Lean proof: [line 946](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L946)
+Lean proof: [line 952](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L952)
 
 **What it proves.** For every κ and every Λ, the statement under test with a cosmological term, for metrics of signature (−, +, +, +), is false.
 
@@ -344,7 +344,7 @@ Lean proof: [line 946](https://github.com/ChrisBergstromBeamish/lean-proofs/blob
 
 ## `conservedOn_fixed_iff`
 
-Lean proof: [line 1076](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1076)
+Lean proof: [line 1082](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1082)
 
 **What it proves.** For every clock rate of the moment and the place and every set of moments and places: the amount of energy held as the one fixed number 𝓜 in every observer's law is conserved on the set exactly when the clock rate is 1, A's rate, at every moment and place of the set.
 
@@ -377,7 +377,7 @@ f and D are any clock rate and any set: no openness and no clock step.
 
 ## `not_conserved_where_clock_ne_one`
 
-Lean proof: [line 1092](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1092)
+Lean proof: [line 1098](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1098)
 
 **What it proves.** With one fixed number 𝓜 in every observer's law, the amount of energy is not conserved on any set of moments and places that holds a moment and place where the clock rate is not 1.
 
@@ -404,14 +404,14 @@ Lean proof: [line 1092](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 ## `not_conserved_where_force`
 
-Lean proof: [line 1115](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1115)
+Lean proof: [line 1121](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1121)
 
 **What it proves.** For every clock rate of the place and every open set of moments and places on which its gradient is not zero somewhere: the amount of energy held as the one fixed number 𝓜 in every observer's law is not conserved on that set.
 
 **Symbols.**
 - p = (T, y), 𝓜, `ConservedOn`, `fun _ => S.M`: as in [`conservedOn_fixed_iff`](#conservedon_fixed_iff).
 - f(y): a clock rate of the place only; `stillClock f`: the clock rate (T, y) ↦ f(y) at every moment.
-- ∇f(y): the derivative of f at y (`fderiv`). Where ∇f ≠ 0 a force acts: by the clock step, C²∇f = f·w, with w the work per unit rest amount that the observer on a platform reads, derived from axioms A3.1 and A3.2 ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)). The proof below does not use the clock step.
+- ∇f(y): the derivative of f at y (`fderiv`). Where ∇f ≠ 0 a force acts: by the clock step, C²∇f = f·w, with w the work per unit rest amount that the observer on a platform reads, derived from axioms A3.1 and A3.2 ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)). The proof below does not use the clock step.
 
 **Given.**
 
@@ -435,7 +435,7 @@ Lean proof: [line 1115](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 ## `gr_test_passes_and_amount_not_conserved`
 
-Lean proof: [line 1151](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1151)
+Lean proof: [line 1157](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1157)
 
 **What it proves.** For every still arrangement of any number of bodies of any form, whose clock rate and rulers have three continuous derivatives on an open set of places: general relativity's test of conservation passes there, while the amount of energy held as one fixed number in every observer's law is conserved exactly where every clock rate is 1, is not conserved on any open set where a force acts, and is not conserved on the moments and places of the set if a clock rate there is not 1.
 
@@ -443,12 +443,12 @@ Lean proof: [line 1151](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 - y: a place, a point of the grid ℝ³ of three distance coordinates (`E3`). x = (t, y): a point of the coordinates, with the time coordinate t; `placeOf x` = y.
 - V: a set of places; placeOf⁻¹(V): the points of the coordinates whose place lies in V.
 - f(y): the clock rate at y, compared with the clock of A, the observer at infinite distance. h(y): the rulers at y, a symmetric 3 × 3 matrix; h_ij its entries.
-- `arrangementMetric C f h` ([line 1151](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1151)): g_00 = −C² f(y)², g_0i = g_i0 = 0, g_ij = h_ij(y); the metric −C²f² dt² + h of a still arrangement. Its g_00 = −C²f² holding axiom A3's clock rate is general relativity's reading of its metric for an observer on a platform, on the comparison side.
+- `arrangementMetric C f h` ([line 1157](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1157)): g_00 = −C² f(y)², g_0i = g_i0 = 0, g_ij = h_ij(y); the metric −C²f² dt² + h of a still arrangement. Its g_00 = −C²f² holding axiom A3's clock rate is general relativity's reading of its metric for an observer on a platform, on the comparison side.
 - G_μν, G^μν, ∇_μ, lowering: as in [`conservation_and_bianchi_do_not_give_einstein`](#conservation_and_bianchi_do_not_give_einstein).
 - `GRConserves κ g T W` ([line 529 of `GRConservation.lean`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/GRConservation.lean#L529)): (i) G_μν = κT_μν at every point of W, for every μ and ν; (ii) ∇_μT^μν = 0 at every point of W. General relativity's test of conservation, on the comparison side; it is in the conclusion only.
 - p = (T, y): a moment and a place. `stillClock f`: the clock rate (T, y) ↦ f(y) at every moment.
 - `ClockStepOn S f g D` ([line 131 of `ConservationGeneral.lean`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean#L131)): at every p = (T, y) in D, the clock rate at the moment T, as a function of the place, has the gradient g(p)/C² at y.
-- `holdingAcc S f` = C²∇f ([line 1151](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1151)): a definition. Every g with the clock step on a set of moments and places of V is this one (`clockStep_unique`); and the clock step holds with g = f·w, f times the work per unit rest amount that the observer on a platform reads, by axioms A3.1 and A3.2 ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L323)).
+- `holdingAcc S f` = C²∇f ([line 1157](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1157)): a definition. Every g with the clock step on a set of moments and places of V is this one (`clockStep_unique`); and the clock step holds with g = f·w, f times the work per unit rest amount that the observer on a platform reads, by axioms A3.1 and A3.2 ([`clockStep_from_conservation`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330)).
 - 𝓜, `ConservedOn`, `fun _ => S.M`: as in [`conservedOn_fixed_iff`](#conservedon_fixed_iff).
 
 **Given.**
@@ -467,7 +467,7 @@ No body, centre, number of bodies, symmetry of the arrangement or region named b
 
 **Derivation.**
 
-*Part 1: the metric is in the class (`arrangementMetric_mem_class`, [line 1151](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1151)).*
+*Part 1: the metric is in the class (`arrangementMetric_mem_class`, [line 1157](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1157)).*
 
 1. placeOf⁻¹(V) is open: the map x ↦ y is continuous and V is open (G3).
 2. Every component has three continuous derivatives on placeOf⁻¹(V): −C²f(y)² by G4 (a product, composed with the linear map x ↦ y), the zeros because they are constant, and h_ij(y) by G6.
@@ -506,14 +506,14 @@ No body, centre, number of bodies, symmetry of the arrangement or region named b
 
 ## `moving_gr_test_passes_and_amount`
 
-Lean proof: [line 1267](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1267)
+Lean proof: [line 1273](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1273)
 
 **What it proves.** For every arrangement that changes in time, whose clock rate and rulers are functions of the moment and the place with three continuous derivatives on an open set of the coordinates: the metric −C²f² dt² + h is in the class there, general relativity's test of conservation passes there, and the amount of energy held as one fixed number in every observer's law is conserved on a set of moments and places exactly when the clock rate is 1 at every moment and place of the set.
 
 **Symbols.**
 - x: a point of the coordinates; W: a set of points of the coordinates.
 - f(x) > 0: the clock rate; h(x): the rulers, a symmetric 3 × 3 matrix; both functions of the moment and the place.
-- `movingMetric C f h` ([line 1267](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1267)): g_00 = −C² f(x)², g_0i = g_i0 = 0, g_ij = h_ij(x). The still metric of [`gr_test_passes_and_amount_not_conserved`](#gr_test_passes_and_amount_not_conserved) is its instance with f and h functions of the place (`arrangement_is_moving_instance`).
+- `movingMetric C f h` ([line 1273](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1273)): g_00 = −C² f(x)², g_0i = g_i0 = 0, g_ij = h_ij(x). The still metric of [`gr_test_passes_and_amount_not_conserved`](#gr_test_passes_and_amount_not_conserved) is its instance with f and h functions of the place (`arrangement_is_moving_instance`).
 - `toX4 (T, y)`: the point of the coordinates with the time coordinate T and the place y.
 - `GRConserves`, G_μν, lowering: as in [`gr_test_passes_and_amount_not_conserved`](#gr_test_passes_and_amount_not_conserved); 𝓜, `ConservedOn`, `fun _ => S.M`: as in [`conservedOn_fixed_iff`](#conservedon_fixed_iff).
 
@@ -531,7 +531,7 @@ Lean proof: [line 1267](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 **Derivation.**
 
-1. The metric is in the class on W ([`movingMetric_mem_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1225)): W is open (G3); every component has three continuous derivatives (G4, G6); gᵀ = g (G7); and det g = −C² f² det h (`movingMetric_det`, along the time row) is not zero (G1, G5, G7).
+1. The metric is in the class on W ([`movingMetric_mem_class`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1231)): W is open (G3); every component has three continuous derivatives (G4, G6); gᵀ = g (G7); and det g = −C² f² det h (`movingMetric_det`, along the time row) is not zero (G1, G5, G7).
 2. With κ ≠ 0 (G2), [`gr_conserves_every_metric`](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean#L999): &nbsp; `GRConserves` holds on W for the source G/κ, and for every T with G_μν = κT_μν at every point of W.
 3. [`conservedOn_fixed_iff`](#conservedon_fixed_iff) with the clock rate p ↦ f(toX4 p): &nbsp; the amount is conserved on D exactly when f(toX4 p) = 1 at every p in D.
 
@@ -548,7 +548,7 @@ Lean proof: [line 1267](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 ## `t2_members_with_force`
 
-Lean proof: [line 1313](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1313)
+Lean proof: [line 1323](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1323)
 
 **What it proves.** For every open set of places, every φ with three continuous derivatives there whose gradient is not zero somewhere in the set, and every rulers of the class: the clock rate exp ∘ φ meets every hypothesis of [`gr_test_passes_and_amount_not_conserved`](#gr_test_passes_and_amount_not_conserved), its gradient is not zero somewhere in the set, general relativity's test passes, and the amount of energy held as one fixed number in every observer's law is not conserved on the moments and places of the set.
 
@@ -588,7 +588,7 @@ Lean proof: [line 1313](https://github.com/ChrisBergstromBeamish/lean-proofs/blo
 
 ## `t2_member_linear`
 
-Lean proof: [line 1343](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1343)
+Lean proof: [line 1353](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean#L1353)
 
 **What it proves.** For every nonempty open set of places and every nonzero continuous linear function ℓ on the places, the clock rate exp ∘ ℓ with flat rulers has a nonzero gradient at every place; general relativity's test passes; and the amount of energy held as one fixed number in every observer's law is not conserved on the moments and places of the set.
 
